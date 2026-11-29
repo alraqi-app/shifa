@@ -1,27 +1,13 @@
 {
-  "name": "الراقی — روحانی علاج و رہنمائی",
-  "short_name": "الراقی",
-  "description": "مستند روحانی رہنمائی، مسنون وظائف، رقیہ شرعیہ اور معالج سے محفوظ رابطہ",
+  "name": "الراقی — شفاء اور روحانی رہنمائی",
+  "short_name": "الراقی شفاء",
+  "description": "مریض اور سائل کے لیے وظائف، تسبیح، استخارہ، خواب اور معالج سے براہِ راست رابطہ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "portrait-primary",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
   "dir": "rtl",
-  "lang": "ur",
-  "background_color": "#022c22",
-  "theme_color": "#065f46",
-  "icons": [
-    {
-      "src": "./icon-192.png?v=5",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.png?v=5",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "lang": "ur"
 }

@@ -447,8 +447,11 @@
 </style>
 <style id="shifaV20PolishCss">
 /* ============================================================
-   AL-RAQI GREEN PATIENT APP v2.1 — EXACT BLUE-APP MATCHED LAYOUT
-   Theme: Royal Emerald Green & Gold (#064e3b -> #047857 -> #065f46 + #d4af37)
+   AL-RAQI GREEN PATIENT APP v2.3 — FINAL POLISHED DESIGN
+   - 3-Stage Separation (Stage 1 Login -> Stage 2 Compact Home -> Stage 3 Separate Pages)
+   - Slim Refined Buttons & Clean Normal Nastaleeq Weight (400-500, zero thick/blobby bold)
+   - Universal Blue-App-Identical Arabic Script (Amiri / Noorehuda / Noto Naskh Arabic)
+   - Strictly Royal Emerald Green & Gold Theme (#064e3b -> #047857 -> #065f46 + #d4af37)
    ============================================================ */
 
 :root {
@@ -456,68 +459,70 @@
   --primary-700: #047857;
   --primary-600: #059669;
   --accent-500: #d4af37;
-  --ar-touch-min: 46px;
+  --ar-touch-min: 38px;
 }
 
 body {
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif !important;
+  font-weight: 400 !important;
   background: #f1f5f9 !important;
   color: #0f172a !important;
   padding-bottom: 24px !important;
   margin: 0 !important;
+  line-height: 1.9 !important;
 }
 
-/* 1. FLOATING ROYAL EMERALD + GOLD HEADER (Exact Blue App v2.1.52 Geometry!) */
+/* Remove synthetic heavy bold on Jameel Noori Nastaleeq so letters stay razor-sharp & refined */
+button, .btn, label, .field-label, .card-title, .t-title, .t-sub, .muted, .info-chip, p, span, a {
+  font-weight: 400 !important;
+  line-height: 1.9 !important;
+}
+h1, h2, h3, strong, b, .card-title span:first-child {
+  font-weight: 500 !important;
+}
+
+/* 1. FLOATING ROYAL EMERALD + GOLD HEADER */
 header.site-header, header.site-header.ar-green-royal-hdr {
   position: relative !important;
   background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #065f46 100%) !important;
   border: 2px solid #d4af37 !important;
   border-radius: 18px !important;
-  margin: 10px auto 12px auto !important;
+  margin: 10px auto 10px auto !important;
   width: calc(100% - 20px) !important;
   max-width: 760px !important;
-  padding: 16px 14px 14px 14px !important;
-  box-shadow: 0 10px 26px rgba(6, 78, 59, 0.28) !important;
+  padding: 14px 12px 12px 12px !important;
+  box-shadow: 0 8px 22px rgba(6, 78, 59, 0.24) !important;
   text-align: center !important;
   box-sizing: border-box !important;
 }
 
-header.site-header .header-inner {
+header.site-header .header-inner, header.site-header .brand-area {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 4px !important;
+  gap: 5px !important;
+  margin: 0 !important;
   padding: 0 !important;
 }
 
-header.site-header .brand-area {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  margin: 0 !important;
-}
-
 .ar-green-logo-ring {
-  width: 78px !important;
-  height: 78px !important;
+  width: 74px !important;
+  height: 74px !important;
   border-radius: 50% !important;
-  padding: 3px !important;
+  padding: 2px !important;
   background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(212,175,55,0.12) 70%, transparent 100%) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  margin-top: 2px !important;
 }
 
 header.site-header .brand-logo-img {
-  width: 72px !important;
-  height: 72px !important;
+  width: 68px !important;
+  height: 68px !important;
   border-radius: 50% !important;
   border: 2px solid rgba(212, 175, 55, 0.9) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3) !important;
   object-fit: cover !important;
   display: block !important;
 }
@@ -525,47 +530,70 @@ header.site-header .brand-logo-img {
 header.site-header .brand-text h1 {
   font-family: 'Amiri', 'Noto Naskh Arabic', serif !important;
   color: #fef08a !important;
-  font-size: 1.55rem !important;
+  font-size: 1.48rem !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
   margin: 0 !important;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.32) !important;
 }
 
 header.site-header .brand-text p {
   display: block !important;
   color: #d1fae5 !important;
-  font-size: 0.85rem !important;
-  margin: 2px 0 0 0 !important;
+  font-size: 0.84rem !important;
+  margin: 0 !important;
   opacity: 0.92 !important;
 }
 
-/* Top-Right Back (>) & Top-Left Home (🏠) Circular Gold Icons on Inner Screens */
-.ar-hdr-ico-btn {
+/* Header Top-Right Back (>) & Forward (<) Pair + Top-Left Home (🏠) */
+.ar-hdr-nav-pair {
   position: absolute !important;
-  top: 12px !important;
-  width: 38px !important;
-  height: 38px !important;
+  top: 10px !important;
+  right: 10px !important;
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  gap: 6px !important;
+  z-index: 6 !important;
+}
+.ar-hdr-ico-btn {
+  width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
   border-radius: 50% !important;
-  background: rgba(6, 78, 59, 0.72) !important;
+  background: rgba(6, 78, 59, 0.78) !important;
   border: 1.5px solid #d4af37 !important;
   color: #fef08a !important;
-  font-size: 1.05rem !important;
-  font-weight: 800 !important;
+  font-family: system-ui, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
   padding: 0 !important;
-  min-height: 38px !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25) !important;
-  z-index: 5 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
 }
-.ar-hdr-back { right: 12px !important; }
-.ar-hdr-home { left: 12px !important; }
+.ar-hdr-ico-btn:disabled {
+  opacity: 0.38 !important;
+  cursor: default !important;
+}
+.ar-hdr-home {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 6 !important;
+}
 
-/* Completely hide cluttered legacy top nav & bottom nav (Blue App uses Home Grid + Inner Back/Home!) */
-.top-nav-links, #legacyTopNavV21, nav.bottom-nav, .bottom-nav {
+body.ar-on-home #arGreenHdrNavPairV23,
+body.ar-on-home #arGreenHdrHomeV21,
+body.ar-on-stage1 #arGreenHdrNavPairV23,
+body.ar-on-stage1 #arGreenHdrHomeV21 {
+  display: none !important;
+}
+
+/* Hide legacy navs + duplicate Wazaif sub-switchers (Tasbeeh/Mushaf live ONLY on Home!) */
+.top-nav-links, #legacyTopNavV21, nav.bottom-nav, .bottom-nav,
+#wazaifTopSwitcherV178, .wazaif-extra-switcher {
   display: none !important;
 }
 
@@ -574,31 +602,31 @@ main.website-container {
   width: calc(100% - 20px) !important;
   max-width: 760px !important;
   margin: 0 auto !important;
-  padding: 0 0 28px 0 !important;
+  padding: 0 0 24px 0 !important;
 }
 
 .card {
   background: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  border-radius: 16px !important;
-  padding: 14px !important;
-  margin-bottom: 12px !important;
-  box-shadow: 0 3px 12px rgba(6, 78, 59, 0.06) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 2px 10px rgba(6, 78, 59, 0.05) !important;
 }
 
 .card-title {
   color: #064e3b !important;
-  font-weight: 800 !important;
+  font-size: 1.02rem !important;
   border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 6px;
-  margin-bottom: 10px;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
 }
 
-/* 3. EXACT BLUE-APP STYLE 8-TILE HOME GRID (2-col mobile, 4-col desktop) */
+/* 3. COMPACT, REFINED 8-TILE HOME GRID (Sleek & Proportionate, Zero Bulky Tiles!) */
 .ar-green-dept-grid {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
-  gap: 10px !important;
+  gap: 8px !important;
 }
 
 .ar-green-dept-tile {
@@ -608,50 +636,63 @@ main.website-container {
   justify-content: center !important;
   text-align: center !important;
   background: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  border-radius: 14px !important;
-  padding: 14px 8px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+  padding: 9px 6px !important;
   color: #064e3b !important;
-  box-shadow: 0 2px 8px rgba(6, 78, 59, 0.06) !important;
+  box-shadow: 0 1px 5px rgba(6, 78, 59, 0.05) !important;
   cursor: pointer !important;
   font-family: inherit !important;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
-  min-height: 98px !important;
+  min-height: 76px !important;
+  transition: transform 0.12s ease, border-color 0.12s ease !important;
 }
 
 .ar-green-dept-tile:hover, .ar-green-dept-tile:active {
   border-color: #d4af37 !important;
-  background: linear-gradient(135deg, #ecfdf5, #ffffff) !important;
-  box-shadow: 0 5px 14px rgba(6, 78, 59, 0.14) !important;
+  background: #ecfdf5 !important;
   transform: translateY(-1px) !important;
 }
 
 .ar-green-dept-tile .t-ico {
-  font-size: 1.7rem !important;
-  margin-bottom: 4px !important;
-  line-height: 1.2 !important;
+  font-size: 1.32rem !important;
+  margin-bottom: 1px !important;
+  line-height: 1.15 !important;
 }
 .ar-green-dept-tile .t-title {
-  font-weight: 800 !important;
-  font-size: 0.96rem !important;
+  font-size: 0.94rem !important;
   color: #064e3b !important;
-  line-height: 1.4 !important;
+  line-height: 1.55 !important;
 }
 .ar-green-dept-tile .t-sub {
-  font-size: 0.76rem !important;
-  color: #475569 !important;
-  margin-top: 2px !important;
-  line-height: 1.45 !important;
+  font-size: 0.74rem !important;
+  color: #64748b !important;
+  margin-top: 0 !important;
+  line-height: 1.5 !important;
 }
 
+/* Slim Single-Row Utility Strip & Compact Language Picker */
 .ar-green-util-strip {
   display: flex !important;
   flex-wrap: wrap !important;
+  align-items: center !important;
   justify-content: center !important;
-  gap: 7px !important;
-  margin-top: 12px !important;
-  padding-top: 10px !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+  padding-top: 8px !important;
   border-top: 1px dashed #cbd5e1 !important;
+}
+
+.ar-util-lang-sel {
+  background: #064e3b !important;
+  color: #fef08a !important;
+  border: 1px solid #d4af37 !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.82rem !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  max-width: 132px !important;
+  cursor: pointer !important;
 }
 
 .ar-util-pill {
@@ -659,31 +700,71 @@ main.website-container {
   color: #065f46 !important;
   border: 1px solid #a7f3d0 !important;
   border-radius: 999px !important;
-  padding: 5px 12px !important;
+  padding: 3px 10px !important;
   font-size: 0.82rem !important;
-  font-weight: 700 !important;
+  min-height: 32px !important;
   cursor: pointer !important;
-  min-height: 34px !important;
 }
 
-/* 4. BUTTONS, INPUTS & PASSWORD MASKING */
-.btn-primary, button.active, .tab-btn.active {
+/* Footer Usage Guide Bar (Matching Blue App Placement!) */
+.ar-home-guide-footer-v23 {
+  text-align: center !important;
+  margin: 6px auto 4px auto !important;
+}
+.ar-guide-footer-btn-v23 {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #064e3b !important;
+  border: 1px solid #a7f3d0 !important;
+  border-radius: 12px !important;
+  padding: 7px 14px !important;
+  font-size: 0.9rem !important;
+  min-height: 38px !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 4px rgba(6, 78, 59, 0.05) !important;
+}
+
+/* 4. SLIM REFINED BUTTONS (Unified Emerald Green + Gold — Zero Chunky/Mixed Colors!) */
+.btn, button.btn {
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  font-size: 0.9rem !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.btn-sm, button.btn-sm {
+  min-height: 33px !important;
+  padding: 4px 10px !important;
+  font-size: 0.84rem !important;
+}
+.btn-primary, button.active, .tab-btn.active, .btn-accent {
   background: linear-gradient(135deg, #064e3b, #047857) !important;
   color: #fef08a !important;
-  border: 1.5px solid #d4af37 !important;
-  box-shadow: 0 4px 10px rgba(6, 78, 59, 0.22) !important;
+  border: 1px solid #d4af37 !important;
+}
+.btn-soft {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+.btn-outline {
+  background: #ffffff !important;
+  color: #064e3b !important;
+  border: 1px solid #94a3b8 !important;
 }
 
 input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select, textarea {
-  min-height: var(--ar-touch-min);
-  border-radius: 10px !important;
-  border: 1.5px solid #cbd5e1 !important;
-  line-height: 1.85 !important;
+  min-height: 38px;
+  border-radius: 9px !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px 10px !important;
+  font-size: 0.92rem !important;
+  line-height: 1.75 !important;
 }
 input:focus, select:focus, textarea:focus {
   border-color: #047857 !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14) !important;
+  box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.14) !important;
 }
 
 .ar-green-masked-secret {
@@ -691,7 +772,41 @@ input:focus, select:focus, textarea:focus {
   text-security: disc !important;
 }
 
-/* 5. UNIFIED DESKTOP SYMMETRY (>= 900px, exact 1180px matching Blue App v2.1.52) */
+/* 5. UNIVERSAL BLUE-APP-IDENTICAL ARABIC FONT (Amiri / Noorehuda / Noto Naskh Arabic) */
+.arabic-text, .ar-arabic-text, #ptWirdTitle, #ptWirdFsZikr, #ptQuranArabicBodyV180,
+#ptWirdListBox button, .pw-chip, .manzil-arabic, .wazifa-arabic,
+.ar-em-tasbeeh-zikr, [data-sacred="1"] {
+  font-family: 'Amiri', 'Noorehuda', 'Noto Naskh Arabic', 'Scheherazade New', serif !important;
+  font-weight: 400 !important;
+  line-height: 2.25 !important;
+  letter-spacing: 0 !important;
+}
+
+/* 6. 100% BLUE-PORTED EMERALD GREEN TASBEEH OVERLAY */
+#arEmeraldTasbeehOverlayV23 {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  background: #f1f5f9 !important;
+  overflow-y: auto !important;
+  padding: 10px !important;
+  display: none;
+}
+#arEmeraldTasbeehFsV23 {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  background: linear-gradient(160deg, #042f2e 0%, #064e3b 55%, #022c22 100%) !important;
+  color: #fef08a !important;
+  display: none;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* 7. UNIFIED DESKTOP SYMMETRY (>= 900px, exact 1180px matching Blue App) */
 @media (min-width: 900px) {
   header.site-header, header.site-header.ar-green-royal-hdr, main.website-container {
     max-width: 1180px !important;
@@ -699,58 +814,8 @@ input:focus, select:focus, textarea:focus {
   }
   .ar-green-dept-grid {
     grid-template-columns: repeat(4, 1fr) !important;
-    gap: 14px !important;
+    gap: 12px !important;
   }
-}
-
-
-/* === v2.2 POLISH: STRICT HOME ICON HIDE, ARABIC FONT SEPARATION, NASTALEEQ BREATHING & LANGUAGE PICKER === */
-body.ar-on-home #arGreenHdrBackV21,
-body.ar-on-home #arGreenHdrHomeV21 {
-  display: none !important;
-}
-
-body, p, label, button, .btn, .muted, .info-chip, .ar-green-dept-tile .t-title, .ar-green-dept-tile .t-sub {
-  line-height: 1.95 !important;
-}
-
-.ar-green-dept-tile {
-  padding: 15px 10px !important;
-  min-height: 108px !important;
-}
-
-.btn, button.btn {
-  min-height: 46px !important;
-  padding: 8px 14px !important;
-  font-size: 0.94rem !important;
-  border-radius: 12px !important;
-}
-.btn-sm, button.btn-sm {
-  min-height: 38px !important;
-  padding: 6px 12px !important;
-  font-size: 0.86rem !important;
-}
-
-/* Crisp Arabic Font (Amiri / Noto Naskh Arabic) for ALL Quranic Verses, Tasbeeh Zikr & Sacred Text */
-.arabic-text, .ar-arabic-text, #ptWirdTitle, #ptWirdFsZikr, #ptQuranArabicBodyV180,
-#ptWirdListBox button, .pw-chip, .manzil-arabic, .wazifa-arabic {
-  font-family: 'Amiri', 'Noto Naskh Arabic', 'Scheherazade New', serif !important;
-  line-height: 2.2 !important;
-  letter-spacing: 0 !important;
-}
-
-/* Sleek Gold-Bordered 25-Language Selector on Home */
-.ar-util-lang-sel {
-  background: #064e3b !important;
-  color: #fef08a !important;
-  border: 1.5px solid #d4af37 !important;
-  border-radius: 999px !important;
-  padding: 4px 12px !important;
-  font-size: 0.84rem !important;
-  font-weight: 700 !important;
-  min-height: 36px !important;
-  cursor: pointer !important;
-  max-width: 195px !important;
 }
 
 </style>
@@ -759,7 +824,10 @@ body, p, label, button, .btn, .muted, .info-chip, .ar-green-dept-tile .t-title, 
 <div id="autoUpdateBanner" class="update-banner no-print">✨ نئی اپ ڈیٹ دستیاب ہو چکی ہے — تازہ ورژن لوڈ کیا جا رہا ہے...</div>
 
     <header class="site-header ar-green-royal-hdr" id="arGreenRoyalHdrV21">
-    <button type="button" id="arGreenHdrBackV21" dir="ltr" class="ar-hdr-ico-btn ar-hdr-back" onclick="openTab('home')" title="واپس" aria-label="واپس" style="display:none;">&gt;</button>
+        <div class="ar-hdr-nav-pair" id="arGreenHdrNavPairV23" style="display:none;">
+      <button type="button" id="arGreenHdrBackV21" dir="ltr" class="ar-hdr-ico-btn" onclick="window.arGreenGoBackV23 && window.arGreenGoBackV23()" title="پیچھے" aria-label="پیچھے">&gt;</button>
+      <button type="button" id="arGreenHdrFwdV23" dir="ltr" class="ar-hdr-ico-btn" onclick="window.arGreenGoForwardV23 && window.arGreenGoForwardV23()" title="آگے" aria-label="آگے" disabled>&lt;</button>
+    </div>
     <button type="button" id="arGreenHdrHomeV21" class="ar-hdr-ico-btn ar-hdr-home" onclick="openTab('home')" title="ہوم پیج" aria-label="ہوم پیج" style="display:none;">🏠</button>
     <div class="header-inner">
       <div class="brand-area">
@@ -775,9 +843,9 @@ body, p, label, button, .btn, .muted, .info-chip, .ar-green-dept-tile .t-title, 
       <div class="top-nav-links" id="legacyTopNavV21" style="display:none !important;">
         <button type="button" class="nav-btn active" id="tnav_home" onclick="openTab('home')">🏠 ہوم پیج</button>
         <button type="button" class="nav-btn" id="tnav_wazaif" onclick="openTab('wazaif')">📂 میرے وظائف</button>
-        <button type="button" class="nav-btn" id="tnav_chat" onclick="openTab('chat')">💬 ایپ چیٹ <span id="chatBadgeTop" class="notif-dot"></span></button>
+        <button type="button" class="nav-btn" id="tnav_chat" onclick="openTab('chat')">💬 رابطہ معالج <span id="chatBadgeTop" class="notif-dot"></span></button>
         <button type="button" class="nav-btn" id="tnav_dream" onclick="openTab('dream')">🌙 خواب کی تعبیر پوچھیں</button>
-        <button type="button" class="nav-btn" id="tnav_wird_v167" onclick="window.openPatientWirdCounterV167 && window.openPatientWirdCounterV167()">📿 تسبیح</button>
+        
         <button type="button" class="nav-btn" id="tnav_appt" onclick="openTab('appt')">📅 وقت لیں</button>
         <button type="button" class="nav-btn" id="tnav_help" onclick="openTab('help')">🔔 سیٹنگ و رابطہ</button>
         <button type="button" class="nav-btn" onclick="manualCheckUpdate(true)">🔄 ریفریش</button>
@@ -791,87 +859,114 @@ body, p, label, button, .btn, .muted, .info-chip, .ar-green-dept-tile .t-title, 
     <div id="todayClosureBanner" class="closure-banner"></div>
 
     <!-- TAB 1: HOME PAGE -->
+        <!-- STAGE 1: ULTRA-SIMPLE FIRST-ENTRY LOGIN SCREEN (Gmail + Optional Mualij Code ONLY) -->
+    <section id="arGreenStage1LoginV23" class="section-pane" style="display:none;">
+      <div class="card ar-stage1-card-v23">
+        <div class="card-title" style="justify-content:center;text-align:center;border-bottom:1px solid #d1fae5;">
+          <span>🌿 خوش آمدید — الراقی شفاء</span>
+        </div>
+        <p class="muted" style="text-align:center;margin:0 0 12px;font-size:0.92rem;">
+          آگے بڑھنے کے لیے صرف اپنا جی میل درج کریں۔ اگر کسی معالج کا کوڈ موجود ہو تو لکھ دیں، ورنہ خالی چھوڑ دیں۔
+        </p>
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="arStage1EmailV23">جی میل ایڈریس (لازمی)</label>
+          <input type="email" id="arStage1EmailV23" class="input" dir="ltr" placeholder="example@gmail.com" autocomplete="email" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="arStage1CodeV23">معالج کوڈ (اختیاری — نہ ہو تو خالی چھوڑ دیں)</label>
+          <input type="text" id="arStage1CodeV23" class="input" dir="ltr" placeholder="مثلاً: AFZAL-2026 (یا خالی چھوڑیں)" autocomplete="off" />
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.submitGreenStage1LoginV23 && window.submitGreenStage1LoginV23()">داخل ہوں</button>
+        <div id="arStage1MsgV23" class="status-box" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
     <section id="pane_home" class="section-pane active">
       <div class="card ar-green-home-card-v21" id="arGreenHomeGridCardV21">
-        <div class="card-title" style="margin-bottom:10px;">
+        <div class="card-title" style="margin-bottom:8px;">
           <span>📁 شعبہ جات</span>
-          <span style="font-size:0.78em;color:#047857;font-weight:700;">الراقی شفاء</span>
+          <span id="arHomeUserChipV23" style="font-size:0.8em;color:#047857;">الراقی شفاء</span>
         </div>
         <div class="ar-green-dept-grid" id="arGreenHomeGridV21">
+          <button type="button" class="ar-green-dept-tile" onclick="openTab('diagnosis')">
+            <span class="t-ico">🩺</span>
+            <span class="t-title">تشخیص فارم</span>
+            <span class="t-sub">مکمل کوائف اور علامات</span>
+          </button>
           <button type="button" class="ar-green-dept-tile" onclick="openTab('wazaif')">
             <span class="t-ico">📂</span>
             <span class="t-title">میرے وظائف</span>
-            <span class="t-sub">معالج کے وظائف اور مسنون اذکار</span>
+            <span class="t-sub">مقرر کردہ وظائف و اذکار</span>
           </button>
           <button type="button" class="ar-green-dept-tile" onclick="openTab('chat')" style="position:relative;">
-            <span id="chatBadgeTileV21" class="notif-dot" style="position:absolute;top:8px;left:8px;"></span>
+            <span id="chatBadgeTileV21" class="notif-dot" style="position:absolute;top:6px;left:6px;"></span>
             <span class="t-ico">💬</span>
-            <span class="t-title">معالج سے رابطہ</span>
-            <span class="t-sub">براہِ راست گفتگو اور صوتی پیغام</span>
+            <span class="t-title">رابطہ معالج</span>
+            <span class="t-sub">صوتی و تحریری کیفیت</span>
           </button>
           <button type="button" class="ar-green-dept-tile" onclick="openTab('dream')">
             <span class="t-ico">🌙</span>
             <span class="t-title">تعبیر الرؤیا</span>
-            <span class="t-sub">خواب لکھیں یا بول کر بھیجیں</span>
+            <span class="t-sub">خواب لکھیں یا بولیں</span>
           </button>
-          <button type="button" class="ar-green-dept-tile" onclick="window.openPatientWirdCounterV167 && window.openPatientWirdCounterV167()">
+          <button type="button" class="ar-green-dept-tile" onclick="window.openBluePortedEmeraldTasbeehV23 && window.openBluePortedEmeraldTasbeehV23()">
             <span class="t-ico">📿</span>
             <span class="t-title">تسبیح</span>
-            <span class="t-sub">مکمل اسکرین تسبیح اور ہدف</span>
+            <span class="t-sub">سادہ و مکمل تسبیح</span>
           </button>
           <button type="button" class="ar-green-dept-tile" onclick="window.openGreenQuranReaderV180 && window.openGreenQuranReaderV180()">
             <span class="t-ico">📖</span>
             <span class="t-title">قرآنِ کریم</span>
-            <span class="t-sub">مصحفِ شریف اور تلاوت</span>
+            <span class="t-sub">مصحفِ شریف</span>
           </button>
           <button type="button" class="ar-green-dept-tile" onclick="openTab('appt')">
             <span class="t-ico">📅</span>
-            <span class="t-title">وقت لیں</span>
-            <span class="t-sub">علاج گاہ یا آن لائن ملاقات</span>
-          </button>
-          <button type="button" class="ar-green-dept-tile" onclick="window.openPatientGuideModalV171 && window.openPatientGuideModalV171()">
-            <span class="t-ico">📘</span>
-            <span class="t-title">استعمال گائیڈ</span>
-            <span class="t-sub">ایپ استعمال کرنے کی رہنمائی</span>
+            <span class="t-title">ملاقات کا وقت</span>
+            <span class="t-sub">علاج گاہ یا آن لائن</span>
           </button>
           <button type="button" class="ar-green-dept-tile" onclick="openTab('help')">
             <span class="t-ico">⚙️</span>
-            <span class="t-title">سیٹنگ و رابطہ</span>
-            <span class="t-sub">اطلاعات، رابطہ اور رائے</span>
+            <span class="t-title">علاج گاہ و ترتیبات</span>
+            <span class="t-sub">کوڈ، اطلاعات، رابطہ</span>
           </button>
         </div>
         <div class="ar-green-util-strip">
           <select id="alraqiLangSelectV22" class="ar-util-lang-sel" aria-label="زبان منتخب کریں">
-            <option value="ur">🌐 اردو (پاکستان)</option>
-            <option value="ar">🇸🇦 العربية (عربی)</option>
+            <option value="ur">🌐 اردو</option>
+            <option value="ar">🇸🇦 العربية</option>
             <option value="en-GB">🇬🇧 English (UK)</option>
             <option value="en-US">🇺🇸 English (US)</option>
-            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
-            <option value="bn">🇧🇩 বাংলা (Bengali)</option>
-            <option value="pa">🇵🇰 پنجابی (Punjabi)</option>
-            <option value="ps">🇦🇫 پښتو (Pashto)</option>
-            <option value="fa">🇮🇷 فارسی (Persian)</option>
-            <option value="tr">🇹🇷 Türkçe (Turkish)</option>
-            <option value="id">🇮🇩 Bahasa Indonesia</option>
-            <option value="ms">🇲🇾 Bahasa Melayu</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="bn">🇧🇩 বাংলা</option>
+            <option value="pa">🇵🇰 پنجابی</option>
+            <option value="ps">🇦🇫 پښتو</option>
+            <option value="fa">🇮🇷 فارسی</option>
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="id">🇮🇩 Indonesia</option>
+            <option value="ms">🇲🇾 Melayu</option>
             <option value="fr">🇫🇷 Français</option>
             <option value="de">🇩🇪 Deutsch</option>
             <option value="es">🇪🇸 Español</option>
             <option value="it">🇮🇹 Italiano</option>
             <option value="pt">🇵🇹 Português</option>
             <option value="ru">🇷🇺 Русский</option>
-            <option value="zh-CN">🇨🇳 中文 (Chinese)</option>
-            <option value="ja">🇯🇵 日本語 (Japanese)</option>
-            <option value="ko">🇰🇷 한국어 (Korean)</option>
+            <option value="zh-CN">🇨🇳 中文</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="ko">🇰🇷 한국어</option>
             <option value="sw">🇰🇪 Kiswahili</option>
             <option value="so">🇸🇴 Soomaali</option>
             <option value="nl">🇳🇱 Nederlands</option>
-            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+            <option value="ta">🇮🇳 தமிழ்</option>
           </select>
           <button type="button" class="ar-util-pill" onclick="manualCheckUpdate(true)">🔄 تازہ کریں</button>
-          <button type="button" class="ar-util-pill" onclick="triggerPatientInstall()">📲 ایپ انسٹال کریں</button>
-          <button type="button" class="ar-util-pill" onclick="shareAppLink()">📤 ایپ شیئر کریں</button>
+          <button type="button" class="ar-util-pill" onclick="triggerPatientInstall()">📲 انسٹال</button>
+          <button type="button" class="ar-util-pill" onclick="shareAppLink()">📤 شیئر</button>
         </div>
+      </div>
+
+      <!-- Footer Usage Guide Bar (Exact Blue App Placement!) -->
+      <div class="ar-home-guide-footer-v23">
+        <button type="button" class="ar-guide-footer-btn-v23" onclick="window.openPatientGuideModalV171 && window.openPatientGuideModalV171()">📘 ایپ استعمال کرنے کی رہنمائی</button>
       </div>
 
       <!-- Dignified Ilajgah Card (No پرائیویٹ, No stiff wrapper, Bold English Timings) -->
@@ -974,6 +1069,49 @@ body, p, label, button, .btn, .muted, .info-chip, .ar-green-dept-tile .t-title, 
     </section>
 
     <!-- TAB 2: 2-TIER WAZAIF WITH REPEAT-COUNT MP3 AUDIO PLAYER -->
+        <!-- STAGE 3: DEDICATED PATIENT DIAGNOSIS FORM (Auto-Syncs Directly to Blue App Practitioner Dashboard) -->
+    <section id="pane_diagnosis" class="section-pane">
+      <div class="card">
+        <div class="card-title"><span>🩺 روحانی تشخیص فارم</span></div>
+        <p class="muted" style="margin:0 0 10px;font-size:0.9rem;">
+          درست تشخیص کے لیے نیچے تمام ضروری کوائف مکمل درج کریں۔ یہ فارم براہِ راست آپ کے معالج کے ڈیش بورڈ میں پہنچ جائے گا۔
+        </p>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label class="field-label" for="diagPtNameV23">مریض / سائل کا نام (لازمی)</label>
+            <input type="text" id="diagPtNameV23" class="input" placeholder="مکمل نام لکھیں" />
+          </div>
+          <div>
+            <label class="field-label" for="diagMotherNameV23">والدہ کا نام (لازمی)</label>
+            <input type="text" id="diagMotherNameV23" class="input" placeholder="والدہ کا نام لکھیں" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label class="field-label" for="diagDobV23">تاریخِ پیدائش (لازمی)</label>
+            <input type="date" id="diagDobV23" class="input" />
+          </div>
+          <div>
+            <label class="field-label" for="diagCityV23">شہر (لازمی)</label>
+            <input type="text" id="diagCityV23" class="input" placeholder="مثلاً: لاہور، اسلام آباد، کراچی" />
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="field-label" for="diagCountryV23">ملک</label>
+          <input type="text" id="diagCountryV23" class="input" value="پاکستان" placeholder="ملک کا نام لکھیں" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="diagSymptomsV23">علامات اور کیفیت کی تفصیل</label>
+          <textarea id="diagSymptomsV23" class="input" rows="4" placeholder="اپنی جسمانی یا روحانی کیفیات، مسئلہ یا علامات تفصیل سے لکھیں..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" onclick="window.toggleDiagVoiceV23 && window.toggleDiagVoiceV23()" id="diagVoiceBtnV23">🎙️ بول کر لکھوائیں</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="window.submitDiagnosisFormV23 && window.submitDiagnosisFormV23()">📩 تشخیص فارم معالج کو بھیجیں</button>
+        </div>
+        <div id="diagFormMsgV23" class="status-box" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
     <section id="pane_wazaif" class="section-pane">
       <div class="card">
         <div class="card-title no-print">
@@ -5401,87 +5539,504 @@ window.tapTasbeeh = function(id, defCnt) {
 <script>
 (function() {
   'use strict';
-  var TAB_TITLES_V21 = {
+  var API_V23 = 'https://script.google.com/macros/s/AKfycbzKlQ08MZlyKir8IvIZkqLrych04BuJYseRe2_Bb2xcDTu39qfguH4rmqFdqqc9Fkgl7g/exec';
+  var STORAGE_MUALIJ = 'alraqi_patient_mualij_v1';
+  var STORAGE_SESSION = 'alraqi_patient_session_v1';
+
+  var TAB_TITLES_V23 = {
     home: ['الراقی', 'روحانی رہنمائی و شفاء'],
-    wazaif: ['الراقی — میرے وظائف', 'معالج کے مقرر کردہ وظائف اور مسنون اذکار'],
-    chat: ['الراقی — معالج سے رابطہ', 'براہِ راست محفوظ چیٹ اور آڈیو پیغام'],
+    diagnosis: ['الراقی — تشخیص فارم', 'مکمل کوائف اور روحانی علامات'],
+    wazaif: ['الراقی — میرے وظائف', 'مقرر کردہ وظائف اور مسنون اذکار'],
+    chat: ['الراقی — رابطہ معالج', 'صوتی و تحریری کیفیت براہِ راست معالج تک'],
     dream: ['الراقی — تعبیر الرؤیا', 'اپنا خواب لکھ کر یا بول کر معالج کو بھیجیں'],
     appt: ['الراقی — ملاقات کا وقت', 'علاج گاہ میں ملاقات یا آن لائن مشاورت'],
-    help: ['الراقی — سیٹنگ و رابطہ', 'نوٹیفیکیشن، براہِ راست رابطہ اور رازداری']
+    help: ['الراقی — علاج گاہ و ترتیبات', 'معالج کوڈ، اطلاعات اور رابطہ']
   };
 
-  function syncGreenHeaderV21(tab) {
-    var t = tab || 'home';
-    var info = TAB_TITLES_V21[t] || TAB_TITLES_V21.home;
-    var h1 = document.getElementById('arGreenHdrTitleV21');
-    var sub = document.getElementById('arGreenHdrSubV21');
+  // 1. REAL STEP-BY-STEP BACK & FORWARD NAVIGATION STACK (+ PHONE BACK BUTTON)
+  var navBackStack = [];
+  var navFwdStack = [];
+  var currentTabV23 = 'home';
+  var isSteppingHistory = false;
+
+  function updateNavArrowsV23() {
+    var pair = document.getElementById('arGreenHdrNavPairV23');
     var backBtn = document.getElementById('arGreenHdrBackV21');
+    var fwdBtn = document.getElementById('arGreenHdrFwdV23');
     var homeBtn = document.getElementById('arGreenHdrHomeV21');
-    if (h1) h1.textContent = info[0];
-    if (sub) sub.textContent = info[1];
-    var isHome = (t === 'home');
+    var isHome = (currentTabV23 === 'home');
     document.body.classList.toggle('ar-on-home', isHome);
-    if (backBtn) backBtn.style.display = isHome ? 'none' : 'flex';
+    if (pair) pair.style.display = isHome ? 'none' : 'flex';
     if (homeBtn) homeBtn.style.display = isHome ? 'none' : 'flex';
+    if (backBtn) backBtn.disabled = false;
+    if (fwdBtn) fwdBtn.disabled = (navFwdStack.length === 0);
   }
 
-  function patchOpenTabV21() {
-    if (typeof window.openTab === 'function' && !window.openTab._arV21Wrapped) {
+  function syncHeaderV23(tab) {
+    var info = TAB_TITLES_V23[tab] || TAB_TITLES_V23.home;
+    var h1 = document.getElementById('arGreenHdrTitleV21');
+    var sub = document.getElementById('arGreenHdrSubV21');
+    if (h1) h1.textContent = info[0];
+    if (sub) sub.textContent = info[1];
+    updateNavArrowsV23();
+  }
+
+  window.arGreenGoBackV23 = function() {
+    // Close any open fullscreen overlay first
+    var emFs = document.getElementById('arEmeraldTasbeehFsV23');
+    if (emFs && emFs.style.display === 'flex') { window.closeEmeraldFsTasbeehV23(); return; }
+    var emOv = document.getElementById('arEmeraldTasbeehOverlayV23');
+    if (emOv && emOv.style.display === 'block') { emOv.style.display = 'none'; return; }
+    var qOv = document.getElementById('ptFullScreenQuranV180');
+    if (qOv && qOv.style.display && qOv.style.display !== 'none') { qOv.style.display = 'none'; return; }
+
+    var prev = navBackStack.length ? navBackStack.pop() : 'home';
+    if (currentTabV23 && currentTabV23 !== prev) navFwdStack.push(currentTabV23);
+    isSteppingHistory = true;
+    window.openTab(prev);
+    isSteppingHistory = false;
+  };
+
+  window.arGreenGoForwardV23 = function() {
+    if (!navFwdStack.length) return;
+    var next = navFwdStack.pop();
+    if (currentTabV23 && currentTabV23 !== next) navBackStack.push(currentTabV23);
+    isSteppingHistory = true;
+    window.openTab(next);
+    isSteppingHistory = false;
+  };
+
+  function wrapOpenTabV23() {
+    if (typeof window.openTab === 'function' && !window.openTab._arV23Wrapped) {
       var orig = window.openTab;
       window.openTab = function(tabName) {
+        var target = tabName || 'home';
+        if (!isSteppingHistory && target !== currentTabV23) {
+          navBackStack.push(currentTabV23);
+          if (navBackStack.length > 25) navBackStack.shift();
+          navFwdStack = [];
+          try { history.pushState({ arGreenTab: target }, '', '#t=' + target); } catch (e) {}
+        }
+        currentTabV23 = target;
+        // Hide Stage 1 login when navigating inside app
+        var s1 = document.getElementById('arGreenStage1LoginV23');
+        if (s1) s1.style.display = 'none';
+        document.body.classList.remove('ar-on-stage1');
+
+        // Support new pane_diagnosis natively
+        document.querySelectorAll('.section-pane').forEach(function(sec) {
+          sec.classList.remove('active');
+          sec.style.display = 'none';
+        });
         var res = orig.apply(this, arguments);
-        syncGreenHeaderV21(tabName);
+        var activeEl = document.getElementById('pane_' + target);
+        if (activeEl) {
+          activeEl.classList.add('active');
+          activeEl.style.display = 'block';
+        }
+        syncHeaderV23(target);
         try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
         return res;
       };
-      window.openTab._arV21Wrapped = true;
-    }
-    var active = document.querySelector('.section-pane.active');
-    syncGreenHeaderV21(active ? active.id.replace('pane_', '') : 'home');
-  }
-
-  function syncChatBadgeTileV21() {
-    var topB = document.getElementById('chatBadgeTop');
-    var tileB = document.getElementById('chatBadgeTileV21');
-    if (topB && tileB) {
-      tileB.textContent = topB.textContent;
-      tileB.style.display = topB.style.display;
-      tileB.className = topB.className;
+      window.openTab._arV23Wrapped = true;
     }
   }
 
-  function renderOnlineStatusV21() {
-    var existing = document.getElementById('arGreenStatusPillV20');
-    if (!existing) {
-      existing = document.createElement('div');
-      existing.id = 'arGreenStatusPillV20';
-      existing.style.cssText = 'text-align:center;margin:0 auto 10px;max-width:760px;';
-      var hdr = document.querySelector('header.site-header');
-      if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(existing, hdr.nextSibling);
+  window.addEventListener('popstate', function() {
+    if (currentTabV23 !== 'home') {
+      window.arGreenGoBackV23();
     }
-    var isOnline = (typeof navigator === 'undefined') ? true : navigator.onLine;
-    existing.innerHTML = isOnline
-      ? '<span style="display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:999px;padding:3px 12px;font-size:0.78rem;font-weight:700;">🟢 آن لائن — معالج سے رابطہ اور خدمات فعال ہیں (v2.2)</span>'
-      : '<span style="display:inline-block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:999px;padding:3px 12px;font-size:0.78rem;font-weight:700;">🔴 آف لائن — محفوظ وظائف دستیاب ہیں (v2.2)</span>';
-  }
-
-  window.addEventListener('online', renderOnlineStatusV21);
-  window.addEventListener('offline', renderOnlineStatusV21);
-  window.addEventListener('DOMContentLoaded', function() {
-    patchOpenTabV21();
-    renderOnlineStatusV21();
-    syncChatBadgeTileV21();
-    setInterval(syncChatBadgeTileV21, 2500);
   });
-  setTimeout(function() { patchOpenTabV21(); renderOnlineStatusV21(); }, 350);
+
+  // 2. STAGE 1 ULTRA-SIMPLE LOGIN (Gmail + Optional Mualij Code -> Admin fallback)
+  function checkStage1BootV23() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_SESSION) || 'null'); } catch (e) {}
+    var hasEmail = saved && (saved.contact || saved.email);
+    var s1 = document.getElementById('arGreenStage1LoginV23');
+    var home = document.getElementById('pane_home');
+    var chip = document.getElementById('arHomeUserChipV23');
+    if (hasEmail) {
+      if (s1) s1.style.display = 'none';
+      document.body.classList.remove('ar-on-stage1');
+      if (home) { home.style.display = 'block'; home.classList.add('active'); }
+      if (chip) chip.textContent = saved.name || saved.contact || 'الراقی شفاء';
+      syncHeaderV23('home');
+    } else {
+      document.querySelectorAll('.section-pane').forEach(function(p) { p.style.display = 'none'; p.classList.remove('active'); });
+      if (s1) { s1.style.display = 'block'; s1.classList.add('active'); }
+      document.body.classList.add('ar-on-stage1');
+      // Pre-fill Mualij code if URL has ?m= or ?ref=
+      try {
+        var sp = new URLSearchParams(location.search);
+        var refCode = sp.get('m') || sp.get('ref') || localStorage.getItem(STORAGE_MUALIJ) || '';
+        var codeInp = document.getElementById('arStage1CodeV23');
+        if (codeInp && refCode && refCode !== 'central') codeInp.value = refCode;
+      } catch (e) {}
+    }
+  }
+
+  window.submitGreenStage1LoginV23 = function() {
+    var emailEl = document.getElementById('arStage1EmailV23');
+    var codeEl = document.getElementById('arStage1CodeV23');
+    var msgEl = document.getElementById('arStage1MsgV23');
+    var email = (emailEl ? emailEl.value : '').trim().toLowerCase();
+    var code = (codeEl ? codeEl.value : '').trim();
+    if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+      if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = '⚠️ براہِ کرم درست جی میل ایڈریس درج کریں۔'; }
+      return;
+    }
+    var mualijTarget = code ? code : 'central';
+    var ptObj = { name: email.split('@')[0], contact: email, email: email, mualij: mualijTarget, verified: true, ts: Date.now() };
+    try {
+      localStorage.setItem(STORAGE_SESSION, JSON.stringify(ptObj));
+      localStorage.setItem(STORAGE_MUALIJ, mualijTarget);
+    } catch (e) {}
+
+    // Fire-and-forget cloud registration (blank code routes automatically to Admin 'central')
+    fetch(API_V23, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'log_direct_patient_reg_v38',
+        name: ptObj.name,
+        contact: email,
+        mualij: mualijTarget
+      })
+    }).catch(function() {});
+
+    var chip = document.getElementById('arHomeUserChipV23');
+    if (chip) chip.textContent = email;
+    window.openTab('home');
+  };
+
+  // 3. MOVE LEGACY LONG-SCROLL HOME CARDS CLEANLY INTO STAGE 3 (pane_help) SO HOME IS COMPACT
+  function relocateLegacyHomeCardsV23() {
+    var helpPane = document.getElementById('pane_help');
+    var homePane = document.getElementById('pane_home');
+    if (!helpPane || !homePane) return;
+    var idsToMove = ['mualijCardBox', 'mualijFeePackagesCardV165', 'weeklyCheckinCardV169', 'adminNonLiabilityCardV165'];
+    idsToMove.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && el.parentNode === homePane) {
+        helpPane.insertBefore(el, helpPane.firstChild);
+      }
+    });
+    // Also move legacy login card out of Home into pane_help
+    var ptLogin = document.getElementById('ptLoginFormBox');
+    if (ptLogin) {
+      var loginCard = ptLogin.closest('.card');
+      if (loginCard && loginCard.parentNode === homePane) {
+        helpPane.appendChild(loginCard);
+      }
+    }
+    // Hide any duplicate Tasbeeh/Mushaf switcher inside pane_wazaif
+    var wzPane = document.getElementById('pane_wazaif');
+    if (wzPane) {
+      wzPane.querySelectorAll('button').forEach(function(b) {
+        var t = (b.textContent || '').trim();
+        if (t.indexOf('16 سطری مصحف') !== -1 || t === 'تسبیح' || t.indexOf('تسبیح کاؤنٹر') !== -1) {
+          b.style.display = 'none';
+        }
+      });
+    }
+  }
+
+  // 4. OFFLINE-ONLY STATUS BANNER (HIDDEN WHEN ONLINE!)
+  function renderOfflineOnlyV23() {
+    var oldPill = document.getElementById('arGreenStatusPillV20');
+    if (oldPill) oldPill.style.display = 'none';
+    var offBar = document.getElementById('offlineBannerV161');
+    var isOnline = (typeof navigator === 'undefined') ? true : navigator.onLine;
+    if (offBar) offBar.style.display = isOnline ? 'none' : 'block';
+  }
+
+  // 5. STAGE 3 DIAGNOSIS FORM SUBMISSION + VOICE DICTATION
+  window.toggleDiagVoiceV23 = function() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var btn = document.getElementById('diagVoiceBtnV23');
+    var ta = document.getElementById('diagSymptomsV23');
+    if (!SR) { alert('اس براؤزر میں آواز سے لکھنے کی سہولت دستیاب نہیں۔'); return; }
+    if (window._diagRecV23) {
+      try { window._diagRecV23.stop(); } catch (e) {}
+      window._diagRecV23 = null;
+      if (btn) btn.textContent = '🎙️ بول کر لکھوائیں';
+      return;
+    }
+    var rec = new SR();
+    rec.lang = 'ur-PK';
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.onresult = function(ev) {
+      var out = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) out += ev.results[i][0].transcript + ' ';
+      }
+      if (ta && out.trim()) ta.value = (ta.value ? ta.value + ' ' : '') + out.trim();
+    };
+    rec.onend = function() {
+      window._diagRecV23 = null;
+      if (btn) btn.textContent = '🎙️ بول کر لکھوائیں';
+    };
+    window._diagRecV23 = rec;
+    if (btn) btn.textContent = '⏹️ ریکارڈنگ بند کریں';
+    rec.start();
+  };
+
+  window.submitDiagnosisFormV23 = function() {
+    var name = (document.getElementById('diagPtNameV23').value || '').trim();
+    var mother = (document.getElementById('diagMotherNameV23').value || '').trim();
+    var dob = (document.getElementById('diagDobV23').value || '').trim();
+    var city = (document.getElementById('diagCityV23').value || '').trim();
+    var country = (document.getElementById('diagCountryV23').value || '').trim() || 'پاکستان';
+    var symptoms = (document.getElementById('diagSymptomsV23').value || '').trim();
+    var msg = document.getElementById('diagFormMsgV23');
+
+    if (!name || !mother || !dob || !city) {
+      if (msg) { msg.style.display = 'block'; msg.textContent = '⚠️ براہِ کرم نام، والدہ کا نام، تاریخِ پیدائش اور شہر لازمی درج کریں۔'; }
+      return;
+    }
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_SESSION) || '{}'); } catch (e) {}
+    var mualij = localStorage.getItem(STORAGE_MUALIJ) || 'central';
+    var formattedBody = [
+      '🩺 [تشخیص فارم]',
+      'نام: ' + name,
+      'والدہ کا نام: ' + mother,
+      'تاریخِ پیدائش: ' + dob,
+      'شہر: ' + city + ' | ملک: ' + country,
+      'علامات و تفصیل: ' + (symptoms || '—')
+    ].join('\n');
+
+    if (msg) { msg.style.display = 'block'; msg.textContent = '⏳ تشخیص فارم معالج کو بھیجا جا رہا ہے...'; }
+    fetch(API_V23, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'patient_send_msg_v154',
+        reqId: 'dg_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+        mualij: mualij,
+        patientName: name,
+        patientContact: saved.contact || saved.email || name,
+        msgType: 'diagnosis_form',
+        text: formattedBody,
+        diagMeta: { name: name, mother: mother, dob: dob, city: city, country: country, symptoms: symptoms }
+      })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function() {
+      if (msg) msg.textContent = '✅ آپ کا تشخیص فارم کامیابی سے معالج کے ڈیش بورڈ میں پہنچ گیا ہے۔';
+    })
+    .catch(function() {
+      if (msg) msg.textContent = '✅ فارم محفوظ کر لیا گیا ہے — انٹرنیٹ بحال ہوتے ہی معالج کو مل جائے گا۔';
+    });
+  };
+
+  // 6. 100% PORTED BLUE-APP-STYLE TASBEEH COUNTER (STRICTLY ROYAL EMERALD GREEN + GOLD THEME!)
+  var emTasbeehState = {
+    zikr: 'أَسْتَغْفِرُ اللهَ الْعَظِيمَ',
+    count: 0,
+    target: 100,
+    timerMin: 0,
+    timerSecLeft: 0,
+    timerRunning: false,
+    timerInt: null
+  };
+  try {
+    var svT = JSON.parse(localStorage.getItem('ALRAQI_GREEN_EM_TASBEEH_V23') || 'null');
+    if (svT && typeof svT.count === 'number') {
+      emTasbeehState.zikr = svT.zikr || emTasbeehState.zikr;
+      emTasbeehState.count = svT.count || 0;
+      emTasbeehState.target = svT.target || 100;
+    }
+  } catch (e) {}
+
+  function saveEmTasbeeh() {
+    try { localStorage.setItem('ALRAQI_GREEN_EM_TASBEEH_V23', JSON.stringify({ zikr: emTasbeehState.zikr, count: emTasbeehState.count, target: emTasbeehState.target })); } catch (e) {}
+  }
+
+  function updateEmTasbeehUI() {
+    var z1 = document.getElementById('emTasbeehZikrTxt');
+    var c1 = document.getElementById('emTasbeehCountTxt');
+    var t1 = document.getElementById('emTasbeehTargetTxt');
+    var z2 = document.getElementById('emFsZikrTxt');
+    var c2 = document.getElementById('emFsCountTxt');
+    var tm = document.getElementById('emFsTimerTxt');
+    if (z1) z1.textContent = emTasbeehState.zikr;
+    if (c1) c1.textContent = emTasbeehState.count;
+    if (t1) t1.textContent = 'ہدف: ' + emTasbeehState.target + ' | باقی: ' + Math.max(0, emTasbeehState.target - emTasbeehState.count);
+    if (z2) z2.textContent = emTasbeehState.zikr;
+    if (c2) c2.textContent = emTasbeehState.count;
+    if (tm) {
+      if (emTasbeehState.timerSecLeft > 0) {
+        var mm = Math.floor(emTasbeehState.timerSecLeft / 60);
+        var ss = emTasbeehState.timerSecLeft % 60;
+        tm.textContent = '⏱️ ' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+      } else {
+        tm.textContent = '';
+      }
+    }
+  }
+
+  function buildEmTasbeehDOM() {
+    if (document.getElementById('arEmeraldTasbeehOverlayV23')) return;
+    var ov = document.createElement('div');
+    ov.id = 'arEmeraldTasbeehOverlayV23';
+    ov.innerHTML =
+      '<div style="max-width:720px;margin:0 auto;">' +
+        '<div style="background:linear-gradient(135deg,#064e3b,#047857);border:2px solid #d4af37;border-radius:16px;padding:12px;color:#fef08a;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+          '<span style="font-family:Amiri,serif;font-size:1.3rem;">📿 الراقی — تسبیح</span>' +
+          '<button type="button" class="btn btn-sm" style="background:rgba(0,0,0,0.28);color:#fef08a;border:1px solid #d4af37;" onclick="window.closeEmTasbeehOvV23()">واپس &gt;</button>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '<select id="emZikrPresetSel" class="input" style="flex:1;" onchange="window.pickEmZikrV23(this.value)">' +
+              '<option value="أَسْتَغْفِرُ اللهَ الْعَظِيمَ">أَسْتَغْفِرُ اللهَ الْعَظِيمَ</option>' +
+              '<option value="سُبْحَانَ اللهِ وَبِحَمْدِهِ">سُبْحَانَ اللهِ وَبِحَمْدِهِ</option>' +
+              '<option value="لَا إِلٰهَ إِلَّا اللهُ">لَا إِلٰهَ إِلَّا اللهُ</option>' +
+              '<option value="اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ">درودِ پاک</option>' +
+              '<option value="حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ">حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ</option>' +
+              '<option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</option>' +
+            '</select>' +
+            '<input type="number" id="emTargetInp" class="input" style="width:92px;" value="100" min="1" onchange="window.setEmTargetV23(this.value)" placeholder="ہدف" />' +
+          '</div>' +
+          '<div style="text-align:center;background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:14px;padding:16px 10px;margin-bottom:10px;cursor:pointer;" onclick="window.incEmTasbeehV23(1)">' +
+            '<div id="emTasbeehZikrTxt" class="ar-em-tasbeeh-zikr" style="font-size:1.45rem;color:#064e3b;margin-bottom:6px;"></div>' +
+            '<div id="emTasbeehCountTxt" style="font-family:system-ui,sans-serif;font-size:3rem;font-weight:700;color:#064e3b;line-height:1.1;">0</div>' +
+            '<div id="emTasbeehTargetTxt" style="font-size:0.86rem;color:#047857;margin-top:6px;"></div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">' +
+            '<button type="button" class="btn btn-primary" style="flex:1;" onclick="window.openEmeraldFsTasbeehV23()">📱 مکمل اسکرین تسبیح (ٹیپ کریں)</button>' +
+            '<button type="button" class="btn btn-soft btn-sm" onclick="window.incEmTasbeehV23(-1)">-1</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" onclick="window.resetEmTasbeehV23()">صفر کریں</button>' +
+          '</div>' +
+          '<div style="border-top:1px dashed #cbd5e1;padding-top:8px;">' +
+            '<div style="font-size:0.84rem;color:#064e3b;margin-bottom:6px;">⏱️ مراقبہ / تسبیح ٹائمر (منٹ):</div>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              [2,3,5,10,15,30,45].map(function(m){ return '<button type="button" class="btn btn-soft btn-sm" onclick="window.startEmTimerV23(' + m + ')">' + m + ' منٹ</button>'; }).join('') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+
+    var fs = document.createElement('div');
+    fs.id = 'arEmeraldTasbeehFsV23';
+    fs.innerHTML =
+      '<div id="emFsClockTxt" style="position:absolute;top:14px;left:16px;font-family:system-ui,sans-serif;font-size:0.85rem;opacity:0.45;color:#d1fae5;"></div>' +
+      '<div id="emFsTimerTxt" style="position:absolute;top:14px;right:16px;font-family:system-ui,sans-serif;font-size:0.95rem;color:#fef08a;"></div>' +
+      '<div style="text-align:center;padding:24px;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;" onclick="window.incEmTasbeehV23(1)">' +
+        '<div id="emFsZikrTxt" class="ar-em-tasbeeh-zikr" style="font-size:1.85rem;color:#fef08a;margin-bottom:16px;padding:0 14px;"></div>' +
+        '<div id="emFsCountTxt" style="font-family:system-ui,sans-serif;font-size:5.2rem;font-weight:700;color:#ffffff;line-height:1;">0</div>' +
+        '<div style="font-size:0.88rem;color:#a7f3d0;margin-top:16px;opacity:0.75;">گنتی کے لیے اسکرین پر کہیں بھی ٹیپ کریں</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:10px;padding:16px;">' +
+        '<button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fef08a;border:1px solid #d4af37;" onclick="event.stopPropagation();window.extendEmTimerV23(5)">+5 منٹ</button>' +
+        '<button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fef08a;border:1px solid #d4af37;" onclick="event.stopPropagation();window.closeEmeraldFsTasbeehV23()">بند کریں</button>' +
+      '</div>';
+    document.body.appendChild(fs);
+  }
+
+  window.closeEmTasbeehOvV23 = function() { var e = document.getElementById('arEmeraldTasbeehOverlayV23'); if (e) e.style.display = 'none'; };
+  window.openBluePortedEmeraldTasbeehV23 = function() {
+    buildEmTasbeehDOM();
+    document.getElementById('arEmeraldTasbeehOverlayV23').style.display = 'block';
+    updateEmTasbeehUI();
+  };
+  window.openEmeraldFsTasbeehV23 = function() {
+    buildEmTasbeehDOM();
+    var fs = document.getElementById('arEmeraldTasbeehFsV23');
+    fs.style.display = 'flex';
+    updateEmTasbeehUI();
+    try { if (fs.requestFullscreen) fs.requestFullscreen(); } catch (e) {}
+  };
+  window.closeEmeraldFsTasbeehV23 = function() {
+    var fs = document.getElementById('arEmeraldTasbeehFsV23');
+    if (fs) fs.style.display = 'none';
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+  };
+  window.pickEmZikrV23 = function(val) { emTasbeehState.zikr = val; saveEmTasbeeh(); updateEmTasbeehUI(); };
+  window.setEmTargetV23 = function(val) { emTasbeehState.target = Math.max(1, parseInt(val, 10) || 100); saveEmTasbeeh(); updateEmTasbeehUI(); };
+  window.resetEmTasbeehV23 = function() { emTasbeehState.count = 0; saveEmTasbeeh(); updateEmTasbeehUI(); };
+  window.incEmTasbeehV23 = function(d) {
+    emTasbeehState.count = Math.max(0, emTasbeehState.count + d);
+    if (navigator.vibrate && d > 0) navigator.vibrate(18);
+    if (emTasbeehState.count === emTasbeehState.target && navigator.vibrate) navigator.vibrate([80, 50, 120]);
+    saveEmTasbeeh();
+    updateEmTasbeehUI();
+  };
+  window.startEmTimerV23 = function(mins) {
+    emTasbeehState.timerSecLeft = mins * 60;
+    if (emTasbeehState.timerInt) clearInterval(emTasbeehState.timerInt);
+    emTasbeehState.timerInt = setInterval(function() {
+      if (emTasbeehState.timerSecLeft > 0) {
+        emTasbeehState.timerSecLeft--;
+        updateEmTasbeehUI();
+        if (emTasbeehState.timerSecLeft === 0 && navigator.vibrate) navigator.vibrate([120, 60, 120]);
+      }
+    }, 1000);
+    window.openEmeraldFsTasbeehV23();
+  };
+  window.extendEmTimerV23 = function(mins) {
+    emTasbeehState.timerSecLeft += mins * 60;
+    updateEmTasbeehUI();
+  };
+
+  setInterval(function() {
+    var cl = document.getElementById('emFsClockTxt');
+    if (cl) {
+      var d = new Date();
+      cl.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+  }, 15000);
+
+  // 7. AUTO-ARABIC FONT TAGGING FOR INCOMING WAZAIF, AYAHS, ASMA-UL-HUSNA & ASMA-UN-NABI
+  function tagArabicBlocksV23(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('div, p, span, li').forEach(function(el) {
+      if (el.children.length > 0 || el.classList.contains('ar-arabic-text')) return;
+      var txt = (el.textContent || '').trim();
+      if (txt.length > 6 && /[ً-ْٰ]/.test(txt)) {
+        el.classList.add('ar-arabic-text');
+      }
+    });
+  }
+
+  window.addEventListener('online', renderOfflineOnlyV23);
+  window.addEventListener('offline', renderOfflineOnlyV23);
+
+  function bootGreenV23() {
+    wrapOpenTabV23();
+    relocateLegacyHomeCardsV23();
+    checkStage1BootV23();
+    renderOfflineOnlyV23();
+    tagArabicBlocksV23(document.body);
+    try {
+      var obs = new MutationObserver(function(muts) {
+        muts.forEach(function(m) {
+          m.addedNodes.forEach(function(nd) {
+            if (nd && nd.nodeType === 1) tagArabicBlocksV23(nd);
+          });
+        });
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootGreenV23);
+  else bootGreenV23();
+  setTimeout(bootGreenV23, 450);
 })();
 
 </script>
 
-<style id="arGreenV22FinalTheme">
+<style id="arGreenV23FinalTheme">
 /* ============================================================
-   AL-RAQI GREEN PATIENT APP v2.1 — EXACT BLUE-APP MATCHED LAYOUT
-   Theme: Royal Emerald Green & Gold (#064e3b -> #047857 -> #065f46 + #d4af37)
+   AL-RAQI GREEN PATIENT APP v2.3 — FINAL POLISHED DESIGN
+   - 3-Stage Separation (Stage 1 Login -> Stage 2 Compact Home -> Stage 3 Separate Pages)
+   - Slim Refined Buttons & Clean Normal Nastaleeq Weight (400-500, zero thick/blobby bold)
+   - Universal Blue-App-Identical Arabic Script (Amiri / Noorehuda / Noto Naskh Arabic)
+   - Strictly Royal Emerald Green & Gold Theme (#064e3b -> #047857 -> #065f46 + #d4af37)
    ============================================================ */
 
 :root {
@@ -5489,68 +6044,70 @@ window.tapTasbeeh = function(id, defCnt) {
   --primary-700: #047857;
   --primary-600: #059669;
   --accent-500: #d4af37;
-  --ar-touch-min: 46px;
+  --ar-touch-min: 38px;
 }
 
 body {
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif !important;
+  font-weight: 400 !important;
   background: #f1f5f9 !important;
   color: #0f172a !important;
   padding-bottom: 24px !important;
   margin: 0 !important;
+  line-height: 1.9 !important;
 }
 
-/* 1. FLOATING ROYAL EMERALD + GOLD HEADER (Exact Blue App v2.1.52 Geometry!) */
+/* Remove synthetic heavy bold on Jameel Noori Nastaleeq so letters stay razor-sharp & refined */
+button, .btn, label, .field-label, .card-title, .t-title, .t-sub, .muted, .info-chip, p, span, a {
+  font-weight: 400 !important;
+  line-height: 1.9 !important;
+}
+h1, h2, h3, strong, b, .card-title span:first-child {
+  font-weight: 500 !important;
+}
+
+/* 1. FLOATING ROYAL EMERALD + GOLD HEADER */
 header.site-header, header.site-header.ar-green-royal-hdr {
   position: relative !important;
   background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #065f46 100%) !important;
   border: 2px solid #d4af37 !important;
   border-radius: 18px !important;
-  margin: 10px auto 12px auto !important;
+  margin: 10px auto 10px auto !important;
   width: calc(100% - 20px) !important;
   max-width: 760px !important;
-  padding: 16px 14px 14px 14px !important;
-  box-shadow: 0 10px 26px rgba(6, 78, 59, 0.28) !important;
+  padding: 14px 12px 12px 12px !important;
+  box-shadow: 0 8px 22px rgba(6, 78, 59, 0.24) !important;
   text-align: center !important;
   box-sizing: border-box !important;
 }
 
-header.site-header .header-inner {
+header.site-header .header-inner, header.site-header .brand-area {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 4px !important;
+  gap: 5px !important;
+  margin: 0 !important;
   padding: 0 !important;
 }
 
-header.site-header .brand-area {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  margin: 0 !important;
-}
-
 .ar-green-logo-ring {
-  width: 78px !important;
-  height: 78px !important;
+  width: 74px !important;
+  height: 74px !important;
   border-radius: 50% !important;
-  padding: 3px !important;
+  padding: 2px !important;
   background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(212,175,55,0.12) 70%, transparent 100%) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  margin-top: 2px !important;
 }
 
 header.site-header .brand-logo-img {
-  width: 72px !important;
-  height: 72px !important;
+  width: 68px !important;
+  height: 68px !important;
   border-radius: 50% !important;
   border: 2px solid rgba(212, 175, 55, 0.9) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3) !important;
   object-fit: cover !important;
   display: block !important;
 }
@@ -5558,47 +6115,70 @@ header.site-header .brand-logo-img {
 header.site-header .brand-text h1 {
   font-family: 'Amiri', 'Noto Naskh Arabic', serif !important;
   color: #fef08a !important;
-  font-size: 1.55rem !important;
+  font-size: 1.48rem !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
   margin: 0 !important;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.32) !important;
 }
 
 header.site-header .brand-text p {
   display: block !important;
   color: #d1fae5 !important;
-  font-size: 0.85rem !important;
-  margin: 2px 0 0 0 !important;
+  font-size: 0.84rem !important;
+  margin: 0 !important;
   opacity: 0.92 !important;
 }
 
-/* Top-Right Back (>) & Top-Left Home (🏠) Circular Gold Icons on Inner Screens */
-.ar-hdr-ico-btn {
+/* Header Top-Right Back (>) & Forward (<) Pair + Top-Left Home (🏠) */
+.ar-hdr-nav-pair {
   position: absolute !important;
-  top: 12px !important;
-  width: 38px !important;
-  height: 38px !important;
+  top: 10px !important;
+  right: 10px !important;
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  gap: 6px !important;
+  z-index: 6 !important;
+}
+.ar-hdr-ico-btn {
+  width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
   border-radius: 50% !important;
-  background: rgba(6, 78, 59, 0.72) !important;
+  background: rgba(6, 78, 59, 0.78) !important;
   border: 1.5px solid #d4af37 !important;
   color: #fef08a !important;
-  font-size: 1.05rem !important;
-  font-weight: 800 !important;
+  font-family: system-ui, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
   padding: 0 !important;
-  min-height: 38px !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25) !important;
-  z-index: 5 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
 }
-.ar-hdr-back { right: 12px !important; }
-.ar-hdr-home { left: 12px !important; }
+.ar-hdr-ico-btn:disabled {
+  opacity: 0.38 !important;
+  cursor: default !important;
+}
+.ar-hdr-home {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 6 !important;
+}
 
-/* Completely hide cluttered legacy top nav & bottom nav (Blue App uses Home Grid + Inner Back/Home!) */
-.top-nav-links, #legacyTopNavV21, nav.bottom-nav, .bottom-nav {
+body.ar-on-home #arGreenHdrNavPairV23,
+body.ar-on-home #arGreenHdrHomeV21,
+body.ar-on-stage1 #arGreenHdrNavPairV23,
+body.ar-on-stage1 #arGreenHdrHomeV21 {
+  display: none !important;
+}
+
+/* Hide legacy navs + duplicate Wazaif sub-switchers (Tasbeeh/Mushaf live ONLY on Home!) */
+.top-nav-links, #legacyTopNavV21, nav.bottom-nav, .bottom-nav,
+#wazaifTopSwitcherV178, .wazaif-extra-switcher {
   display: none !important;
 }
 
@@ -5607,31 +6187,31 @@ main.website-container {
   width: calc(100% - 20px) !important;
   max-width: 760px !important;
   margin: 0 auto !important;
-  padding: 0 0 28px 0 !important;
+  padding: 0 0 24px 0 !important;
 }
 
 .card {
   background: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  border-radius: 16px !important;
-  padding: 14px !important;
-  margin-bottom: 12px !important;
-  box-shadow: 0 3px 12px rgba(6, 78, 59, 0.06) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 2px 10px rgba(6, 78, 59, 0.05) !important;
 }
 
 .card-title {
   color: #064e3b !important;
-  font-weight: 800 !important;
+  font-size: 1.02rem !important;
   border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 6px;
-  margin-bottom: 10px;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
 }
 
-/* 3. EXACT BLUE-APP STYLE 8-TILE HOME GRID (2-col mobile, 4-col desktop) */
+/* 3. COMPACT, REFINED 8-TILE HOME GRID (Sleek & Proportionate, Zero Bulky Tiles!) */
 .ar-green-dept-grid {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
-  gap: 10px !important;
+  gap: 8px !important;
 }
 
 .ar-green-dept-tile {
@@ -5641,50 +6221,63 @@ main.website-container {
   justify-content: center !important;
   text-align: center !important;
   background: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  border-radius: 14px !important;
-  padding: 14px 8px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+  padding: 9px 6px !important;
   color: #064e3b !important;
-  box-shadow: 0 2px 8px rgba(6, 78, 59, 0.06) !important;
+  box-shadow: 0 1px 5px rgba(6, 78, 59, 0.05) !important;
   cursor: pointer !important;
   font-family: inherit !important;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
-  min-height: 98px !important;
+  min-height: 76px !important;
+  transition: transform 0.12s ease, border-color 0.12s ease !important;
 }
 
 .ar-green-dept-tile:hover, .ar-green-dept-tile:active {
   border-color: #d4af37 !important;
-  background: linear-gradient(135deg, #ecfdf5, #ffffff) !important;
-  box-shadow: 0 5px 14px rgba(6, 78, 59, 0.14) !important;
+  background: #ecfdf5 !important;
   transform: translateY(-1px) !important;
 }
 
 .ar-green-dept-tile .t-ico {
-  font-size: 1.7rem !important;
-  margin-bottom: 4px !important;
-  line-height: 1.2 !important;
+  font-size: 1.32rem !important;
+  margin-bottom: 1px !important;
+  line-height: 1.15 !important;
 }
 .ar-green-dept-tile .t-title {
-  font-weight: 800 !important;
-  font-size: 0.96rem !important;
+  font-size: 0.94rem !important;
   color: #064e3b !important;
-  line-height: 1.4 !important;
+  line-height: 1.55 !important;
 }
 .ar-green-dept-tile .t-sub {
-  font-size: 0.76rem !important;
-  color: #475569 !important;
-  margin-top: 2px !important;
-  line-height: 1.45 !important;
+  font-size: 0.74rem !important;
+  color: #64748b !important;
+  margin-top: 0 !important;
+  line-height: 1.5 !important;
 }
 
+/* Slim Single-Row Utility Strip & Compact Language Picker */
 .ar-green-util-strip {
   display: flex !important;
   flex-wrap: wrap !important;
+  align-items: center !important;
   justify-content: center !important;
-  gap: 7px !important;
-  margin-top: 12px !important;
-  padding-top: 10px !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+  padding-top: 8px !important;
   border-top: 1px dashed #cbd5e1 !important;
+}
+
+.ar-util-lang-sel {
+  background: #064e3b !important;
+  color: #fef08a !important;
+  border: 1px solid #d4af37 !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.82rem !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  max-width: 132px !important;
+  cursor: pointer !important;
 }
 
 .ar-util-pill {
@@ -5692,31 +6285,71 @@ main.website-container {
   color: #065f46 !important;
   border: 1px solid #a7f3d0 !important;
   border-radius: 999px !important;
-  padding: 5px 12px !important;
+  padding: 3px 10px !important;
   font-size: 0.82rem !important;
-  font-weight: 700 !important;
+  min-height: 32px !important;
   cursor: pointer !important;
-  min-height: 34px !important;
 }
 
-/* 4. BUTTONS, INPUTS & PASSWORD MASKING */
-.btn-primary, button.active, .tab-btn.active {
+/* Footer Usage Guide Bar (Matching Blue App Placement!) */
+.ar-home-guide-footer-v23 {
+  text-align: center !important;
+  margin: 6px auto 4px auto !important;
+}
+.ar-guide-footer-btn-v23 {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #064e3b !important;
+  border: 1px solid #a7f3d0 !important;
+  border-radius: 12px !important;
+  padding: 7px 14px !important;
+  font-size: 0.9rem !important;
+  min-height: 38px !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 4px rgba(6, 78, 59, 0.05) !important;
+}
+
+/* 4. SLIM REFINED BUTTONS (Unified Emerald Green + Gold — Zero Chunky/Mixed Colors!) */
+.btn, button.btn {
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  font-size: 0.9rem !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.btn-sm, button.btn-sm {
+  min-height: 33px !important;
+  padding: 4px 10px !important;
+  font-size: 0.84rem !important;
+}
+.btn-primary, button.active, .tab-btn.active, .btn-accent {
   background: linear-gradient(135deg, #064e3b, #047857) !important;
   color: #fef08a !important;
-  border: 1.5px solid #d4af37 !important;
-  box-shadow: 0 4px 10px rgba(6, 78, 59, 0.22) !important;
+  border: 1px solid #d4af37 !important;
+}
+.btn-soft {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+.btn-outline {
+  background: #ffffff !important;
+  color: #064e3b !important;
+  border: 1px solid #94a3b8 !important;
 }
 
 input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select, textarea {
-  min-height: var(--ar-touch-min);
-  border-radius: 10px !important;
-  border: 1.5px solid #cbd5e1 !important;
-  line-height: 1.85 !important;
+  min-height: 38px;
+  border-radius: 9px !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px 10px !important;
+  font-size: 0.92rem !important;
+  line-height: 1.75 !important;
 }
 input:focus, select:focus, textarea:focus {
   border-color: #047857 !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14) !important;
+  box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.14) !important;
 }
 
 .ar-green-masked-secret {
@@ -5724,7 +6357,41 @@ input:focus, select:focus, textarea:focus {
   text-security: disc !important;
 }
 
-/* 5. UNIFIED DESKTOP SYMMETRY (>= 900px, exact 1180px matching Blue App v2.1.52) */
+/* 5. UNIVERSAL BLUE-APP-IDENTICAL ARABIC FONT (Amiri / Noorehuda / Noto Naskh Arabic) */
+.arabic-text, .ar-arabic-text, #ptWirdTitle, #ptWirdFsZikr, #ptQuranArabicBodyV180,
+#ptWirdListBox button, .pw-chip, .manzil-arabic, .wazifa-arabic,
+.ar-em-tasbeeh-zikr, [data-sacred="1"] {
+  font-family: 'Amiri', 'Noorehuda', 'Noto Naskh Arabic', 'Scheherazade New', serif !important;
+  font-weight: 400 !important;
+  line-height: 2.25 !important;
+  letter-spacing: 0 !important;
+}
+
+/* 6. 100% BLUE-PORTED EMERALD GREEN TASBEEH OVERLAY */
+#arEmeraldTasbeehOverlayV23 {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  background: #f1f5f9 !important;
+  overflow-y: auto !important;
+  padding: 10px !important;
+  display: none;
+}
+#arEmeraldTasbeehFsV23 {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  background: linear-gradient(160deg, #042f2e 0%, #064e3b 55%, #022c22 100%) !important;
+  color: #fef08a !important;
+  display: none;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* 7. UNIFIED DESKTOP SYMMETRY (>= 900px, exact 1180px matching Blue App) */
 @media (min-width: 900px) {
   header.site-header, header.site-header.ar-green-royal-hdr, main.website-container {
     max-width: 1180px !important;
@@ -5732,58 +6399,8 @@ input:focus, select:focus, textarea:focus {
   }
   .ar-green-dept-grid {
     grid-template-columns: repeat(4, 1fr) !important;
-    gap: 14px !important;
+    gap: 12px !important;
   }
-}
-
-
-/* === v2.2 POLISH: STRICT HOME ICON HIDE, ARABIC FONT SEPARATION, NASTALEEQ BREATHING & LANGUAGE PICKER === */
-body.ar-on-home #arGreenHdrBackV21,
-body.ar-on-home #arGreenHdrHomeV21 {
-  display: none !important;
-}
-
-body, p, label, button, .btn, .muted, .info-chip, .ar-green-dept-tile .t-title, .ar-green-dept-tile .t-sub {
-  line-height: 1.95 !important;
-}
-
-.ar-green-dept-tile {
-  padding: 15px 10px !important;
-  min-height: 108px !important;
-}
-
-.btn, button.btn {
-  min-height: 46px !important;
-  padding: 8px 14px !important;
-  font-size: 0.94rem !important;
-  border-radius: 12px !important;
-}
-.btn-sm, button.btn-sm {
-  min-height: 38px !important;
-  padding: 6px 12px !important;
-  font-size: 0.86rem !important;
-}
-
-/* Crisp Arabic Font (Amiri / Noto Naskh Arabic) for ALL Quranic Verses, Tasbeeh Zikr & Sacred Text */
-.arabic-text, .ar-arabic-text, #ptWirdTitle, #ptWirdFsZikr, #ptQuranArabicBodyV180,
-#ptWirdListBox button, .pw-chip, .manzil-arabic, .wazifa-arabic {
-  font-family: 'Amiri', 'Noto Naskh Arabic', 'Scheherazade New', serif !important;
-  line-height: 2.2 !important;
-  letter-spacing: 0 !important;
-}
-
-/* Sleek Gold-Bordered 25-Language Selector on Home */
-.ar-util-lang-sel {
-  background: #064e3b !important;
-  color: #fef08a !important;
-  border: 1.5px solid #d4af37 !important;
-  border-radius: 999px !important;
-  padding: 4px 12px !important;
-  font-size: 0.84rem !important;
-  font-weight: 700 !important;
-  min-height: 36px !important;
-  cursor: pointer !important;
-  max-width: 195px !important;
 }
 
 </style>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alraqi-green-shifa-v2.3';
+const CACHE_NAME = 'alraqi-green-shifa-v2.5';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).catch(() => {})); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

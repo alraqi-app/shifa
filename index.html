@@ -887,6 +887,14 @@ input:focus, select:focus, textarea:focus {
           <span>📁 شعبہ جات</span>
           <span id="arHomeUserChipV23" style="font-size:0.8em;color:#047857;">الراقی شفاء</span>
         </div>
+        <!-- P15: Always-Visible Linked Mualij Status Card -->
+        <div id="arGreenLinkedMualijCardV25" style="margin-bottom:10px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #10b981;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="font-size:0.88rem;color:#064e3b;line-height:1.6;">
+            <b>🩺 میرا منسلک معالج:</b> <span id="arLinkedMualijNameV25">مرکزی علاج گاہ — الراقی</span>
+            <span style="margin-right:6px;background:#065f46;color:#fef08a;padding:1px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;" dir="ltr" id="arLinkedMualijCodeV25">CENTRAL</span>
+          </div>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;min-height:30px;" onclick="openTab('help')">تبدیل / منسلک کریں</button>
+        </div>
         <div class="ar-green-dept-grid" id="arGreenHomeGridV21">
           <button type="button" class="ar-green-dept-tile" onclick="openTab('diagnosis')">
             <span class="t-ico">🩺</span>
@@ -1022,6 +1030,48 @@ input:focus, select:focus, textarea:focus {
         </div>
       </div>
 
+      <!-- P9: Completely Separate Diagnosis Fee Submission Section (Standalone) -->
+      <div class="card" id="arGreenSeparateDiagFeeCardV25" style="border:1.5px solid #0284c7;background:linear-gradient(135deg,#f0f9ff,#ffffff);">
+        <div class="card-title" style="margin-bottom:6px;color:#0369a1;"><span>💳 تشخیص فیس جمع کرانے کی تفصیلات (الگ سیکشن)</span></div>
+        <p style="margin:0 0 10px;font-size:0.88rem;color:#0c4a6e;line-height:1.8;background:#e0f2fe;padding:9px 11px;border-radius:10px;border-right:4px solid #0284c7;">
+          براہِ کرم تشخیص کی مقررہ فیس اپنے معالج کے طے شدہ طریقہ کار کے مطابق جمع کروا کر تفصیلات یہاں ارسال فرمائیں، اور مکمل رہنمائی کے لیے اپنے معالج کے ساتھ رابطے میں رہیں۔
+        </p>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label class="field-label" for="diagFeeAmtV25">ادا کردہ رقم (روپے)</label>
+            <input type="text" id="diagFeeAmtV25" class="input" dir="ltr" placeholder="مثلاً: 500" />
+          </div>
+          <div>
+            <label class="field-label" for="diagFeeMethodV25">ادائیگی کا ذریعہ</label>
+            <select id="diagFeeMethodV25" class="input">
+              <option value="JazzCash">JazzCash (جاز کیش)</option>
+              <option value="Easypaisa">Easypaisa (ایزی پیسہ)</option>
+              <option value="Bank Transfer">بینک ٹرانسفر</option>
+              <option value="Cash / Direct">نقد / براہِ راست</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label class="field-label" for="diagFeeTrxV25">ٹرانزیکشن آئی ڈی / حوالہ نمبر</label>
+            <input type="text" id="diagFeeTrxV25" class="input" dir="ltr" placeholder="TID / حوالہ نمبر..." />
+          </div>
+          <div>
+            <label class="field-label" for="diagFeeNoteV25">مختصر نوٹ (اختیاری)</label>
+            <input type="text" id="diagFeeNoteV25" class="input" placeholder="بھیجنے والے کا نام یا وقت..." />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitSeparateDiagFeeV25()">✅ تشخیص فیس کی تفصیل ارسال کریں</button>
+        <div id="diagFeeStatusV25" class="status-box" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- P11 (Green): Light Cross-App Intro for Blue Practitioner App -->
+      <div class="card" id="arGreenCompanionBlueIntroV25" style="border:1px solid #93c5fd;background:linear-gradient(135deg,#eff6ff,#ffffff);padding:10px 13px;">
+        <div style="font-size:0.86rem;color:#1e3a8a;line-height:1.75;text-align:center;">
+          📘 <b>کیا آپ روحانی معالج ہیں؟</b> معالجین کے لیے مکمل تشخیص، نقوش، ساعات اور مکتبۂ الراقی کی خصوصی <a href="https://alraqi-app.github.io/Al-raqi/" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:800;text-decoration:underline;">الراقی معالج ایپ (نیلی ایپ)</a> دستیاب ہے۔
+        </div>
+      </div>
+
       <!-- Dignified Important Notice -->
       <div class="card" id="adminNonLiabilityCardV165" style="border:1.5px solid #d97706;background:linear-gradient(135deg,#fffbeb,#fef3c7);">
         <div class="card-title" style="margin-bottom:6px;color:#92400e;"><span>📌 اہم نوٹ</span></div>
@@ -1082,23 +1132,33 @@ input:focus, select:focus, textarea:focus {
             <input type="text" id="diagPtNameV23" class="input" placeholder="مکمل نام لکھیں" />
           </div>
           <div>
+            <label class="field-label" for="diagFatherNameV24">والد کا نام (لازمی)</label>
+            <input type="text" id="diagFatherNameV24" class="input" placeholder="والد کا نام لکھیں" />
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="field-label" for="diagMualijCodeOptV25">معالج کوڈ (اختیاری — اگر آپ کے پاس کوڈ موجود ہو)</label>
+          <input type="text" id="diagMualijCodeOptV25" class="input" dir="ltr" placeholder="مثلاً: AFZAL-2026 (نہ ہو تو خالی چھوڑ دیں)" />
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
             <label class="field-label" for="diagMotherNameV23">والدہ کا نام (لازمی)</label>
             <input type="text" id="diagMotherNameV23" class="input" placeholder="والدہ کا نام لکھیں" />
           </div>
-        </div>
-        <div class="grid-2" style="margin-bottom:8px;">
           <div>
             <label class="field-label" for="diagDobV23">تاریخِ پیدائش (لازمی)</label>
             <input type="date" id="diagDobV23" class="input" />
           </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
           <div>
             <label class="field-label" for="diagCityV23">شہر (لازمی)</label>
             <input type="text" id="diagCityV23" class="input" placeholder="مثلاً: لاہور، اسلام آباد، کراچی" />
           </div>
-        </div>
-        <div style="margin-bottom:8px;">
-          <label class="field-label" for="diagCountryV23">ملک</label>
-          <input type="text" id="diagCountryV23" class="input" value="پاکستان" placeholder="ملک کا نام لکھیں" />
+          <div>
+            <label class="field-label" for="diagCountryV23">ملک</label>
+            <input type="text" id="diagCountryV23" class="input" value="پاکستان" placeholder="ملک کا نام لکھیں" />
+          </div>
         </div>
         <div style="margin-bottom:10px;">
           <label class="field-label" for="diagSymptomsV23">علامات اور کیفیت کی تفصیل</label>
@@ -1163,7 +1223,7 @@ input:focus, select:focus, textarea:focus {
     <!-- TAB 4: DEDICATED DREAMS & SYMPTOMS SUBMISSION -->
     <section id="pane_dream" class="section-pane">
       <div class="card">
-        <div class="card-title"><span>🌙 خواب یا روحانی علامات معالج کو ارسال کریں</span></div>
+        <div class="card-title"><span>🌙 اپنا خواب تعبیر کے لیے معالج کو ارسال کریں</span></div>
         <p class="muted" style="margin:0 0 10px;">اپنا خواب یا روحانی کیفیات لکھ کر یا اردو میں بول کر معالج کو بھیجیں۔ معالج کے جائزے اور تصدیق کے بعد مستند تعبیر یا تشخیص نیچے ظاہر ہو گی۔</p>
         <label class="field-label" for="ptCaseType">نوعیت منتخب کریں</label>
         <select id="ptCaseType" class="select">
@@ -1236,13 +1296,13 @@ input:focus, select:focus, textarea:focus {
           </div>
         </div>
         <div class="btn-grid">
-          <button type="button" id="ptVoiceBtn" class="btn btn-soft" onclick="toggleUrduVoice()">🗣️ بول کر لکھوائیں (اردو)</button>
+          <button type="button" id="ptVoiceBtn" class="btn btn-soft" onclick="toggleUrduVoice()">🗣️ بول کر لکھوائیں</button>
           <button type="button" class="btn btn-primary" onclick="submitDreamOrSymptoms()">📨 معالج کو ارسال کریں</button>
         </div>
         <div id="ptCaseMsg" class="status-box"></div>
       </div>
       <div class="card">
-        <div class="card-title"><span>📋 میرے خواب، علامات اور معالج کی تصدیق شدہ تعبیر / تشخیص</span></div>
+        <div class="card-title"><span>📋 میرے ارسال کردہ خواب اور معالج کی تعبیر</span></div>
         <div id="patientDreamThreadBox"><div class="muted">لاگ اِن کے بعد آپ کے خوابوں اور تشخیص کے جوابات یہاں ظاہر ہوں گے۔</div></div>
       </div>
     </section>
@@ -2501,16 +2561,48 @@ window.tapTasbeeh = function(id, defCnt) {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       var btn = document.getElementById('ptVoiceBtn');
       if (!SR) { showStatus('ptCaseMsg', 'وائس ٹائپنگ دستیاب نہیں۔', true); return; }
-      if (state.recognition) { state.recognition.stop(); state.recognition = null; if (btn) btn.textContent = '🗣️ بول کر لکھیں (اردو)'; return; }
-      var rec = new SR();
-      rec.lang = getSpeechLocaleV158(); rec.continuous = true; rec.interimResults = false;
-      rec.onresult = function(ev) {
-        var ta = document.getElementById('ptDreamText');
-        for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) ta.value = (ta.value ? ta.value + ' ' : '') + ev.results[i][0].transcript;
-      };
-      rec.onend = function() { state.recognition = null; if (btn) btn.textContent = '🗣️ بول کر لکھیں (اردو)'; };
-      state.recognition = rec; rec.start();
-      if (btn) btn.textContent = '⏹️ بولنا بند کریں';
+      if (state.recognition && state._voiceKeepAliveV25) {
+        state._voiceKeepAliveV25 = false;
+        try { state.recognition.stop(); } catch (e) {}
+        state.recognition = null;
+        if (btn) btn.textContent = '🗣️ بول کر لکھیں (اردو)';
+        return;
+      }
+      state._voiceKeepAliveV25 = true;
+      function startRecLoopV25() {
+        var rec = new SR();
+        rec.lang = getSpeechLocaleV158();
+        rec.continuous = true;
+        rec.interimResults = false;
+        rec.onresult = function(ev) {
+          var ta = document.getElementById('ptDreamText');
+          for (var i = ev.resultIndex; i < ev.results.length; i++) {
+            if (ev.results[i].isFinal && ta) {
+              ta.value = (ta.value ? ta.value + ' ' : '') + ev.results[i][0].transcript;
+            }
+          }
+        };
+        rec.onerror = function(e) {
+          if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) {
+            state._voiceKeepAliveV25 = false;
+          }
+        };
+        rec.onend = function() {
+          // Auto-restart seamlessly for long dreams until user explicitly clicks Stop
+          if (state._voiceKeepAliveV25) {
+            setTimeout(function() {
+              if (state._voiceKeepAliveV25) { try { startRecLoopV25(); } catch (e) {} }
+            }, 180);
+          } else {
+            state.recognition = null;
+            if (btn) btn.textContent = '🗣️ بول کر لکھیں (اردو)';
+          }
+        };
+        state.recognition = rec;
+        rec.start();
+      }
+      startRecLoopV25();
+      if (btn) btn.textContent = '⏹️ بولنا بند کریں (مسلسل ریکارڈنگ جاری)';
     };
 
     window.toggleAudioRecord = function() {
@@ -5715,7 +5807,11 @@ window.tapTasbeeh = function(id, defCnt) {
     var helpPane = document.getElementById('pane_help');
     var homePane = document.getElementById('pane_home');
     if (!helpPane || !homePane) return;
-    var idsToMove = ['mualijCardBox', 'mualijFeePackagesCardV165', 'weeklyCheckinCardV169', 'adminNonLiabilityCardV165'];
+    var idsToMove = ['mualijCardBox', 'mualijFeePackagesCardV165', 'adminNonLiabilityCardV165'];
+    var chatPane = document.getElementById('pane_chat');
+    var wk = document.getElementById('weeklyCheckinCardV169');
+    if (wk && chatPane && wk.parentNode !== chatPane) chatPane.insertBefore(wk, chatPane.firstChild);
+    if (chatPane) { chatPane.querySelectorAll('button').forEach(function(b){ var tx=(b.textContent||'').trim(); if (tx.indexOf('ملاقات کا وقت')!==-1 || tx.indexOf('اپائنٹمنٹ')!==-1) { if (b.parentElement && b.parentElement.children.length <= 2) b.parentElement.style.display='none'; else b.style.display='none'; } }); }
     idsToMove.forEach(function(id) {
       var el = document.getElementById(id);
       if (el && el.parentNode === homePane) {
@@ -5785,6 +5881,7 @@ window.tapTasbeeh = function(id, defCnt) {
 
   window.submitDiagnosisFormV23 = function() {
     var name = (document.getElementById('diagPtNameV23').value || '').trim();
+    var father = (document.getElementById('diagFatherNameV24') ? document.getElementById('diagFatherNameV24').value : '').trim();
     var mother = (document.getElementById('diagMotherNameV23').value || '').trim();
     var dob = (document.getElementById('diagDobV23').value || '').trim();
     var city = (document.getElementById('diagCityV23').value || '').trim();
@@ -5792,8 +5889,8 @@ window.tapTasbeeh = function(id, defCnt) {
     var symptoms = (document.getElementById('diagSymptomsV23').value || '').trim();
     var msg = document.getElementById('diagFormMsgV23');
 
-    if (!name || !mother || !dob || !city) {
-      if (msg) { msg.style.display = 'block'; msg.textContent = '⚠️ براہِ کرم نام، والدہ کا نام، تاریخِ پیدائش اور شہر لازمی درج کریں۔'; }
+    if (!name || !father || !mother || !dob || !city) {
+      if (msg) { msg.style.display = 'block'; msg.textContent = '⚠️ براہِ کرم نام، والد کا نام، والدہ کا نام، تاریخِ پیدائش اور شہر لازمی درج کریں۔'; }
       return;
     }
     var saved = {};
@@ -5802,6 +5899,7 @@ window.tapTasbeeh = function(id, defCnt) {
     var formattedBody = [
       '🩺 [تشخیص فارم]',
       'نام: ' + name,
+      'والد کا نام: ' + father,
       'والدہ کا نام: ' + mother,
       'تاریخِ پیدائش: ' + dob,
       'شہر: ' + city + ' | ملک: ' + country,
@@ -5820,7 +5918,7 @@ window.tapTasbeeh = function(id, defCnt) {
         patientContact: saved.contact || saved.email || name,
         msgType: 'diagnosis_form',
         text: formattedBody,
-        diagMeta: { name: name, mother: mother, dob: dob, city: city, country: country, symptoms: symptoms }
+        diagMeta: { name: name, father: father, mother: mother, dob: dob, city: city, country: country, symptoms: symptoms }
       })
     })
     .then(function(r) { return r.json(); })
@@ -5906,7 +6004,8 @@ window.tapTasbeeh = function(id, defCnt) {
             '<div id="emTasbeehTargetTxt" style="font-size:0.86rem;color:#047857;margin-top:6px;"></div>' +
           '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">' +
-            '<button type="button" class="btn btn-primary" style="flex:1;" onclick="window.openEmeraldFsTasbeehV23()">📱 مکمل اسکرین تسبیح (ٹیپ کریں)</button>' +
+            '<button type="button" class="btn btn-primary" style="flex:1;" onclick="window.openEmeraldFsTasbeehV23(false)">📱 مکمل اسکرین تسبیح</button>' +
+            '<button type="button" class="btn btn-soft" style="flex:1;" onclick="window.openEmeraldFsTasbeehV23(true)">🧘 مراقبہ موڈ</button>' +
             '<button type="button" class="btn btn-soft btn-sm" onclick="window.incEmTasbeehV23(-1)">-1</button>' +
             '<button type="button" class="btn btn-outline btn-sm" onclick="window.resetEmTasbeehV23()">صفر کریں</button>' +
           '</div>' +
@@ -5928,7 +6027,7 @@ window.tapTasbeeh = function(id, defCnt) {
       '<div style="text-align:center;padding:24px;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;" onclick="window.incEmTasbeehV23(1)">' +
         '<div id="emFsZikrTxt" class="ar-em-tasbeeh-zikr" style="font-size:1.85rem;color:#fef08a;margin-bottom:16px;padding:0 14px;"></div>' +
         '<div id="emFsCountTxt" style="font-family:system-ui,sans-serif;font-size:5.2rem;font-weight:700;color:#ffffff;line-height:1;">0</div>' +
-        '<div style="font-size:0.88rem;color:#a7f3d0;margin-top:16px;opacity:0.75;">گنتی کے لیے اسکرین پر کہیں بھی ٹیپ کریں</div>' +
+        '<div id="emFsHintTxt" style="font-size:0.88rem;color:#a7f3d0;margin-top:16px;opacity:0.78;">گنتی کے لیے اسکرین پر کہیں بھی ٹیپ کریں</div>' +
       '</div>' +
       '<div style="display:flex;gap:10px;padding:16px;">' +
         '<button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fef08a;border:1px solid #d4af37;" onclick="event.stopPropagation();window.extendEmTimerV23(5)">+5 منٹ</button>' +
@@ -5943,17 +6042,36 @@ window.tapTasbeeh = function(id, defCnt) {
     document.getElementById('arEmeraldTasbeehOverlayV23').style.display = 'block';
     updateEmTasbeehUI();
   };
-  window.openEmeraldFsTasbeehV23 = function() {
+  window.openEmeraldFsTasbeehV23 = function(isMuraqaba) {
     buildEmTasbeehDOM();
     var fs = document.getElementById('arEmeraldTasbeehFsV23');
+    var cEl = document.getElementById('emFsCountTxt');
+    var hEl = document.getElementById('emFsHintTxt');
+    if (isMuraqaba) {
+      if (emTasbeehState.timerSecLeft <= 0) emTasbeehState.timerSecLeft = 10 * 60;
+      if (!emTasbeehState.timerInt) {
+        emTasbeehState.timerInt = setInterval(function() {
+          if (emTasbeehState.timerSecLeft > 0) {
+            emTasbeehState.timerSecLeft--;
+            updateEmTasbeehUI();
+            if (emTasbeehState.timerSecLeft === 0 && navigator.vibrate) navigator.vibrate([150, 80, 150]);
+          }
+        }, 1000);
+      }
+      if (cEl) cEl.style.display = 'none';
+      if (hEl) hEl.textContent = '🧘 مراقبہ موڈ فعال ہے — پرسکون ہو کر ذکر و تصور جاری رکھیں';
+    } else {
+      if (cEl) cEl.style.display = 'block';
+      if (hEl) hEl.textContent = 'گنتی کے لیے اسکرین پر کہیں بھی ٹیپ کریں';
+    }
     fs.style.display = 'flex';
     updateEmTasbeehUI();
-    try { if (fs.requestFullscreen) fs.requestFullscreen(); } catch (e) {}
+    document.body.style.overflow = 'hidden';
   };
   window.closeEmeraldFsTasbeehV23 = function() {
     var fs = document.getElementById('arEmeraldTasbeehFsV23');
     if (fs) fs.style.display = 'none';
-    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+    document.body.style.overflow = '';
   };
   window.pickEmZikrV23 = function(val) { emTasbeehState.zikr = val; saveEmTasbeeh(); updateEmTasbeehUI(); };
   window.setEmTargetV23 = function(val) { emTasbeehState.target = Math.max(1, parseInt(val, 10) || 100); saveEmTasbeeh(); updateEmTasbeehUI(); };
@@ -5996,7 +6114,11 @@ window.tapTasbeeh = function(id, defCnt) {
     root.querySelectorAll('div, p, span, li').forEach(function(el) {
       if (el.children.length > 0 || el.classList.contains('ar-arabic-text')) return;
       var txt = (el.textContent || '').trim();
-      if (txt.length > 6 && /[ً-ْٰ]/.test(txt)) {
+      if (txt.length <= 6) return;
+      // Never switch Urdu text (contains Urdu-specific letters) to Arabic Naskh!
+      if (/[ٹڈڑںےہھگچپژ]/.test(txt)) return;
+      var marks = txt.match(/[\u064B-\u0652\u0670]/g);
+      if (marks && marks.length >= 3) {
         el.classList.add('ar-arabic-text');
       }
     });
@@ -6030,7 +6152,7 @@ window.tapTasbeeh = function(id, defCnt) {
 
 </script>
 
-<style id="arGreenV23FinalTheme">
+<style id="arGreenV24FinalTheme">
 /* ============================================================
    AL-RAQI GREEN PATIENT APP v2.3 — FINAL POLISHED DESIGN
    - 3-Stage Separation (Stage 1 Login -> Stage 2 Compact Home -> Stage 3 Separate Pages)
@@ -6403,6 +6525,81 @@ input:focus, select:focus, textarea:focus {
   }
 }
 
+
+#pane_help #ptLoggedInBox button[onclick*="openTab('wazaif')"],
+#pane_help #ptLoggedInBox button[onclick*="openTab('chat')"],
+#pane_help #ptLoginFormBox button[onclick*="shareAppLink"] {
+  display: none !important;
+}
+#arEmeraldTasbeehFsV23 {
+  height: 100dvh !important;
+  width: 100vw !important;
+}
+
 </style>
+
+<script id="arGreenV25Controller">
+(function() {
+  'use strict';
+  window.syncLinkedMualijCardV25 = function() {
+    var nameEl = document.getElementById('arLinkedMualijNameV25');
+    var codeEl = document.getElementById('arLinkedMualijCodeV25');
+    var diagCodeInp = document.getElementById('diagMualijCodeOptV25');
+    var mCode = '';
+    var mName = '';
+    try {
+      if (window.state && window.state.mualijId) mCode = String(window.state.mualijId);
+      if (window.state && window.state.mualijProfile && window.state.mualijProfile.name) mName = String(window.state.mualijProfile.name);
+      if (!mCode) mCode = localStorage.getItem('ALRAQI_PATIENT_MUALIJ_V150') || localStorage.getItem('alraqi_mualij_code') || '';
+    } catch (e) {}
+    var cleanCode = (mCode && mCode !== 'central') ? mCode.toUpperCase() : 'CENTRAL';
+    if (nameEl) nameEl.textContent = mName || (cleanCode !== 'CENTRAL' ? ('منسلک معالج ✅') : 'ابھی کوئی معالج منتخب نہیں (مرکزی علاج گاہ)');
+    if (codeEl) codeEl.textContent = cleanCode;
+    if (diagCodeInp && !diagCodeInp.value && cleanCode !== 'CENTRAL') diagCodeInp.value = cleanCode;
+  };
+
+  window.submitSeparateDiagFeeV25 = function() {
+    var amt = ((document.getElementById('diagFeeAmtV25') || {}).value || '').trim();
+    var method = ((document.getElementById('diagFeeMethodV25') || {}).value || 'JazzCash').trim();
+    var trx = ((document.getElementById('diagFeeTrxV25') || {}).value || '').trim();
+    var note = ((document.getElementById('diagFeeNoteV25') || {}).value || '').trim();
+    var stBox = document.getElementById('diagFeeStatusV25');
+    if (!amt || !trx) {
+      if (stBox) { stBox.style.display = 'block'; stBox.style.color = '#991b1b'; stBox.textContent = 'براہِ کرم رقم اور ٹرانزیکشن آئی ڈی درج کریں۔'; }
+      return;
+    }
+    if (stBox) { stBox.style.display = 'block'; stBox.style.color = '#0369a1'; stBox.textContent = '⏳ تفصیلات ارسال کی جا رہی ہیں...'; }
+    var mId = (window.state && window.state.mualijId) || ((document.getElementById('diagMualijCodeOptV25') || {}).value || '').trim() || 'central';
+    var pName = (window.state && window.state.patient && window.state.patient.name) || 'سائل';
+    var pCont = (window.state && window.state.patient && window.state.patient.contact) || '';
+    if (typeof window.apiCall === 'function') {
+      window.apiCall({
+        action: 'patient_submit_diag_fee_v442',
+        mualij: mId,
+        mualijCode: mId,
+        patientName: pName,
+        patientContact: pCont,
+        amount: amt,
+        method: method,
+        trxId: trx,
+        note: note
+      }).then(function(res) {
+        if (stBox) {
+          stBox.style.color = (res && res.ok) ? '#065f46' : '#991b1b';
+          stBox.textContent = (res && res.ok)
+            ? '✅ آپ کی تشخیص فیس کی تفصیل معالج تک محفوظ طریقے سے پہنچ گئی ہے۔ مکمل رہنمائی کے لیے اپنے معالج کے ساتھ رابطے میں رہیں۔'
+            : ('⚠️ ارسال میں رکاوٹ: ' + ((res && res.error) || 'انٹرنیٹ چیک کریں'));
+        }
+      }).catch(function() {
+        if (stBox) { stBox.style.color = '#991b1b'; stBox.textContent = '⚠️ انٹرنیٹ رابطہ چیک کر کے دوبارہ کوشش کریں۔'; }
+      });
+    }
+  };
+
+  setInterval(window.syncLinkedMualijCardV25, 2500);
+  setTimeout(window.syncLinkedMualijCardV25, 400);
+})();
+</script>
+
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Al-Raqi Green Patient PWA Service Worker v2.6.0
-const CACHE_NAME = 'alraqi-green-shifa-v2.7.0';
+const CACHE_NAME = 'alraqi-green-shifa-v2.8.0';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png'];
 
 self.addEventListener('install', (e) => {

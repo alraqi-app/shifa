@@ -875,7 +875,7 @@ input:focus, select:focus, textarea:focus {
         </div>
         <div style="margin-bottom:12px;">
           <label class="field-label" for="arStage1CodeV23">معالج کوڈ (اختیاری — نہ ہو تو خالی چھوڑ دیں)</label>
-          <input type="text" id="arStage1CodeV23" class="input" dir="ltr" placeholder="مثلاً: AFZAL-2026 (یا خالی چھوڑیں)" autocomplete="off" />
+          <input type="text" id="arStage1CodeV23" class="input" dir="ltr" placeholder="مثلاً: AL-RAQI (یا خالی چھوڑیں)" autocomplete="off" />
         </div>
         <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.submitGreenStage1LoginV23 && window.submitGreenStage1LoginV23()">داخل ہوں</button>
         <div id="arStage1MsgV23" class="status-box" style="margin-top:8px;"></div>
@@ -1140,7 +1140,7 @@ input:focus, select:focus, textarea:focus {
         </div>
         <div style="margin-bottom:8px;">
           <label class="field-label" for="diagMualijCodeOptV25">معالج کوڈ (اختیاری — اگر آپ کے پاس کوڈ موجود ہو)</label>
-          <input type="text" id="diagMualijCodeOptV25" class="input" dir="ltr" placeholder="مثلاً: AFZAL-2026 (نہ ہو تو خالی چھوڑ دیں)" />
+          <input type="text" id="diagMualijCodeOptV25" class="input" dir="ltr" placeholder="مثلاً: AL-RAQI (نہ ہو تو خالی چھوڑ دیں)" />
         </div>
         <div class="grid-2" style="margin-bottom:8px;">
           <div>
@@ -1163,8 +1163,31 @@ input:focus, select:focus, textarea:focus {
           </div>
         </div>
         <div style="margin-bottom:10px;">
-          <label class="field-label" for="diagSymptomsV23">علامات اور کیفیت کی تفصیل</label>
-          <textarea id="diagSymptomsV23" class="input" rows="4" placeholder="اپنی جسمانی یا روحانی کیفیات، مسئلہ یا علامات تفصیل سے لکھیں..."></textarea>
+          <label class="field-label" for="diagPurposeV254">تشخیص کا مقصد (الگ سے واضح انتخاب کریں)</label>
+          <select id="diagPurposeV254" class="input" onchange="var v=this.value; var p2=document.getElementById('diagP2WrapV254'); var bz=document.getElementById('diagBizWrapV256'); if(p2)p2.style.display=(v==='dual'?'block':'none'); if(bz)bz.style.display=(v==='business'?'block':'none');">
+            <option value="ruhani">۱. روحانی تشخیص</option>
+            <option value="dob">۲. نام و تاریخِ پیدائش کا مزاج</option>
+            <option value="jismani">۳. جسمانی مسائل</option>
+            <option value="istikhara">۴. استخارہ (شادی یا اہم فیصلہ)</option>
+            <option value="dual">۵. رشتہ و شادی کی مطابقت (فریقِ دوم)</option>
+            <option value="business">۶. کاروبار / کام کی مطابقت</option>
+            <option value="all">۷. تمام زاویے (مکمل تشخیص)</option>
+          </select>
+        </div>
+        <div id="diagP2WrapV254" style="display:none;margin-bottom:10px;padding:10px;border-radius:10px;background:#faf5ff;border:1.5px solid #d8b4fe;">
+          <div style="font-weight:700;color:#6b21a8;margin-bottom:6px;font-size:0.88rem;">فریقِ دوم کے کوائف (رشتہ و مطابقت کے لیے)</div>
+          <div class="grid-2">
+            <div><label class="field-label" for="diagP2NameV254">فریقِ دوم کا نام</label><input type="text" id="diagP2NameV254" class="input" placeholder="فریقِ دوم کا نام" /></div>
+            <div><label class="field-label" for="diagP2MotherV254">فریقِ دوم کی والدہ کا نام</label><input type="text" id="diagP2MotherV254" class="input" placeholder="والدہ کا نام" /></div>
+          </div>
+        </div>
+        <div id="diagBizWrapV256" style="display:none;margin-bottom:10px;padding:10px;border-radius:10px;background:#eff6ff;border:1.5px solid #93c5fd;">
+          <label class="field-label" for="diagBizNameV256" style="color:#1e3a8a;">کاروبار / کام کا نام (جس سے مطابقت دیکھنی ہو)</label>
+          <input type="text" id="diagBizNameV256" class="input" placeholder="مثلاً: آن لائن تجارت، کپڑے کا کاروبار، ملازمت..." />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="diagSymptomsV23">اضافی تفصیل / کام یا مسئلے کی وضاحت</label>
+          <textarea id="diagSymptomsV23" class="input" rows="4" placeholder="اپنا کام، کاروبار یا روحانی کیفیات تفصیل سے لکھیں..."></textarea>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-soft" onclick="window.toggleDiagVoiceV23 && window.toggleDiagVoiceV23()" id="diagVoiceBtnV23">🎙️ بول کر لکھوائیں</button>
@@ -5883,6 +5906,15 @@ window.tapTasbeeh = function(id, defCnt) {
     var dob = (document.getElementById('diagDobV23').value || '').trim();
     var city = (document.getElementById('diagCityV23').value || '').trim();
     var country = (document.getElementById('diagCountryV23').value || '').trim() || 'پاکستان';
+    var pSelEl = document.getElementById('diagPurposeV254');
+    var angleKey = (pSelEl ? pSelEl.value : 'ruhani').trim() || 'ruhani';
+    var purpose = (pSelEl && pSelEl.options[pSelEl.selectedIndex]) ? pSelEl.options[pSelEl.selectedIndex].text : 'روحانی تشخیص';
+    var bizName = (document.getElementById('diagBizNameV256') ? document.getElementById('diagBizNameV256').value : '').trim();
+    var p2Name = (angleKey === 'business' && bizName) ? bizName : ((document.getElementById('diagP2NameV254') ? document.getElementById('diagP2NameV254').value : '').trim());
+    var p2Mother = (document.getElementById('diagP2MotherV254') ? document.getElementById('diagP2MotherV254').value : '').trim();
+    var checkedQ = Array.prototype.slice.call(document.querySelectorAll('.diag-q-chk:checked')).map(function(el){ return el.value; });
+    var checkedS = Array.prototype.slice.call(document.querySelectorAll('.diag-s-chk:checked')).map(function(el){ return el.value; });
+    var optCode = (document.getElementById('diagMualijCodeOptV25') ? document.getElementById('diagMualijCodeOptV25').value : '').trim();
     var symptoms = (document.getElementById('diagSymptomsV23').value || '').trim();
     var msg = document.getElementById('diagFormMsgV23');
 
@@ -5892,16 +5924,17 @@ window.tapTasbeeh = function(id, defCnt) {
     }
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORAGE_SESSION) || '{}'); } catch (e) {}
-    var mualij = localStorage.getItem(STORAGE_MUALIJ) || 'central';
+    var mualij = optCode || localStorage.getItem(STORAGE_MUALIJ) || 'central';
     var formattedBody = [
       '🩺 [تشخیص فارم]',
-      'نام: ' + name,
-      'والد کا نام: ' + father,
-      'والدہ کا نام: ' + mother,
-      'تاریخِ پیدائش: ' + dob,
-      'شہر: ' + city + ' | ملک: ' + country,
-      'علامات و تفصیل: ' + (symptoms || '—')
-    ].join('\n');
+      'مقصد: ' + purpose,
+      'نام: ' + name + ' | والد: ' + father + ' | والدہ: ' + mother,
+      'تاریخِ پیدائش: ' + dob + ' | شہر: ' + city + ' (' + country + ')',
+      p2Name ? ('فریقِ دوم: ' + p2Name + (p2Mother ? (' (والدہ: ' + p2Mother + ')') : '')) : '',
+      checkedQ.length ? ('سوالات: ' + checkedQ.join(' | ')) : '',
+      checkedS.length ? ('علامات: ' + checkedS.join('، ')) : '',
+      'تفصیل: ' + (symptoms || '—')
+    ].filter(Boolean).join('\n');
 
     if (msg) { msg.style.display = 'block'; msg.textContent = '⏳ تشخیص فارم معالج کو بھیجا جا رہا ہے...'; }
     fetch(API_V23, {
@@ -5915,7 +5948,7 @@ window.tapTasbeeh = function(id, defCnt) {
         patientContact: saved.contact || saved.email || name,
         msgType: 'diagnosis_form',
         text: formattedBody,
-        diagMeta: { name: name, father: father, mother: mother, dob: dob, city: city, country: country, symptoms: symptoms }
+        diagMeta: { name: name, father: father, mother: mother, dob: dob, city: city, country: country, email: saved.contact || saved.email || '', angleKey: angleKey, purpose: purpose, bizName: bizName, p2Name: p2Name, p2Mother: p2Mother, checkedQuestions: checkedQ, checkedSymptoms: checkedS, symptoms: symptoms }
       })
     })
     .then(function(r) { return r.json(); })

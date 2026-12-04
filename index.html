@@ -2,6 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com https://api.alquran.cloud data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.alquran.cloud https://generativelanguage.googleapis.com;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>الراقی — روحانی علاج و رہنمائی</title>
   <meta name="theme-color" content="#065f46" />
@@ -446,30 +447,6 @@
   }
 </style>
 <style id="shifaV20PolishCss">
-
-/* P1 & P4 v2.6: Bold Pure-Black Urdu Typography + Spacious Non-Overlapping Home Tiles */
-body, button:not(.ar-hdr-ico-btn), .btn, label, .field-label, .card-title, .t-title, .t-sub, .muted, .info-chip, p, a {
-  color: #000000 !important;
-  font-weight: 700 !important;
-  line-height: 1.95 !important;
-}
-.en-time, .busy-pill { font-weight: 700 !important; line-height: 1.4 !important; }
-.notif-dot { font-weight: 900 !important; line-height: 18px !important; color: #ffffff !important; }
-.arabic-text, #ptQuranArabicBodyV180 { font-family: 'Amiri', 'Noto Naskh Arabic', serif !important; line-height: 2.25 !important; color: #000000 !important; }
-.ar-green-dept-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
-.ar-green-dept-tile {
-  min-height: 126px !important; padding: 14px 10px !important; border-radius: 16px !important;
-  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
-  gap: 6px !important; background: #ffffff !important; border: 1.5px solid #cbd5e1 !important;
-  box-shadow: 0 3px 10px rgba(6,78,59,0.08) !important; text-align: center !important;
-}
-.ar-green-dept-tile .t-ico {
-  width: 44px; height: 44px; border-radius: 50%; background: #ecfdf5; display: inline-flex;
-  align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 2px;
-}
-.ar-green-dept-tile .t-title { font-size: 1.05rem !important; font-weight: 800 !important; color: #000000 !important; line-height: 1.65 !important; }
-.ar-green-dept-tile .t-sub { font-size: 0.85rem !important; font-weight: 600 !important; color: #0f172a !important; line-height: 1.55 !important; }
-
 /* ============================================================
    AL-RAQI GREEN PATIENT APP v2.3 — FINAL POLISHED DESIGN
    - 3-Stage Separation (Stage 1 Login -> Stage 2 Compact Home -> Stage 3 Separate Pages)
@@ -843,21 +820,6 @@ input:focus, select:focus, textarea:focus {
 }
 
 </style>
-
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://alraqi-app.github.io/shifa/" />
-  <meta property="og:title" content="الراقی — شفاء اور روحانی رہنمائی" />
-  <meta property="og:description" content="مریض اور سائل کے لیے تشخیص فارم، وظائف، تسبیح، مراقبہ، قرآنِ کریم، خواب اور براہِ راست رابطہ معالج" />
-  <meta property="og:image" content="https://alraqi-app.github.io/shifa/og-banner.jpg" />
-  <meta property="og:image:secure_url" content="https://alraqi-app.github.io/shifa/og-banner.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="الراقی — شفاء اور روحانی رہنمائی" />
-  <meta name="twitter:description" content="مریض اور سائل کے لیے تشخیص فارم، وظائف، تسبیح، قرآنِ کریم، خواب اور رابطہ معالج" />
-  <meta name="twitter:image" content="https://alraqi-app.github.io/shifa/og-banner.jpg" />
-
 </head>
 <body>
 <div id="autoUpdateBanner" class="update-banner no-print">✨ نئی اپ ڈیٹ دستیاب ہو چکی ہے — تازہ ورژن لوڈ کیا جا رہا ہے...</div>
@@ -913,7 +875,7 @@ input:focus, select:focus, textarea:focus {
         </div>
         <div style="margin-bottom:12px;">
           <label class="field-label" for="arStage1CodeV23">معالج کوڈ (اختیاری — نہ ہو تو خالی چھوڑ دیں)</label>
-          <input type="text" id="arStage1CodeV23" class="input" dir="ltr" placeholder="معالج کوڈ درج کریں (اختیاری)" autocomplete="off" />
+          <input type="text" id="arStage1CodeV23" class="input" dir="ltr" placeholder="مثلاً: AFZAL-2026 (یا خالی چھوڑیں)" autocomplete="off" />
         </div>
         <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.submitGreenStage1LoginV23 && window.submitGreenStage1LoginV23()">داخل ہوں</button>
         <div id="arStage1MsgV23" class="status-box" style="margin-top:8px;"></div>
@@ -930,9 +892,9 @@ input:focus, select:focus, textarea:focus {
         <div id="arGreenLinkedMualijCardV25" style="margin-bottom:10px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #10b981;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div style="font-size:0.88rem;color:#064e3b;line-height:1.6;">
             <b>🩺 میرا منسلک معالج:</b> <span id="arLinkedMualijNameV25">مرکزی علاج گاہ — الراقی</span>
-            <span style="margin-right:6px;background:#065f46;color:#fef08a;padding:1px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;" dir="ltr" id="arLinkedMualijCodeV25">RAQI</span>
+            <span style="margin-right:6px;background:#065f46;color:#fef08a;padding:1px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;" dir="ltr" id="arLinkedMualijCodeV25">CENTRAL</span>
           </div>
-          <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;min-height:30px;" onclick="window.openMualijLinkModalV26 && window.openMualijLinkModalV26()">تبدیل / منسلک کریں</button>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;min-height:30px;" onclick="openTab('help')">تبدیل / منسلک کریں</button>
         </div>
         <div class="ar-green-dept-grid" id="arGreenHomeGridV21">
           <button type="button" class="ar-green-dept-tile" onclick="openTab('diagnosis')">
@@ -1139,8 +1101,9 @@ input:focus, select:focus, textarea:focus {
           <p class="muted" style="margin:0 0 8px;">اپنے معالج کے مقرر کردہ وظائف، پیغامات اور ملاقات کا ریکارڈ محفوظ رکھنے کے لیے اپنا نام اور موبائل نمبر یا ای میل درج کریں:</p>
           <div class="grid-2">
             <div><label class="field-label" for="ptName">سائل کا نام</label><input type="text" id="ptName" class="input" placeholder="اپنا مکمل نام لکھیں" /></div>
-            <div><label class="field-label" for="ptContact">موبائل نمبر یا ای میل</label><input type="text" id="ptContact" class="input" placeholder="03XX-XXXXXXX یا email@example.com" /></div>
+            <div><label class="field-label" for="ptContact">جی میل / ای میل ایڈریس (OTP لاگ اِن کے لیے)</label><input type="email" id="ptContact" class="input" dir="ltr" placeholder="yourname@gmail.com" /></div>
           </div>
+          <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fefce8;border:1.5px solid #eab308;color:#713f12;font-size:0.86em;line-height:1.7;">📌 <strong>تشخیص و رہنمائی کا طریقہ:</strong> اپنی جی میل پر موصول ہونے والا ۶ ہندسوں کا OTP کوڈ نیچے درج کر کے تصدیق کریں، اس کے بعد تشخیص کروانے کے لیے اپنا مقصد منتخب کر کے فارم پُر کریں اور اپنے معالج کو ارسال کر دیں — معالج کی تصدیق و جائزے کے بعد آپ کو جواب دے دیا جائے گا۔</div>
           <div id="ptOtpRow" style="display:none;margin-top:10px;">
             <label class="field-label" for="ptOtpInput">۶ ہندسوں کا تصدیقی کوڈ (OTP)</label>
             <div class="grid-2">
@@ -1165,34 +1128,7 @@ input:focus, select:focus, textarea:focus {
         <p class="muted" style="margin:0 0 10px;font-size:0.9rem;">
           درست تشخیص کے لیے نیچے تمام ضروری کوائف مکمل درج کریں۔ یہ فارم براہِ راست آپ کے معالج کے ڈیش بورڈ میں پہنچ جائے گا۔
         </p>
-        
-        <div style="margin-bottom:12px;">
-          <label class="field-label" for="diagRequestTypeV28">درخواست کی نوعیت منتخب کریں (لازمی)</label>
-          <select id="diagRequestTypeV28" class="input" onchange="window.toggleDiagP2BoxV28 && window.toggleDiagP2BoxV28(this.value)" style="font-weight:700; color:#065f46; background:#f0fdf4; border-color:#86efac;">
-            <option value="عمومی روحانی تشخیص و علاج">🩺 عمومی روحانی تشخیص و علاج</option>
-            <option value="استخارہ (شادی، کاروبار، سفر یا اہم فیصلہ)">🌙 استخارہ (شادی، کاروبار، سفر یا اہم فیصلہ)</option>
-            <option value="موازنہ و مطابقت (رشتہ / کاروبار / شراکت)">⚖️ موازنہ و مطابقت (رشتہ / شادی / کاروبار / شراکت)</option>
-            <option value="بندش کی جانچ (کاروبار، رشتہ، رزق یا گھریلو بندش)">🔒 بندش کی جانچ (کاروبار، رشتہ، رزق یا گھریلو بندش)</option>
-          </select>
-        </div>
-        <div id="diagP2BoxV28" style="display:none; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:10px 12px; margin-bottom:12px;">
-          <div style="font-weight:800; color:#92400e; font-size:0.9rem; margin-bottom:8px;">⚖️ فریقِ دوم کی تفصیل (برائے رشتہ / کاروباری مطابقت)</div>
-          <div class="grid-2" style="gap:8px;">
-            <div>
-              <label class="field-label" for="diagP2NameV28">فریقِ دوم کا نام</label>
-              <input type="text" id="diagP2NameV28" class="input" placeholder="دوسرے فرد یا شریک کا نام..." />
-            </div>
-            <div>
-              <label class="field-label" for="diagP2MotherV28">فریقِ دوم کی والدہ کا نام</label>
-              <input type="text" id="diagP2MotherV28" class="input" placeholder="والدہ کا نام..." />
-            </div>
-          </div>
-          <div style="margin-top:8px;">
-            <label class="field-label" for="diagP2DobV28">فریقِ دوم کی تاریخِ پیدائش (اختیاری)</label>
-            <input type="date" id="diagP2DobV28" class="input" />
-          </div>
-        </div>
-<div class="grid-2" style="margin-bottom:8px;">
+        <div class="grid-2" style="margin-bottom:8px;">
           <div>
             <label class="field-label" for="diagPtNameV23">مریض / سائل کا نام (لازمی)</label>
             <input type="text" id="diagPtNameV23" class="input" placeholder="مکمل نام لکھیں" />
@@ -1204,7 +1140,7 @@ input:focus, select:focus, textarea:focus {
         </div>
         <div style="margin-bottom:8px;">
           <label class="field-label" for="diagMualijCodeOptV25">معالج کوڈ (اختیاری — اگر آپ کے پاس کوڈ موجود ہو)</label>
-          <input type="text" id="diagMualijCodeOptV25" class="input" dir="ltr" placeholder="مثلاً: RAQI (نہ ہو تو خالی چھوڑ دیں)" />
+          <input type="text" id="diagMualijCodeOptV25" class="input" dir="ltr" placeholder="مثلاً: AFZAL-2026 (نہ ہو تو خالی چھوڑ دیں)" />
         </div>
         <div class="grid-2" style="margin-bottom:8px;">
           <div>
@@ -2037,9 +1973,7 @@ input:focus, select:focus, textarea:focus {
     };
 
     window.shareAppLink = function() {
-      var rawMid = String(state.mualijId || '').trim();
-      var cleanMid = (!rawMid || rawMid === 'central' || rawMid === 'الراقی' || /[^A-Za-z0-9_-]/.test(rawMid)) ? '' : rawMid.toUpperCase();
-      var url = SHARE_BASE_URL + (cleanMid ? ('?code=' + cleanMid) : '?code=RAQI');
+      var url = SHARE_BASE_URL + (state.mualijId && state.mualijId !== 'central' ? ('?m=' + encodeURIComponent(state.mualijId) + '&v=8') : '?v=8');
       var mName = (state.mualijProfile && state.mualijProfile.name && state.mualijId && state.mualijId !== 'central') ? state.mualijProfile.name : 'الراقی — روحانی علاج و رہنمائی';
       var shareBody = 'السلام علیکم!\n🌙 خواب کی تعبیر پوچھیں، 📿 تسبیح، مسنون وظائف اور ' + mName + ' سے محفوظ رابطے کے لیے الراقی ایپ استعمال کریں:';
       if (navigator.share) {
@@ -2198,7 +2132,7 @@ input:focus, select:focus, textarea:focus {
       if (!name || !contact) { showStatus('ptLoginMsg', 'براہِ کرم اپنا نام اور موبائل نمبر یا ای میل درج کریں۔', true); return; }
       showStatus('ptLoginMsg', '⏳ تصدیقی کارروائی جاری ہے...', false);
       apiCall({ action: 'patient_request_otp_v150', name: name, contact: contact, mualij: state.mualijId }).then(function(res) {
-        if (res && res.ok && res.instantVerified) {
+        if (false && res && res.ok && res.instantVerified) {
           state.patient = { name: name, contact: contact, token: res.token || '' };
           try { localStorage.setItem(STORAGE_SESSION, JSON.stringify(state.patient)); } catch (e) {}
           renderPatientAuth();
@@ -3020,21 +2954,15 @@ window.tapTasbeeh = function(id, defCnt) {
       var pin = (document.getElementById('ownerPinInputV165').value || '').trim();
       if (!pin) { showStatus('ownerPinMsgV165', 'براہِ کرم ایڈمن PIN درج کریں۔', true); return; }
       showStatus('ownerPinMsgV165', '⏳ تصدیق ہو رہی ہے...', false);
-      Promise.all([
-        apiCall({ action: 'get_admin_pin_hash_v140' }),
-        sha256HexV165(pin)
-      ]).then(function(arr) {
-        var res = arr[0] || {};
-        var hash = arr[1] || '';
-        var stored = String(res.pinHash || '').trim();
-        var ok = (stored && (hash === stored || pin === stored)) || (!stored && pin === '7860');
-        if (ok) {
+      apiCall({ action: 'verify_admin_pin_v443', pin: pin }).then(function(res) {
+        if (res && res.ok && res.adminToken) {
+          try { sessionStorage.setItem('ALRAQI_ADMIN_TOKEN_V443', String(res.adminToken)); } catch (e) {}
           ownerUnlockedV165 = true;
           document.getElementById('ownerPinGateV165').style.display = 'none';
           document.getElementById('ownerEditorBodyV165').style.display = 'block';
           loadOwnerOverridesListV165();
         } else {
-          showStatus('ownerPinMsgV165', '❌ PIN درست نہیں ہے۔', true);
+          showStatus('ownerPinMsgV165', '❌ ' + ((res && res.error) ? res.error : 'PIN درست نہیں ہے۔'), true);
         }
       }).catch(function() { showStatus('ownerPinMsgV165', 'کنکشن میں مسئلہ آیا۔', true); });
     };
@@ -3057,7 +2985,7 @@ window.tapTasbeeh = function(id, defCnt) {
       var r = (document.getElementById('ownerRepUrV165').value || '').trim();
       if (!f || !r) { showStatus('ownerEditMsgV165', 'پرانا اور نیا دونوں الفاظ لکھیں۔', true); return; }
       showStatus('ownerEditMsgV165', '⏳ محفوظ اور ترجمہ ہو رہا ہے...', false);
-      apiCall({ action: 'admin_save_text_override_v33', find: f, replaceUr: r }).then(function(res) {
+      apiCall({ action: 'admin_save_text_override_v33', find: f, replaceUr: r, adminToken: (function(){try{return sessionStorage.getItem('ALRAQI_ADMIN_TOKEN_V443')||'';}catch(e){return '';}})() }).then(function(res) {
         if (res && res.ok) {
           document.getElementById('ownerFindTxtV165').value = '';
           document.getElementById('ownerRepUrV165').value = '';
@@ -3070,7 +2998,7 @@ window.tapTasbeeh = function(id, defCnt) {
       });
     };
     window.deleteOwnerOverrideV165 = function(id) {
-      apiCall({ action: 'admin_delete_text_override_v33', id: id }).then(function() { loadOwnerOverridesListV165(); });
+      apiCall({ action: 'admin_delete_text_override_v33', id: id, adminToken: (function(){try{return sessionStorage.getItem('ALRAQI_ADMIN_TOKEN_V443')||'';}catch(e){return '';}})() }).then(function() { loadOwnerOverridesListV165(); });
     };
 
     init();
@@ -3315,7 +3243,8 @@ window.tapTasbeeh = function(id, defCnt) {
   }
 
   window.addEventListener('message', function(ev) {
-    if (ev && ev.data && ev.data.type === 'ALRAQI_SET_LANG' && ev.data.lang) {
+    if (!ev || (ev.origin !== window.location.origin && ev.origin !== 'https://alraqi-app.github.io')) return;
+    if (ev.data && ev.data.type === 'ALRAQI_SET_LANG' && ev.data.lang) {
       try { if (localStorage.getItem('ALRAQI_LANG_MANUAL_V1') === '1') return; } catch (e) {}
       window.setAlRaqiLanguageV157(ev.data.lang, false);
     }
@@ -4122,8 +4051,8 @@ window.tapTasbeeh = function(id, defCnt) {
       if (!d || !d.ok || !d.threads || !d.threads.length) return;
       hEl.innerHTML = d.threads.slice(0, 6).map(function(t) {
         return '<div style="border-top:1px solid #cbd5e1;padding:6px 0;font-size:0.82em;">' +
-          '<div><strong>آپ:</strong> ' + t.message + '</div>' +
-          (t.adminReply ? '<div style="color:#065f46;font-weight:700;">🛡️ ایڈمن جواب: ' + t.adminReply + '</div>' : (t.autoReply ? '<div style="color:#1e3a8a;">🤖 مددگار: ' + t.autoReply + '</div>' : '<div style="color:#b45309;">⏳ ایڈمن کے جواب کا انتظار</div>')) +
+          '<div><strong>آپ:</strong> ' + String(t.message || '').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}) + '</div>' +
+          (t.adminReply ? '<div style="color:#065f46;font-weight:700;">🛡️ ایڈمن جواب: ' + String(t.adminReply).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}) + '</div>' : (t.autoReply ? '<div style="color:#1e3a8a;">🤖 مددگار: ' + String(t.autoReply).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}) + '</div>' : '<div style="color:#b45309;">⏳ ایڈمن کے جواب کا انتظار</div>')) +
         '</div>';
       }).join('');
     }).catch(function() {});
@@ -5947,12 +5876,6 @@ window.tapTasbeeh = function(id, defCnt) {
     rec.start();
   };
 
-  
-  window.toggleDiagP2BoxV28 = function(val) {
-    var box = document.getElementById('diagP2BoxV28');
-    if (box) box.style.display = (String(val || '').indexOf('موازنہ') !== -1) ? 'block' : 'none';
-  };
-
   window.submitDiagnosisFormV23 = function() {
     var name = (document.getElementById('diagPtNameV23').value || '').trim();
     var father = (document.getElementById('diagFatherNameV24') ? document.getElementById('diagFatherNameV24').value : '').trim();
@@ -5960,12 +5883,7 @@ window.tapTasbeeh = function(id, defCnt) {
     var dob = (document.getElementById('diagDobV23').value || '').trim();
     var city = (document.getElementById('diagCityV23').value || '').trim();
     var country = (document.getElementById('diagCountryV23').value || '').trim() || 'پاکستان';
-    var reqTypeV28 = (document.getElementById('diagRequestTypeV28') ? document.getElementById('diagRequestTypeV28').value : 'عمومی روحانی تشخیص و علاج').trim();
-    var p2NameV28 = (document.getElementById('diagP2NameV28') ? document.getElementById('diagP2NameV28').value : '').trim();
-    var p2MotherV28 = (document.getElementById('diagP2MotherV28') ? document.getElementById('diagP2MotherV28').value : '').trim();
-    var p2DobV28 = (document.getElementById('diagP2DobV28') ? document.getElementById('diagP2DobV28').value : '').trim();
-    var rawSymptomsV28 = (document.getElementById('diagSymptomsV23').value || '').trim();
-    var symptoms = '【نوعیت: ' + reqTypeV28 + '】' + (p2NameV28 ? (' | فریقِ دوم: ' + p2NameV28 + (p2MotherV28 ? ' (بنت/بن ' + p2MotherV28 + ')' : '') + (p2DobV28 ? ' [' + p2DobV28 + ']' : '')) : '') + (rawSymptomsV28 ? (' — ' + rawSymptomsV28) : '');
+    var symptoms = (document.getElementById('diagSymptomsV23').value || '').trim();
     var msg = document.getElementById('diagFormMsgV23');
 
     if (!name || !father || !mother || !dob || !city) {
@@ -6631,10 +6549,10 @@ input:focus, select:focus, textarea:focus {
       if (window.state && window.state.mualijProfile && window.state.mualijProfile.name) mName = String(window.state.mualijProfile.name);
       if (!mCode) mCode = localStorage.getItem('ALRAQI_PATIENT_MUALIJ_V150') || localStorage.getItem('alraqi_mualij_code') || '';
     } catch (e) {}
-    var cleanCode = (mCode && mCode !== 'central') ? mCode.toUpperCase() : 'RAQI';
-    if (nameEl) nameEl.textContent = mName || (cleanCode !== 'RAQI' ? ('منسلک معالج ✅') : 'ابھی کوئی معالج منتخب نہیں (مرکزی علاج گاہ)');
+    var cleanCode = (mCode && mCode !== 'central') ? mCode.toUpperCase() : 'CENTRAL';
+    if (nameEl) nameEl.textContent = mName || (cleanCode !== 'CENTRAL' ? ('منسلک معالج ✅') : 'ابھی کوئی معالج منتخب نہیں (مرکزی علاج گاہ)');
     if (codeEl) codeEl.textContent = cleanCode;
-    if (diagCodeInp && !diagCodeInp.value && cleanCode !== 'RAQI') diagCodeInp.value = cleanCode;
+    if (diagCodeInp && !diagCodeInp.value && cleanCode !== 'CENTRAL') diagCodeInp.value = cleanCode;
   };
 
   window.submitSeparateDiagFeeV25 = function() {
@@ -6679,286 +6597,6 @@ input:focus, select:focus, textarea:focus {
   setTimeout(window.syncLinkedMualijCardV25, 400);
 })();
 </script>
-
-
-<div id="arMualijLinkModalV26" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999;align-items:center;justify-content:center;padding:16px;" dir="rtl">
-  <div style="background:#fff;border-radius:16px;max-width:420px;width:100%;padding:18px;border:2px solid #064e3b;box-shadow:0 12px 32px rgba(0,0,0,0.25);">
-    <h3 style="margin:0 0 8px;color:#000000;font-size:1.15rem;">🩺 معالج سے منسلک / تبدیلی کریں</h3>
-    <p style="margin:0 0 10px;font-size:0.92rem;color:#000000;">اپنے معالج کا کوڈ درج کریں یا مکمل ریفرل لنک پیسٹ کریں:</p>
-    <input type="text" id="arMualijLinkInputV26" dir="ltr" class="input" placeholder="کوڈ یا مکمل ریفرل لنک (?m=...) پیسٹ کریں" style="width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #047857;border-radius:10px;margin-bottom:12px;">
-    <div id="arMualijLinkMsgV26" style="display:none;margin-bottom:10px;font-size:0.88rem;font-weight:700;"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;">
-      <button type="button" class="btn btn-outline" onclick="document.getElementById('arMualijLinkModalV26').style.display='none'">بند کریں</button>
-      <button type="button" class="btn btn-primary" style="background:#064e3b;color:#fff !important;" onclick="window.saveMualijLinkModalV26()">محفوظ / منسلک کریں</button>
-    </div>
-  </div>
-</div>
-<script>
-
-/* Al-Raqi v45.0 Unified Authenticated API Wrapper */
-(function(global) {
-  var TOKEN_KEYS = { OWNER: 'ar_tok_admin_v45', DEPUTY: 'ar_tok_admin_v45', PRACTITIONER: 'ar_tok_prac_v45', PATIENT: 'ar_tok_patient_v45' };
-  function getStoredToken(roleHint) {
-    try {
-      if (roleHint && TOKEN_KEYS[roleHint]) return sessionStorage.getItem(TOKEN_KEYS[roleHint]) || localStorage.getItem(TOKEN_KEYS[roleHint]) || '';
-      return sessionStorage.getItem('ar_tok_admin_v45') || localStorage.getItem('ar_tok_prac_v45') || localStorage.getItem('ar_tok_patient_v45') || '';
-    } catch (e) { return ''; }
-  }
-  function saveStoredToken(role, token) {
-    try {
-      var k = TOKEN_KEYS[role] || 'ar_tok_prac_v45';
-      if (role === 'OWNER' || role === 'DEPUTY') sessionStorage.setItem(k, token);
-      else localStorage.setItem(k, token);
-    } catch (e) {}
-  }
-  function clearStoredToken(role) {
-    try { var k = TOKEN_KEYS[role]; if (k) { sessionStorage.removeItem(k); localStorage.removeItem(k); } } catch (e) {}
-  }
-  async function alraqiSecurePost(endpointUrl, action, payload, roleHint) {
-    var body = Object.assign({}, payload || {}, {
-      action: action,
-      reqId: (payload && payload.reqId) || ('rq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10)),
-      authToken: getStoredToken(roleHint)
-    });
-    var resp = await fetch(endpointUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
-    var data = await resp.json();
-    if (data && data.code === 'AUTH_REQUIRED') {
-      clearStoredToken(roleHint || 'PRACTITIONER');
-      global.dispatchEvent(new CustomEvent('alraqi:auth-expired', { detail: { action: action, role: roleHint } }));
-    }
-    return data;
-  }
-  global.alraqiAuthV45 = { post: alraqiSecurePost, saveToken: saveStoredToken, getToken: getStoredToken, clearToken: clearStoredToken };
-})(window);
-
-window.openMualijLinkModalV26 = function() {
-  var m = document.getElementById('arMualijLinkModalV26');
-  var inp = document.getElementById('arMualijLinkInputV26');
-  var msg = document.getElementById('arMualijLinkMsgV26');
-  if (msg) msg.style.display = 'none';
-  if (inp) inp.value = (window.state && window.state.mualijId && window.state.mualijId !== 'RAQI') ? window.state.mualijId : '';
-  if (m) m.style.display = 'flex';
-};
-window.saveMualijLinkModalV26 = function() {
-  var inp = document.getElementById('arMualijLinkInputV26');
-  var msg = document.getElementById('arMualijLinkMsgV26');
-  var raw = (inp ? inp.value : '').trim();
-  if (!raw) {
-    if (msg) { msg.style.display = 'block'; msg.style.color = '#991b1b'; msg.textContent = 'براہِ کرم معالج کا کوڈ یا ریفرل لنک درج کریں۔'; }
-    return;
-  }
-  var extracted = raw;
-  try {
-    if (raw.indexOf('http') === 0 || raw.indexOf('?m=') !== -1 || raw.indexOf('&m=') !== -1) {
-      var u = new URL(raw.indexOf('http') === 0 ? raw : ('https://alraqi-app.github.io/shifa/' + raw));
-      var qm = u.searchParams.get('m');
-      if (qm) extracted = qm.trim();
-    }
-  } catch (e) {}
-  extracted = extracted.replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase() || 'RAQI';
-  try {
-    window.state = window.state || {};
-    window.state.mualijId = extracted;
-    localStorage.setItem('ALRAQI_PATIENT_MUALIJ_V150', extracted);
-    localStorage.setItem('alraqi_mualij_code', extracted);
-    var codeEl = document.getElementById('arLinkedMualijCodeV25');
-    var nameEl = document.getElementById('arLinkedMualijNameV25');
-    var diagInp = document.getElementById('diagMualijCodeOptV25');
-    if (codeEl) codeEl.textContent = extracted;
-    if (nameEl) nameEl.textContent = (extracted === 'RAQI') ? 'مرکزی علاج گاہ — الراقی' : ('منسلک معالج (' + extracted + ') ✅');
-    if (diagInp) diagInp.value = extracted;
-    if (typeof window.syncLinkedMualijBadgeV25 === 'function') window.syncLinkedMualijBadgeV25();
-  } catch (e) {}
-  if (msg) { msg.style.display = 'block'; msg.style.color = '#065f46'; msg.textContent = '✅ معالج کوڈ (' + extracted + ') کامیابی سے منسلک ہو گیا!'; }
-  setTimeout(function() { var m = document.getElementById('arMualijLinkModalV26'); if (m) m.style.display = 'none'; }, 900);
-};
-</script>
-
-<script>
-
-/*! Al-Raqi v45 Global Authenticated Fetch Interceptor */
-(function (global) {
-  'use strict';
-  var STORAGE_KEY = 'alraqi_auth_token_v45';
-  var BACKEND_MARKERS = ['script.google.com', 'script.googleusercontent.com'];
-  var nativeFetch = global.fetch ? global.fetch.bind(global) : null;
-  if (!nativeFetch || global.__ALRAQI_FETCH_WIRED__) return;
-  global.__ALRAQI_FETCH_WIRED__ = true;
-
-  function generateReqId() {
-    return 'req_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-  }
-  function getStoredToken() {
-    if (global.alraqiAuthV45 && typeof global.alraqiAuthV45.getToken === 'function') {
-      var t = global.alraqiAuthV45.getToken();
-      if (t) return t;
-    }
-    try { return global.localStorage.getItem(STORAGE_KEY) || ''; } catch (e) { return ''; }
-  }
-  function saveStoredToken(token, role) {
-    if (!token || typeof token !== 'string') return;
-    if (global.alraqiAuthV45 && typeof global.alraqiAuthV45.saveToken === 'function') {
-      global.alraqiAuthV45.saveToken(role || 'PRACTITIONER', token);
-    }
-    try { global.localStorage.setItem(STORAGE_KEY, token); } catch (e) {}
-  }
-  function clearStoredToken() {
-    if (global.alraqiAuthV45 && typeof global.alraqiAuthV45.clearToken === 'function') {
-      global.alraqiAuthV45.clearToken('PRACTITIONER');
-      global.alraqiAuthV45.clearToken('PATIENT');
-    }
-    try { global.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-  }
-  function isBackendRequest(urlStr) {
-    if (!urlStr) return false;
-    if (global.ALRAQI_API_URL && urlStr.indexOf(global.ALRAQI_API_URL) === 0) return true;
-    for (var i = 0; i < BACKEND_MARKERS.length; i++) {
-      if (urlStr.indexOf(BACKEND_MARKERS[i]) !== -1) return true;
-    }
-    return false;
-  }
-
-  global.fetch = function alraqiFetchInterceptor(input, init) {
-    var urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
-    if (!isBackendRequest(urlStr)) return nativeFetch(input, init);
-    var opts = Object.assign({}, init || {});
-    var method = (opts.method || (input && input.method) || 'GET').toUpperCase();
-    var token = getStoredToken();
-    var reqId = generateReqId();
-
-    if (method === 'GET') {
-      try {
-        var u = new URL(urlStr, global.location ? global.location.origin : 'https://localhost');
-        if (!u.searchParams.has('reqId')) u.searchParams.set('reqId', reqId);
-        if (token && !u.searchParams.has('authToken')) u.searchParams.set('authToken', token);
-        input = u.toString();
-      } catch (e) {}
-    } else if (typeof opts.body === 'string') {
-      try {
-        var parsed = JSON.parse(opts.body);
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-          if (!parsed.reqId) parsed.reqId = reqId;
-          if (token && !parsed.authToken) parsed.authToken = token;
-          opts.body = JSON.stringify(parsed);
-        }
-      } catch (e) {
-        var params = new URLSearchParams(opts.body);
-        if (!params.has('reqId')) params.set('reqId', reqId);
-        if (token && !params.has('authToken')) params.set('authToken', token);
-        opts.body = params.toString();
-      }
-    }
-
-    return nativeFetch(input, opts).then(function (response) {
-      try {
-        response.clone().json().then(function (data) {
-          if (!data || typeof data !== 'object') return;
-          var newToken = data.authToken || data.patientToken || data.token || (data.session && data.session.authToken);
-          if (newToken) saveStoredToken(newToken, data.role || (data.patientToken ? 'PATIENT' : 'PRACTITIONER'));
-          if (response.status === 401 || data.code === 'AUTH_REQUIRED' || data.code === 'AUTH_EXPIRED') {
-            clearStoredToken();
-            if (typeof global.dispatchEvent === 'function' && typeof global.CustomEvent === 'function') {
-              global.dispatchEvent(new global.CustomEvent('alraqi:auth-expired', { detail: data }));
-            }
-          }
-        }).catch(function () {});
-      } catch (e) {}
-      return response;
-    });
-  };
-})(window);
-
-
-/*! Al-Raqi Green Wazifa Completion Sync v2.8 */
-(function (global) {
-  'use strict';
-  var QUEUE_KEY = 'alraqi_green_wazifa_sync_queue_v1';
-  function loadQueue() { try { return JSON.parse(global.localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; } }
-  function saveQueue(list) { try { global.localStorage.setItem(QUEUE_KEY, JSON.stringify(list)); } catch (e) {} }
-  function getTodayKey() {
-    var d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
-  function flushSyncQueue() {
-    var queue = loadQueue();
-    if (!queue.length || (typeof navigator !== 'undefined' && navigator.onLine === false)) return Promise.resolve(false);
-    var endpoint = global.BACKEND_URL || global.ALRAQI_API_URL || '';
-    if (!endpoint) return Promise.resolve(false);
-    return fetch(endpoint, {
-      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'wazifa_completion_sync', records: queue })
-    }).then(function (res) { return res.json(); })
-      .then(function (data) { if (data && data.ok) { saveQueue([]); return true; } return false; })
-      .catch(function () { return false; });
-  }
-  function recordWazifaCompletion(entry) {
-    var record = {
-      syncId: String(entry.assignmentId || 'w') + '_' + (entry.dateKey || getTodayKey()),
-      assignmentId: String(entry.assignmentId || 'w'),
-      patientId: String(entry.patientId || ''),
-      wazifaTitle: String(entry.wazifaTitle || ''),
-      completedCount: Number(entry.completedCount || 0),
-      targetCount: Number(entry.targetCount || 0),
-      dateKey: entry.dateKey || getTodayKey(),
-      completedAt: new Date().toISOString(),
-      status: 'completed'
-    };
-    var queue = loadQueue().filter(function (i) { return i.syncId !== record.syncId; });
-    queue.push(record);
-    saveQueue(queue);
-    return flushSyncQueue();
-  }
-  if (typeof global.addEventListener === 'function') global.addEventListener('online', flushSyncQueue);
-  global.AlraqiWazifaSync = { recordCompletion: recordWazifaCompletion, flush: flushSyncQueue };
-})(window);
-
-</script>
-
-<style id="alraqiGreenV27FinalCss">
-/* Final Cascade Winner for P1 (Bold Pure-Black) & P4 (Zero-Overlap Home Tiles) */
-body.alraqi-green-root, body,
-button:not(.ar-hdr-ico-btn), .btn, label, .field-label, .card-title, .t-title, .t-sub, .muted, .info-chip, p, a {
-  color: #000000 !important;
-  font-weight: 700 !important;
-  line-height: 1.95 !important;
-}
-.en-time, .busy-pill { font-weight: 700 !important; line-height: 1.4 !important; }
-.notif-dot { font-weight: 900 !important; line-height: 18px !important; color: #ffffff !important; }
-.arabic-text, #ptQuranArabicBodyV180 { font-family: 'Amiri', 'Noto Naskh Arabic', serif !important; line-height: 2.25 !important; color: #000000 !important; }
-.ar-green-dept-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-}
-.ar-green-dept-tile {
-  min-height: 128px !important;
-  height: auto !important;
-  padding: 14px 10px !important;
-  border-radius: 16px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  background: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  box-shadow: 0 3px 10px rgba(6,78,59,0.08) !important;
-  text-align: center !important;
-}
-.ar-green-dept-tile .t-ico {
-  width: 44px !important;
-  height: 44px !important;
-  border-radius: 50% !important;
-  background: #ecfdf5 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  font-size: 1.35rem !important;
-  margin-bottom: 2px !important;
-}
-.ar-green-dept-tile .t-title { font-size: 1.05rem !important; font-weight: 800 !important; color: #000000 !important; line-height: 1.65 !important; }
-.ar-green-dept-tile .t-sub { font-size: 0.85rem !important; font-weight: 600 !important; color: #0f172a !important; line-height: 1.55 !important; }
-</style>
 
 </body>
 </html>

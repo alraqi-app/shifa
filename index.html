@@ -2955,7 +2955,7 @@ window.tapTasbeeh = function(id, defCnt) {
     };
 
     function init() {
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function() {});
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function() {});
       window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); state.deferredInstallPrompt = e; });
       // v1.67: Disabled automatic visibilitychange full-HTML fetch to prevent sudden mobile reloads/restarts
       var params = new URLSearchParams(window.location.search);
@@ -7125,5 +7125,145 @@ input:focus, select:focus, textarea:focus {
   else bootV2513();
 })();
 </script>
+
+<script id="alRaqiPhase2GreenV2515">
+(function() {
+  'use strict';
+  var L = function() {
+    var cur = (typeof window.getPatientActiveLangV158 === 'function' ? window.getPatientActiveLangV158() : 'ur');
+    return (cur === 'ar' || cur === 'en-GB' || cur === 'en-US') ? cur : 'ur';
+  };
+  var T = {
+    ur: {
+      catchupTitle: 'تلافی کا منصوبہ',
+      catchupMsg: 'باقی دنوں میں متوازن یومیہ ہدف:',
+      prayerTitle: 'آج کے فلکیاتی اوقات (تخمینہ)',
+      fajr: 'فجر', sunrise: 'طلوع', maghrib: 'مغرب',
+      pinBtn: '🔒 پرائیویسی پن لاک',
+      pinSetPrompt: '4 ہندسوں کا پرائیویسی پن درج کریں (ہٹانے کے لیے خالی چھوڑیں):',
+      pinEnterPrompt: 'ایپ کھولنے کے لیے 4 ہندسوں کا پن درج کریں:',
+      pinWrong: 'غلط پن!'
+    },
+    ar: {
+      catchupTitle: 'خطة التعويض التلقائية',
+      catchupMsg: 'الهدف اليومي المتوازن للأيام المتبقية:',
+      prayerTitle: 'المواقيت الفلكية التقريبية اليوم',
+      fajr: 'الفجر', sunrise: 'الشروق', maghrib: 'المغرب',
+      pinBtn: '🔒 قفل الخصوصية (PIN)',
+      pinSetPrompt: 'أدخل رمز PIN من ٤ أرقام (اتركه فارغاً للإلغاء):',
+      pinEnterPrompt: 'أدخل رمز PIN من ٤ أرقام:',
+      pinWrong: 'الرمز غير صحيح!'
+    },
+    'en-GB': {
+      catchupTitle: 'Auto Catch-Up Plan',
+      catchupMsg: 'Balanced daily target for remaining days:',
+      prayerTitle: 'Today Astronomical Times (Est.)',
+      fajr: 'Fajr', sunrise: 'Sunrise', maghrib: 'Maghrib',
+      pinBtn: '🔒 Privacy PIN Lock',
+      pinSetPrompt: 'Enter a 4-digit Privacy PIN (leave blank to remove):',
+      pinEnterPrompt: 'Enter your 4-digit Privacy PIN:',
+      pinWrong: 'Incorrect PIN!'
+    },
+    'en-US': {
+      catchupTitle: 'Auto Catch-Up Plan',
+      catchupMsg: 'Balanced daily target for remaining days:',
+      prayerTitle: 'Today Astronomical Times (Est.)',
+      fajr: 'Fajr', sunrise: 'Sunrise', maghrib: 'Maghrib',
+      pinBtn: '🔒 Privacy PIN Lock',
+      pinSetPrompt: 'Enter a 4-digit Privacy PIN (leave blank to remove):',
+      pinEnterPrompt: 'Enter your 4-digit Privacy PIN:',
+      pinWrong: 'Incorrect PIN!'
+    }
+  };
+  var tr = function(k) { return (T[L()] && T[L()][k]) || T.ur[k] || k; };
+
+  // Astronomical sunrise/sunset approximation (default Islamabad/PKT 33.68N, 73.04E if geolocation not stored)
+  function calcSunTimes_G(lat, lon) {
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 0);
+    var dayOfYear = Math.floor((now - start) / 86400000);
+    var decl = 23.44 * Math.sin(((360 / 365) * (dayOfYear - 81)) * Math.PI / 180);
+    var latR = lat * Math.PI / 180;
+    var declR = decl * Math.PI / 180;
+    var cosH = -Math.tan(latR) * Math.tan(declR);
+    cosH = Math.max(-0.99, Math.min(0.99, cosH));
+    var ha = Math.acos(cosH) * 180 / Math.PI;
+    var tz = -now.getTimezoneOffset() / 60;
+    var solarNoon = 12 + tz - (lon / 15);
+    var rise = solarNoon - (ha / 15);
+    var set = solarNoon + (ha / 15);
+    var fmt = function(h) {
+      var hh = Math.floor((h + 24) % 24);
+      var mm = Math.floor((h - Math.floor(h)) * 60);
+      return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+    };
+    return { fajr: fmt(rise - 1.35), sunrise: fmt(rise), maghrib: fmt(set) };
+  }
+
+  // Wrap renderChillaCalcBox_G to append Catch-Up Plan & Astronomical Times
+  var _prevChilla = window.renderChillaCalcBox_G;
+  if (typeof _prevChilla === 'function') {
+    window.renderChillaCalcBox_G = function() {
+      _prevChilla.apply(this, arguments);
+      try {
+        var box = document.getElementById('chCalcBox_G');
+        if (!box || document.getElementById('arGreenCatchupV2515')) return;
+        var p = typeof window.loadChillaPlan_G === 'function' ? window.loadChillaPlan_G() : null;
+        if (!p) return;
+        var totalDone = Object.keys(p.dailyDone || {}).reduce(function(a, k) { return a + Number(p.dailyDone[k] || 0); }, 0);
+        var remTotal = Math.max(0, (p.totalTarget || 0) - totalDone);
+        var daysElapsed = Math.max(1, Object.keys(p.dailyDone || {}).length);
+        var remDays = Math.max(1, (p.days || 40) - daysElapsed);
+        var catchupDaily = Math.ceil(remTotal / remDays);
+        var sun = calcSunTimes_G(33.6844, 73.0479);
+        var div = document.createElement('div');
+        div.id = 'arGreenCatchupV2515';
+        div.style.cssText = 'margin-top:10px;padding:10px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:0.84rem;color:#064e3b;line-height:1.8;';
+        div.innerHTML = '<div><b>📿 ' + tr('catchupTitle') + ':</b> ' + tr('catchupMsg') + ' <b>' + catchupDaily + '</b></div>' +
+          '<div style="margin-top:4px;"><b>🕌 ' + tr('prayerTitle') + ':</b> ' + tr('fajr') + ' ' + sun.fajr + ' | ' + tr('sunrise') + ' ' + sun.sunrise + ' | ' + tr('maghrib') + ' ' + sun.maghrib + '</div>';
+        box.appendChild(div);
+      } catch (e) {}
+    };
+  }
+
+  // Optional 4-digit Privacy PIN Lock
+  var PIN_KEY = 'AR_GREEN_PRIVACY_PIN_V2515';
+  function checkPinOnBoot() {
+    var saved = localStorage.getItem(PIN_KEY);
+    if (saved && /^\d{4}$/.test(saved)) {
+      var entered = window.prompt(tr('pinEnterPrompt'));
+      if (entered !== saved) {
+        alert(tr('pinWrong'));
+        checkPinOnBoot();
+      }
+    }
+  }
+  function mountPinButton() {
+    var helpPane = document.getElementById('pane_help') || document.querySelector('.site-header');
+    if (!helpPane || document.getElementById('arGreenPinBtnV2515')) return;
+    var btn = document.createElement('button');
+    btn.id = 'arGreenPinBtnV2515';
+    btn.type = 'button';
+    btn.textContent = tr('pinBtn');
+    btn.style.cssText = 'margin:8px 0;padding:8px 14px;border-radius:10px;border:1px solid #047857;background:#ecfdf5;color:#064e3b;font-weight:700;cursor:pointer;font-size:0.85rem;';
+    btn.onclick = function() {
+      var val = window.prompt(tr('pinSetPrompt'));
+      if (val === null) return;
+      val = val.trim();
+      if (!val) { localStorage.removeItem(PIN_KEY); return; }
+      if (/^\d{4}$/.test(val)) localStorage.setItem(PIN_KEY, val);
+    };
+    helpPane.insertBefore(btn, helpPane.firstChild);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { checkPinOnBoot(); mountPinButton(); });
+  } else {
+    checkPinOnBoot();
+    mountPinButton();
+  }
+})();
+</script>
+
 </body>
 </html>

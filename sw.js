@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alraqi-green-shifa-v2.5.20';
+const CACHE_NAME = 'alraqi-green-shifa-v2.5.21';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();

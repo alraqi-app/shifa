@@ -1212,6 +1212,7 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-soft" onclick="window.toggleDiagVoiceV23 && window.toggleDiagVoiceV23()" id="diagVoiceBtnV23">🎙️ بول کر لکھوائیں</button>
+          <label class="btn btn-soft" style="flex:1; cursor:pointer; text-align:center;">📎 آڈیو / وائس نوٹ منسلک کریں<input type="file" id="diagAudioFileV2516" accept="audio/*" style="display:none;" onchange="onGreenDiagAudioPickedV2516(this)"></label>
           <button type="button" class="btn btn-primary" style="flex:1;" onclick="window.submitDiagnosisFormV23 && window.submitDiagnosisFormV23()">📩 تشخیص فارم معالج کو بھیجیں</button>
         </div>
         <div id="diagFormMsgV23" class="status-box" style="margin-top:8px;"></div>
@@ -7265,5 +7266,97 @@ input:focus, select:focus, textarea:focus {
 })();
 </script>
 
+
+<script>
+// === v2.5.16 GREEN AUTO-SIGNOUT + 1-CLICK SIGN-IN + DIAGNOSIS AUDIO ATTACHMENT ===
+(function() {
+  window._greenDiagAudioB64V2516 = '';
+  window._greenDiagAudioMimeV2516 = '';
+
+  window.onGreenDiagAudioPickedV2516 = function(inp) {
+    var f = inp && inp.files && inp.files[0];
+    if (!f) return;
+    if (f.size > 4.5 * 1024 * 1024) {
+      alert('آڈیو فائل ۴.۵ ایم بی سے چھوٹی منتخب کریں');
+      return;
+    }
+    var r = new FileReader();
+    r.onload = function() {
+      window._greenDiagAudioB64V2516 = String(r.result || '');
+      window._greenDiagAudioMimeV2516 = f.type || 'audio/ogg';
+      var msg = document.getElementById('diagFormMsgV23');
+      if (msg) {
+        msg.style.display = 'block';
+        msg.innerHTML = '🎧 آڈیو وائس نوٹ منسلک ہو گیا: <b>' + String(f.name||'').replace(/</g,'&lt;') + '</b> (تشخیص فارم کے ساتھ معالج کو بھیجا جائے گا)';
+      }
+    };
+    r.readAsDataURL(f);
+  };
+
+  window.openGreenSimpleAuthV2516 = function() {
+    var hasTok = false;
+    try { hasTok = !!(localStorage.getItem('ALRAQI_PATIENT_TOKEN') || sessionStorage.getItem('ALRAQI_PATIENT_TOKEN') || localStorage.getItem('ptAuthToken')); } catch (e) {}
+    if (hasTok && typeof window.logoutPatient === 'function' && confirm('کیا آپ سائن آؤٹ کرنا چاہتے ہیں؟')) {
+      window.logoutPatient();
+    }
+    var stg = document.getElementById('arGreenStage1LoginV23');
+    if (stg) {
+      document.querySelectorAll('.section-pane').forEach(function(p){ p.classList.remove('active'); p.style.display='none'; });
+      stg.style.display = 'block';
+      stg.classList.add('active');
+      try {
+        var em = localStorage.getItem('ptEmail') || localStorage.getItem('ALRAQI_PT_EMAIL') || '';
+        var cd = localStorage.getItem('ptMualijCode') || localStorage.getItem('ALRAQI_PT_CODE') || '';
+        if (em && document.getElementById('arStage1EmailV23')) document.getElementById('arStage1EmailV23').value = em;
+        if (cd && document.getElementById('arStage1CodeV23')) document.getElementById('arStage1CodeV23').value = cd;
+      } catch (e) {}
+    }
+  };
+
+  function syncGreenAuthBtnV2516() {
+    var btn = document.getElementById('ptHdrAuthBtnV2516');
+    if (!btn) return;
+    var hasTok = false;
+    try { hasTok = !!(localStorage.getItem('ALRAQI_PATIENT_TOKEN') || sessionStorage.getItem('ALRAQI_PATIENT_TOKEN') || localStorage.getItem('ptAuthToken')); } catch (e) {}
+    btn.textContent = hasTok ? '🚪 سائن آؤٹ' : '🔐 سائن اِن';
+  }
+  setInterval(syncGreenAuthBtnV2516, 2000);
+
+  if (typeof window.fetch === 'function' && !window._arGreenFetchWatchV2516) {
+    window._arGreenFetchWatchV2516 = true;
+    var _origGF = window.fetch;
+    window.fetch = function(url, opts) {
+      try {
+        if (opts && typeof opts.body === 'string' && opts.body.indexOf('diagnosis_form') !== -1 && window._greenDiagAudioB64V2516) {
+          var bObj = JSON.parse(opts.body);
+          bObj.audioBase64 = window._greenDiagAudioB64V2516;
+          bObj.audioMime = window._greenDiagAudioMimeV2516 || 'audio/ogg';
+          bObj.msgType = 'diagnosis_form';
+          opts = Object.assign({}, opts, { body: JSON.stringify(bObj) });
+        }
+      } catch (e) {}
+      return _origGF.call(this, url, opts).then(function(resp) {
+        try {
+          if (typeof url === 'string' && url.indexOf('script.google.com') !== -1) {
+            resp.clone().json().then(function(j) {
+              if (j && j.code === 'AUTH_REQUIRED') {
+                try {
+                  localStorage.removeItem('ALRAQI_PATIENT_TOKEN');
+                  sessionStorage.removeItem('ALRAQI_PATIENT_TOKEN');
+                  localStorage.removeItem('ptAuthToken');
+                } catch (e) {}
+                var mEl = document.getElementById('arStage1MsgV23');
+                if (mEl) { mEl.style.display = 'block'; mEl.textContent = '🔒 آپ کا سیشن ختم ہو گیا ہے — بس نیچے «داخل ہوں» دبا کر 1-کلک سائن اِن کریں۔'; }
+                window.openGreenSimpleAuthV2516();
+              }
+            }).catch(function(){});
+          }
+        } catch (e) {}
+        return resp;
+      });
+    };
+  }
+})();
+</script>
 </body>
 </html>

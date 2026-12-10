@@ -1347,7 +1347,7 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
           <label class="field-label" for="diagSymptomsV23">اضافی تفصیل / کام یا مسئلے کی وضاحت</label>
           <textarea id="diagSymptomsV23" class="input" rows="4" placeholder="اپنا کام، کاروبار یا روحانی کیفیات تفصیل سے لکھیں..."></textarea>
         </div>
-                <!-- اختیاری فیملی ٹری (عام حالت میں بند، صرف چھیڑنے پر فعال) -->
+                <!-- اختیاری فیملی رجسٹریشن (عام حالت میں بند، صرف چھیڑنے پر فعال) -->
         <div id="diagFamilyBoxV2523" style="margin:10px 0 12px; border:1.5px dashed #6ee7b7; border-radius:12px; padding:9px 12px; background:#f0fdf4;">
           <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:800; color:#065f46; font-size:0.9rem; margin:0;">
             <input type="checkbox" id="diagFamilyToggleV2523" onchange="window.toggleGreenDiagFamilyV2523 && window.toggleGreenDiagFamilyV2523(this.checked)" style="width:17px; height:17px; accent-color:#047857;">
@@ -7804,7 +7804,7 @@ input:focus, select:focus, textarea:focus {
     };
   }
 
-  // فیملی ٹری (سبز ایپ فارم)
+  // فیملی رجسٹریشن (سبز ایپ فارم)
   var G_RELATIONS = ["والد", "والدہ", "شوہر", "بیوی", "بیٹا", "بیٹی", "بھائی", "بہن", "دیگر"];
   window.toggleGreenDiagFamilyV2523 = function(on) {
     var p = document.getElementById("diagFamilyPanelV2523");

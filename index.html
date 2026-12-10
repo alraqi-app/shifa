@@ -1900,95 +1900,21 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 </style>
-<style id="arUnifiedBootSplashCss">
-  #arUnifiedBootSplash {
-    position: fixed; inset: 0; z-index: 999999;
-    display: flex; align-items: center; justify-content: center;
-    padding: 22px 14px; direction: rtl;
-    background: radial-gradient(circle at 50% 10%, rgba(236, 198, 96, 0.18) 0%, transparent 48%), radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.28) 0%, transparent 46%), linear-gradient(168deg, #022c22 0%, #064e3b 52%, #043927 100%);
-    opacity: 1; transition: opacity 0.28s ease-out;
-    pointer-events: auto;
-  }
-  #arUnifiedBootSplash.ar-splash-hide {
-    opacity: 0; pointer-events: none;
-  }
-  #arUnifiedBootSplash::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.055;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Cg fill='none' stroke='%23e5c158' stroke-width='0.75'%3E%3Cpath d='M46 4L58 34L88 46L58 58L46 88L34 58L4 46L34 34Z'/%3E%3Crect x='26' y='26' width='40' height='40' transform='rotate(45 46 46)'/%3E%3Ccircle cx='46' cy='46' r='8'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 92px 92px;
-  }
-  .ar-splash-card {
-    position: relative; width: min(100%, 390px);
-    background: radial-gradient(ellipse 85% 44% at 50% 14%, rgba(247, 220, 141, 0.14) 0%, transparent 72%), linear-gradient(180deg, #065f46 0%, #044735 54%, #022c22 100%);
-    border-radius: 30px; border: 1.5px solid rgba(212, 175, 55, 0.56);
-    padding: 26px 22px 24px; text-align: center;
-    box-shadow: 0 30px 76px rgba(0, 0, 0, 0.68), 0 0 46px rgba(212, 175, 55, 0.12), 0 1px 0 rgba(255, 244, 204, 0.36) inset;
-  }
-  .ar-splash-card::after {
-    content: ""; position: absolute; inset: 8px; border-radius: 23px;
-    border: 1px solid rgba(212, 175, 55, 0.18); pointer-events: none;
-  }
-  .ar-splash-mono {
-    width: 140px; height: 140px; margin: 4px auto 12px; padding: 6px;
-    border-radius: 26px;
-    background: linear-gradient(160deg, rgba(255, 244, 204, 0.62) 0%, rgba(212, 175, 55, 0.24) 40%, rgba(247, 220, 141, 0.56) 100%);
-    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.56), 0 0 28px rgba(212, 175, 55, 0.18);
-  }
-  .ar-splash-mono-in {
-    width: 100%; height: 100%; border-radius: 21px; overflow: hidden;
-    background: linear-gradient(180deg, #065f46 0%, #022c22 100%); border: 1px solid rgba(255, 244, 204, 0.16);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .ar-splash-mono-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ar-splash-title {
-    font-family: 'Aref Ruqaa', 'Amiri', serif !important;
-    font-size: 2.8rem; font-weight: 700; line-height: 1.3; margin: 0 0 4px;
-    background: linear-gradient(180deg, #fff8dc 0%, #f5d378 46%, #d4a432 82%, #b6841b 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .ar-splash-sub {
-    font-family: 'Amiri', 'Noto Naskh Arabic', serif !important;
-    font-size: 1.12rem; font-weight: 700; color: rgba(242, 245, 252, 0.9); margin: 0 0 14px;
-  }
-  .ar-splash-div {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-  }
-  .ar-splash-div::before, .ar-splash-div::after {
-    content: ""; flex: 1; height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.65) 100%);
-  }
-  .ar-splash-div::after {
-    background: linear-gradient(270deg, transparent 0%, rgba(212, 175, 55, 0.65) 100%);
-  }
+
+<style id="arGreenNoorehudaFontV2527">
+@font-face {
+  font-family: 'IndoPakQuranMushaf';
+  src: url('https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/noorehuda-regular.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/noorehira-regular.woff2') format('woff2');
+  font-display: swap;
+}
+.ar-em-tasbeeh-zikr, .ar-arabic-text, .quran-ayah, [data-sacred="1"] {
+  font-family: 'IndoPakQuranMushaf', 'Scheherazade New', 'Amiri', serif !important;
+}
 </style>
-<script>document.documentElement.classList.add('ar-hydrating'); setTimeout(function(){ document.documentElement.classList.remove('ar-hydrating'); }, 450);</script>
+
 </head>
 <body>
-<div id="arUnifiedBootSplash" aria-hidden="true">
-  <div class="ar-splash-card">
-    <div class="ar-splash-mono">
-      <div class="ar-splash-mono-in">
-        <img src="icon-192.png" alt="الراقی">
-      </div>
-    </div>
-    <div class="ar-splash-title">الراقی</div>
-    <div class="ar-splash-sub">✦ روحانی علاج و رہنمائی ✦</div>
-    <div class="ar-splash-div"><span style="color:#f7dc8d;font-size:0.9rem;">✦</span></div>
-  </div>
-</div>
-<script id="arUnifiedBootSplashCtrl">
-(function(){
-  function hideSplash(){
-    var s = document.getElementById('arUnifiedBootSplash');
-    if (!s || s.classList.contains('ar-splash-hide')) return;
-    s.classList.add('ar-splash-hide');
-    setTimeout(function(){ try { if (s.parentNode) s.parentNode.removeChild(s); } catch(e){} }, 300);
-  }
-  if (document.readyState === 'complete') setTimeout(hideSplash, 260);
-  else window.addEventListener('DOMContentLoaded', function(){ setTimeout(hideSplash, 260); });
-  setTimeout(hideSplash, 1400);
-})();
-</script>
 <div id="autoUpdateBanner" class="update-banner no-print">✨ نئی اپ ڈیٹ دستیاب ہو چکی ہے — تازہ ورژن لوڈ کیا جا رہا ہے...</div>
 
     <header class="site-header ar-green-royal-hdr" id="arGreenRoyalHdrV21">
@@ -2730,7 +2656,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   (function() {
     'use strict';
 
-    var CURRENT_VER = '2.5.25';
+    var CURRENT_VER = '2.5.27';
     var SHARE_BASE_URL = 'https://alraqi-app.github.io/';
     var API_URL = 'https://script.google.com/macros/s/AKfycbzKlQ08MZlyKir8IvIZkqLrych04BuJYseRe2_Bb2xcDTu39qfguH4rmqFdqqc9Fkgl7g/exec';
     var MANZIL_DRIVE_URL = 'https://drive.google.com/file/d/1ak0KeJ89sAjgEcIeRLspFwQjE3HVY0B7/view?usp=drivesdk';
@@ -7923,6 +7849,231 @@ window.tapTasbeeh = function(id, defCnt) {
 })();
 </script>
 
-<script>try{document.documentElement.classList.remove('ar-hydrating');}catch(e){}</script>
+
+<script id="arGreenV2527CourseAndTasbeeh">
+(function(){
+  'use strict';
+  var COURSE_KEY = 'ALRAQI_GREEN_WAZIFA_COURSE_V2527';
+  var EM_KEY = 'ALRAQI_GREEN_EM_TASBEEH_V23';
+  var VIB_KEY = 'ALRAQI_VIB_V161';
+
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function todayISO(){ return new Date().toISOString().slice(0, 10); }
+
+  function getCourse(){
+    try { return JSON.parse(localStorage.getItem(COURSE_KEY) || 'null'); } catch(e){ return null; }
+  }
+  function saveCourse(c){
+    try { localStorage.setItem(COURSE_KEY, JSON.stringify(c)); } catch(e){}
+  }
+
+  function addDaysISO(iso, days){
+    var p = String(iso || todayISO()).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + (Number(days) || 0));
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function diffDaysISO(startIso, endIso){
+    var p1 = String(startIso).split('-'), p2 = String(endIso).split('-');
+    var d1 = new Date(Number(p1[0]), Number(p1[1]) - 1, Number(p1[2]));
+    var d2 = new Date(Number(p2[0]), Number(p2[1]) - 1, Number(p2[2]));
+    return Math.floor((d2.getTime() - d1.getTime()) / 86400000);
+  }
+
+  function playCompletionAlarmV2527() {
+    try {
+      if (typeof window.playTasbeehDoneChimeV159 === 'function') window.playTasbeehDoneChimeV159();
+      if (navigator.vibrate) navigator.vibrate([180, 90, 220, 90, 300]);
+    } catch(e){}
+  }
+
+  function sendCourseCompletionToMualijV2527(course, manual) {
+    if (!course || (course.notified && !manual)) return;
+    var st = window.state || {};
+    var pt = st.patient;
+    if (!pt || !pt.contact || typeof window.apiCall !== 'function') {
+      course.pendingNotify = true;
+      saveCourse(course);
+      return;
+    }
+    var msgTxt = '✅ تکمیلِ پڑھائی کی اطلاع:\n' +
+      'سائل: ' + (pt.name || 'مریض') + ' (' + pt.contact + ')\n' +
+      'وظیفہ / پڑھائی: ' + (course.title || 'مقررہ پڑھائی') + '\n' +
+      'مدت: ' + course.days + ' دن (آغاز: ' + course.startDate + ' تا ' + course.endDate + ')\n' +
+      'ماشاءاللہ پڑھائی مکمل ہو گئی ہے — براہِ کرم اگلا لائحہ عمل عطا فرمائیں۔';
+    window.apiCall({
+      action: 'patient_send_msg_v154',
+      reqId: 'course_' + Date.now() + '_' + Math.floor(Math.random()*9999),
+      mualij: st.mualijId || 'central',
+      patientName: pt.name || 'مریض',
+      patientContact: pt.contact,
+      msgType: 'تکمیلِ پڑھائی',
+      text: msgTxt
+    }).then(function(res){
+      if (res && res.ok) {
+        course.notified = true;
+        course.pendingNotify = false;
+        saveCourse(course);
+        renderCourseCardV2527();
+        if (typeof window.showToast === 'function') window.showToast('✅ معالج کو پڑھائی مکمل ہونے کی اطلاع بھیج دی گئی!');
+      }
+    }).catch(function(){
+      course.pendingNotify = true;
+      saveCourse(course);
+    });
+  }
+
+  window.startOrUpdateGreenCourseV2527 = function(daysPreset) {
+    var titleEl = document.getElementById('grCourseTitleInp');
+    var daysEl = document.getElementById('grCourseDaysInp');
+    var startEl = document.getElementById('grCourseStartInp');
+    var days = daysPreset || parseInt((daysEl && daysEl.value) || '21', 10) || 21;
+    if (daysEl) daysEl.value = String(days);
+    var startDate = (startEl && startEl.value) ? startEl.value : todayISO();
+    if (startEl && !startEl.value) startEl.value = startDate;
+    var title = (titleEl && titleEl.value.trim()) ? titleEl.value.trim() : 'مقررہ روحانی پڑھائی';
+    var endDate = addDaysISO(startDate, days);
+    var c = { title: title, days: days, startDate: startDate, endDate: endDate, notified: false, pendingNotify: false, alarmPlayedDate: '' };
+    saveCourse(c);
+    renderCourseCardV2527();
+    if (typeof window.showToast === 'function') window.showToast('📅 ' + days + ' دن کی پڑھائی (' + startDate + ' سے) شروع کر دی گئی');
+  };
+
+  window.resetGreenCourseV2527 = function() {
+    try { localStorage.removeItem(COURSE_KEY); } catch(e){}
+    renderCourseCardV2527();
+  };
+
+  window.notifyMualijCourseDoneNowV2527 = function() {
+    var c = getCourse();
+    if (c) sendCourseCompletionToMualijV2527(c, true);
+    if (typeof window.openTab === 'function') window.openTab('chat');
+  };
+
+  function renderCourseCardV2527() {
+    var pane = document.getElementById('pane_wazaif');
+    if (!pane) return;
+    var card = document.getElementById('arGreenCourseTrackerCardV2527');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'arGreenCourseTrackerCardV2527';
+      card.className = 'card no-print';
+      card.style.cssText = 'border-right:4px solid #047857; background:#f0fdf4; margin-bottom:10px;';
+      pane.insertBefore(card, pane.firstChild);
+    }
+    var c = getCourse();
+    if (!c) {
+      card.innerHTML =
+        '<div style="font-weight:800; color:#064e3b; font-size:0.98rem; margin-bottom:6px;">📅 پڑھائی کے دن اور تکمیل الارم</div>' +
+        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:7px;">' +
+          '<input type="text" id="grCourseTitleInp" class="input" placeholder="پڑھائی / وظیفے کا نام (اختیاری)">' +
+          '<input type="date" id="grCourseStartInp" class="input" value="' + todayISO() + '">' +
+        '</div>' +
+        '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">' +
+          '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(7)">۷ دن</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(21)">۲۱ دن</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(41)">۴۱ دن</button>' +
+          '<input type="number" id="grCourseDaysInp" class="input" value="21" min="1" style="width:76px; text-align:center;" placeholder="دن">' +
+          '<button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="startOrUpdateGreenCourseV2527()">▶️ آج سے پڑھائی شروع کریں</button>' +
+        '</div>';
+      return;
+    }
+
+    var today = todayISO();
+    var elapsed = Math.max(0, diffDaysISO(c.startDate, today));
+    var rem = Math.max(0, c.days - elapsed);
+    var pct = Math.min(100, Math.round((elapsed / Math.max(1, c.days)) * 100));
+    var isDone = elapsed >= c.days;
+
+    if (isDone) {
+      if (c.alarmPlayedDate !== today) {
+        c.alarmPlayedDate = today;
+        saveCourse(c);
+        playCompletionAlarmV2527();
+      }
+      if (!c.notified) {
+        sendCourseCompletionToMualijV2527(c, false);
+      }
+    } else if (c.pendingNotify) {
+      sendCourseCompletionToMualijV2527(c, false);
+    }
+
+    card.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">' +
+        '<b style="color:#064e3b;">📅 ' + esc(c.title) + ' (' + c.days + ' دن)</b>' +
+        '<button type="button" class="btn btn-outline btn-sm" onclick="resetGreenCourseV2527()">نئی مدت</button>' +
+      '</div>' +
+      '<div style="font-size:0.84rem; color:#1e293b; margin-bottom:6px;">آغاز: <b dir="ltr">' + esc(c.startDate) + '</b> | اختتام: <b dir="ltr">' + esc(c.endDate) + '</b> | گزرے دن: <b>' + Math.min(elapsed, c.days) + '/' + c.days + '</b>' + (!isDone ? (' | باقی: <b style="color:#047857;">' + rem + ' دن</b>') : '') + '</div>' +
+      '<div style="width:100%; height:8px; background:#d1fae5; border-radius:999px; overflow:hidden; margin-bottom:8px;"><div style="width:' + pct + '%; height:100%; background:#059669;"></div></div>' +
+      (isDone ? (
+        '<div style="background:#fefce8; border:1.5px solid #d4af37; border-radius:10px; padding:10px; text-align:center;">' +
+          '<div style="font-weight:800; color:#854d0e; font-size:0.98rem; margin-bottom:6px;">🔔 ماشاءاللہ! آپ کی ' + c.days + ' دن کی پڑھائی مکمل ہو گئی ہے!</div>' +
+          (c.notified ? '<div style="font-size:0.82rem; color:#065f46; margin-bottom:6px;">✅ معالج کو تکمیل کی اطلاع خودکار بھیج دی گئی ہے۔</div>' : '') +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="notifyMualijCourseDoneNowV2527()">💬 معالج سے رابطہ کریں (اگلا لائحہ عمل)</button>' +
+        '</div>'
+      ) : '');
+  }
+
+  /* Upgrade Green Emerald Tasbeeh: No forced 100 target, manual+tap unified, custom zikr, vibration */
+  function upgradeGreenTasbeehV2527() {
+    var origBuild = window.openBluePortedEmeraldTasbeehV23;
+    if (typeof origBuild === 'function' && !origBuild._v2527) {
+      window.openBluePortedEmeraldTasbeehV23 = function() {
+        var r = origBuild.apply(this, arguments);
+        setTimeout(function() {
+          var ov = document.getElementById('arEmeraldTasbeehOverlayV23');
+          if (!ov || document.getElementById('emBulkAddInpV2527')) return;
+          var tInp = document.getElementById('emTargetInp');
+          if (tInp) {
+            tInp.value = '';
+            tInp.placeholder = 'ہدف (اختیاری)';
+          }
+          var tTxt = document.getElementById('emTasbeehTargetTxt');
+          if (tTxt) tTxt.style.display = 'none';
+
+          var card = ov.querySelector('.card');
+          var tapBox = document.getElementById('emTasbeehCountTxt') ? document.getElementById('emTasbeehCountTxt').parentNode : null;
+          if (tapBox && card) {
+            var addRow = document.createElement('div');
+            addRow.style.cssText = 'display:flex; gap:6px; margin-bottom:10px; align-items:center;';
+            addRow.innerHTML =
+              '<input type="number" id="emBulkAddInpV2527" class="input" min="1" placeholder="تعداد درج کریں" style="flex:1;">' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="window.addEmBulkCountV2527()">+ جمع کریں</button>';
+            tapBox.parentNode.insertBefore(addRow, tapBox.nextSibling);
+
+            var custRow = document.createElement('div');
+            custRow.style.cssText = 'display:flex; gap:6px; margin-bottom:8px;';
+            custRow.innerHTML =
+              '<input type="text" id="emCustomZikrInpV2527" class="input" placeholder="اپنا ذکر یا آیت لکھیں..." style="flex:1;">' +
+              '<button type="button" class="btn btn-soft btn-sm" onclick="var v=(document.getElementById(\'emCustomZikrInpV2527\')||{}).value||\'\'; if(v.trim()&&window.pickEmZikrV23){window.pickEmZikrV23(v.trim()); document.getElementById(\'emCustomZikrInpV2527\').value=\'\';}">منتخب</button>';
+            card.insertBefore(custRow, card.firstChild);
+          }
+        }, 60);
+        return r;
+      };
+      window.openBluePortedEmeraldTasbeehV23._v2527 = true;
+    }
+
+    window.addEmBulkCountV2527 = function() {
+      var inp = document.getElementById('emBulkAddInpV2527');
+      var v = parseInt((inp && inp.value) || '0', 10);
+      if (v > 0 && typeof window.incEmTasbeehV23 === 'function') {
+        window.incEmTasbeehV23(v);
+        inp.value = '';
+      }
+    };
+  }
+
+  function bootGreenV2527() {
+    renderCourseCardV2527();
+    upgradeGreenTasbeehV2527();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootGreenV2527);
+  else bootGreenV2527();
+  setTimeout(bootGreenV2527, 800);
+})();
+</script>
+
 </body>
 </html>

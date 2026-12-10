@@ -1,5 +1,5 @@
 // AL-RAQI green PWA offline shell; no private API response caching.
-const CACHE = 'alraqi-green-shell-2527';
+const CACHE = 'alraqi-green-shell-2529';
 const CORE = ['./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 const EXTRA = [];
 self.addEventListener('install', event => event.waitUntil(

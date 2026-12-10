@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com https://api.alquran.cloud data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.alquran.cloud https://cdn.islamic.network https://everyayah.com https://verses.quran.foundation; frame-src 'self' https://drive.google.com https://docs.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.alquran.cloud https://verses.quran.foundation;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com https://api.alquran.cloud data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.alquran.cloud https://cdn.islamic.network https://everyayah.com https://verses.quran.foundation; frame-src 'self' https://drive.google.com https://docs.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.alquran.cloud https://verses.quran.foundation;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -13,8 +13,20 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
-<style id="shifaBaseCss">
+
+
+
+
+
+
+
+
+
+
+<style id="arGreenUnifiedStyles">
+/* --- id="shifaBaseCss" --- */
 :root {
       --primary-950: #022c22;
       --primary-900: #064e3b;
@@ -473,8 +485,7 @@ html { padding-bottom: 0 !important; } body { padding-bottom: 24px !important; }
 .ar-green-dept-tile .t-title { font-weight: 800 !important; font-size: 0.9rem !important; line-height: 1.75 !important; }
 .ar-green-dept-tile .t-sub { font-weight: 700 !important; font-size: 0.72rem !important; line-height: 1.65 !important; }
 
-</style>
-<style id="shifaV20PolishCss">
+/* --- id="shifaV20PolishCss" --- */
 /* ============================================================
    AL-RAQI GREEN PATIENT APP v2.3 — FINAL POLISHED DESIGN
    - 3-Stage Separation (Stage 1 Login -> Stage 2 Compact Home -> Stage 3 Separate Pages)
@@ -847,9 +858,7 @@ input:focus, select:focus, textarea:focus {
   }
 }
 
-</style>
-
-<style id="arGreenV2512PolishCss">
+/* --- id="arGreenV2512PolishCss" --- */
 html { padding-bottom: 0 !important; }
 body { padding-bottom: 24px !important; }
 #ptFullScreenQuranV180 { z-index: 100060 !important; background: #fdfaf0 !important; inset: 0 !important; height: 100dvh !important; height: 100dvh !important; }
@@ -859,10 +868,9 @@ body { padding-bottom: 24px !important; }
 .section-pane.active { display: block; }
 html[lang="ar"] body, html[lang="ar"] input, html[lang="ar"] select, html[lang="ar"] textarea, html[lang="ar"] button { font-family: 'Amiri', 'Noto Naskh Arabic', serif !important; line-height: 1.85 !important; }
 html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lang^="en"] textarea, html[lang^="en"] button { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important; line-height: 1.5 !important; }
-</style>
 
-<style id="arGreenBlackBoldV2517">
-  /* Full Black & Bold readability on all light/white backgrounds */
+/* --- id="arGreenBlackBoldV2517" --- */
+/* Full Black & Bold readability on all light/white backgrounds */
   body, .sec-lbl, .tile-t, .tile-s, .card-title, .card-sub,
   .mualij-bar, .mualij-bar *, .form-lbl, label, .pt-sub-txt,
   #ptActiveUserTag, .ar-stage1-card-v23 label, .ar-stage1-card-v23 p,
@@ -883,11 +891,9 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
   button[style*="linear-gradient"], span[style*="background:#065f46"] {
     color: #ffffff !important;
   }
-</style>
 
-
-<style id="arGreenRoyalBrandV2518">
-  #arGreenRoyalHdrV21 {
+/* --- id="arGreenRoyalBrandV2518" --- */
+#arGreenRoyalHdrV21 {
     position: relative !important;
     background:
       radial-gradient(ellipse 80% 48% at 50% 24%, rgba(247, 220, 141, 0.15) 0%, transparent 72%),
@@ -981,10 +987,1008 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
     color: #ffffff !important;
     font-weight: 800 !important;
   }
-</style>
 
+/* --- id="alraqi-v169-green-muraqaba" --- */
+#ptFsTasbeehV167.muraqaba-pitch-black-v169 {
+    background: #000000 !important;
+  }
+  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsTitleV167,
+  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsSubV167,
+  #ptFsTasbeehV167.muraqaba-pitch-black-v169 div:nth-child(4) {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsNumV167 {
+    color: #161616 !important;
+    font-size: 2.2em !important;
+  }
+  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsExitBtnV167 {
+    background: #0b0b0b !important;
+    color: #71717a !important;
+    border-color: #3f3f46 !important;
+  }
+  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsMuraqabaBtnV169 {
+    background: #0b0b0b !important;
+    color: #52525b !important;
+    border-color: #27272a !important;
+  }
+
+/* --- id="alraqi-green-style-v178" --- */
+.card, .tab-pane, .modal-box { contain: layout style; }
+  #ptFsTasbeehV167 {
+    padding: 24px 18px 145px 18px !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+  #ptFsTitleV167 {
+    font-family: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif !important;
+    font-size: 1.55em !important;
+    line-height: 2.0 !important;
+    color: #a7f3d0 !important;
+    text-align: center !important;
+    max-width: 94% !important;
+  }
+  #ptFsMuraqabaBtnV169 {
+    position: fixed !important;
+    bottom: 82px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    white-space: nowrap !important;
+    padding: 8px 18px !important;
+    font-size: 0.84em !important;
+    z-index: 100002 !important;
+  }
+  #ptFsExitBtnV167 {
+    position: fixed !important;
+    bottom: 22px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    white-space: nowrap !important;
+    padding: 10px 20px !important;
+    font-size: 0.84em !important;
+    z-index: 100002 !important;
+    max-width: 92vw !important;
+  }
+
+/* --- id="alraqi-green-bespoke-v179" --- */
+#ptLiveClinicStatusV179 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.84em;
+    font-weight: 800;
+    margin: 8px 0;
+    direction: rtl;
+  }
+  #ptLiveClinicStatusV179.pt-open {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+  #ptLiveClinicStatusV179.pt-closed {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+/* --- id="alraqi-v180-green-style" --- */
+/* 1. Twin-Brand Compact Header matching Blue App */
+  header.site-header {
+    padding: 8px 12px !important;
+  }
+  header.site-header .brand-logo-img {
+    width: 54px !important;
+    height: 54px !important;
+  }
+  main.website-container {
+    padding-bottom: 92px !important;
+  }
+  /* 2. Hide duplicate search boxes & bulky pill strip inside Green Tasbeeh */
+  #ptProWirdModalV167 input[placeholder*="اپنے وظائف تلاش"],
+  #ptProWirdModalV167 input[placeholder*="اذکار یا اسمائے حسنیٰ سرچ"] {
+    display: none !important;
+  }
+  /* 3. Full-Screen Offline Quran Kareem Reader Overlay */
+  #ptFullScreenQuranV180 {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100060;
+    background: #fdfaf0;
+    color: #1c1917;
+    flex-direction: column;
+    direction: rtl;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  #ptQuranTopMenuV180 {
+    background: #064e3b;
+    color: #fef08a;
+    padding: 10px 12px;
+    border-bottom: 2px solid #c9a24b;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #ptQuranTopMenuV180.menu-open { display: flex; }
+  #ptQuranPageWrapV180 {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 16px 26px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  #ptQuranArabicBodyV180 {
+    font-family: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
+    font-size: 1.55rem;
+    line-height: 2.25;
+    text-align: justify;
+    text-align-last: center;
+    color: #111827;
+    background: #fffdf7;
+    border: 2px solid #c9a24b;
+    border-radius: 14px;
+    padding: 18px 16px;
+    box-shadow: inset 0 0 0 4px #fdfaf0, inset 0 0 0 5px #d4af37;
+  }
+  #ptQuranFooterBarV180 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: #f5f0e1;
+    border-top: 1px solid #d6cbb0;
+    font-size: 0.8em;
+    font-weight: 800;
+    color: #065f46;
+  }
+  #ptQuranGestureHintV180 {
+    position: fixed;
+    bottom: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(6, 78, 59, 0.94);
+    color: #fef08a;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-align: center;
+    z-index: 100065;
+    max-width: 92vw;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+  }
+
+/* --- id="alraqiGreenV182Css" --- */
+/* 1. Hide overlapping floating chat pill (Chat lives strictly in 1 place: Bottom Nav -> رابطہ) */
+  #ptFloatLeftChatBtnV172 { display: none !important; }
+
+  /* Replaced by v2.1 Blue-matched Royal Emerald Header & Home Grid */
+
+  /* 4. Sub-folder navigation strip inside folders */
+  .ar-subfolder-bar-g182 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 6px;
+    background: #ecfdf5;
+    border: 1.5px solid #10b981;
+    border-radius: 14px;
+    padding: 8px;
+    margin-bottom: 12px;
+  }
+  .ar-subfolder-btn-g182 {
+    background: #ffffff;
+    color: #065f46;
+    border: 1.5px solid #a7f3d0;
+    border-radius: 10px;
+    padding: 9px 6px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .ar-subfolder-btn-g182.active {
+    background: #065f46;
+    color: #ffffff;
+    border-color: #065f46;
+  }
+
+  /* 5. True 100% Full-Screen Modals (Tasbeeh, Quran, Guides — zero background bleed) */
+  #ptProWirdModalV167, #ptFullScreenQuranV180, #ptGuideModalV170, #ptScholarFeedbackModalV42 {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #f8fafc !important;
+    z-index: 99995 !important;
+    overflow-y: auto !important;
+  }
+  #ptProWirdModalV167 > div {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-bottom: 36px !important;
+  }
+
+/* --- id="arGreenV24FinalTheme" --- */
+/* ============================================================
+   AL-RAQI GREEN PATIENT APP v2.3 — FINAL POLISHED DESIGN
+   - 3-Stage Separation (Stage 1 Login -> Stage 2 Compact Home -> Stage 3 Separate Pages)
+   - Slim Refined Buttons & Clean Normal Nastaleeq Weight (400-500, zero thick/blobby bold)
+   - Universal Blue-App-Identical Arabic Script (Amiri / Noorehuda / Noto Naskh Arabic)
+   - Strictly Royal Emerald Green & Gold Theme (#064e3b -> #047857 -> #065f46 + #d4af37)
+   ============================================================ */
+
+:root {
+  --primary-900: #064e3b;
+  --primary-700: #047857;
+  --primary-600: #059669;
+  --accent-500: #d4af37;
+  --ar-touch-min: 38px;
+}
+
+body {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif !important;
+  font-weight: 400 !important;
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  padding-bottom: 24px !important;
+  margin: 0 !important;
+  line-height: 1.9 !important;
+}
+
+/* Remove synthetic heavy bold on Jameel Noori Nastaleeq so letters stay razor-sharp & refined */
+button, .btn, label, .field-label, .card-title, .t-title, .t-sub, .muted, .info-chip, p, span, a {
+  font-weight: 400 !important;
+  line-height: 1.9 !important;
+}
+h1, h2, h3, strong, b, .card-title span:first-child {
+  font-weight: 500 !important;
+}
+
+/* 1. FLOATING ROYAL EMERALD + GOLD HEADER */
+header.site-header, header.site-header.ar-green-royal-hdr {
+  position: relative !important;
+  background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #065f46 100%) !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 18px !important;
+  margin: 10px auto 10px auto !important;
+  width: calc(100% - 20px) !important;
+  max-width: 760px !important;
+  padding: 14px 12px 12px 12px !important;
+  box-shadow: 0 8px 22px rgba(6, 78, 59, 0.24) !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+header.site-header .header-inner, header.site-header .brand-area {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ar-green-logo-ring {
+  width: 74px !important;
+  height: 74px !important;
+  border-radius: 50% !important;
+  padding: 2px !important;
+  background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(212,175,55,0.12) 70%, transparent 100%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+header.site-header .brand-logo-img {
+  width: 68px !important;
+  height: 68px !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(212, 175, 55, 0.9) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3) !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+header.site-header .brand-text h1 {
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif !important;
+  color: #fef08a !important;
+  font-size: 1.48rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.32) !important;
+}
+
+header.site-header .brand-text p {
+  display: block !important;
+  color: #d1fae5 !important;
+  font-size: 0.84rem !important;
+  margin: 0 !important;
+  opacity: 0.92 !important;
+}
+
+/* Header Top-Right Back (>) & Forward (<) Pair + Top-Left Home (🏠) */
+.ar-hdr-nav-pair {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  gap: 6px !important;
+  z-index: 6 !important;
+}
+.ar-hdr-ico-btn {
+  width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(6, 78, 59, 0.78) !important;
+  border: 1.5px solid #d4af37 !important;
+  color: #fef08a !important;
+  font-family: system-ui, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+}
+.ar-hdr-ico-btn:disabled {
+  opacity: 0.38 !important;
+  cursor: default !important;
+}
+.ar-hdr-home {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 6 !important;
+}
+
+body.ar-on-home #arGreenHdrNavPairV23,
+body.ar-on-home #arGreenHdrHomeV21,
+body.ar-on-stage1 #arGreenHdrNavPairV23,
+body.ar-on-stage1 #arGreenHdrHomeV21 {
+  display: none !important;
+}
+
+/* Hide legacy navs + duplicate Wazaif sub-switchers (Tasbeeh/Mushaf live ONLY on Home!) */
+.top-nav-links, #legacyTopNavV21, nav.bottom-nav, .bottom-nav,
+#wazaifTopSwitcherV178, .wazaif-extra-switcher {
+  display: none !important;
+}
+
+/* 2. MAIN CONTAINER & CARDS */
+main.website-container {
+  width: calc(100% - 20px) !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 0 0 24px 0 !important;
+}
+
+.card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 2px 10px rgba(6, 78, 59, 0.05) !important;
+}
+
+.card-title {
+  color: #064e3b !important;
+  font-size: 1.02rem !important;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+}
+
+/* 3. COMPACT, REFINED 8-TILE HOME GRID (Sleek & Proportionate, Zero Bulky Tiles!) */
+.ar-green-dept-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+}
+
+.ar-green-dept-tile {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+  padding: 9px 6px !important;
+  color: #064e3b !important;
+  box-shadow: 0 1px 5px rgba(6, 78, 59, 0.05) !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+  min-height: 76px !important;
+  transition: transform 0.12s ease, border-color 0.12s ease !important;
+}
+
+.ar-green-dept-tile:hover, .ar-green-dept-tile:active {
+  border-color: #d4af37 !important;
+  background: #ecfdf5 !important;
+  transform: translateY(-1px) !important;
+}
+
+.ar-green-dept-tile .t-ico {
+  font-size: 1.32rem !important;
+  margin-bottom: 1px !important;
+  line-height: 1.15 !important;
+}
+.ar-green-dept-tile .t-title {
+  font-size: 0.94rem !important;
+  color: #064e3b !important;
+  line-height: 1.55 !important;
+}
+.ar-green-dept-tile .t-sub {
+  font-size: 0.74rem !important;
+  color: #64748b !important;
+  margin-top: 0 !important;
+  line-height: 1.5 !important;
+}
+
+/* Slim Single-Row Utility Strip & Compact Language Picker */
+.ar-green-util-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  border-top: 1px dashed #cbd5e1 !important;
+}
+
+.ar-util-lang-sel {
+  background: #064e3b !important;
+  color: #fef08a !important;
+  border: 1px solid #d4af37 !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.82rem !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  max-width: 132px !important;
+  cursor: pointer !important;
+}
+
+.ar-util-pill {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+  border: 1px solid #a7f3d0 !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.82rem !important;
+  min-height: 32px !important;
+  cursor: pointer !important;
+}
+
+/* Footer Usage Guide Bar (Matching Blue App Placement!) */
+.ar-home-guide-footer-v23 {
+  text-align: center !important;
+  margin: 6px auto 4px auto !important;
+}
+.ar-guide-footer-btn-v23 {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #064e3b !important;
+  border: 1px solid #a7f3d0 !important;
+  border-radius: 12px !important;
+  padding: 7px 14px !important;
+  font-size: 0.9rem !important;
+  min-height: 38px !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 4px rgba(6, 78, 59, 0.05) !important;
+}
+
+/* 4. SLIM REFINED BUTTONS (Unified Emerald Green + Gold — Zero Chunky/Mixed Colors!) */
+.btn, button.btn {
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  font-size: 0.9rem !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.btn-sm, button.btn-sm {
+  min-height: 33px !important;
+  padding: 4px 10px !important;
+  font-size: 0.84rem !important;
+}
+.btn-primary, button.active, .tab-btn.active, .btn-accent {
+  background: linear-gradient(135deg, #064e3b, #047857) !important;
+  color: #fef08a !important;
+  border: 1px solid #d4af37 !important;
+}
+.btn-soft {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+.btn-outline {
+  background: #ffffff !important;
+  color: #064e3b !important;
+  border: 1px solid #94a3b8 !important;
+}
+
+input[type="text"], input[type="tel"], input[type="email"], input[type="password"], input[type="date"], input[type="time"], input[type="number"], select, textarea {
+  min-height: 38px;
+  border-radius: 9px !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px 10px !important;
+  font-size: 0.92rem !important;
+  line-height: 1.75 !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #047857 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.14) !important;
+}
+
+.ar-green-masked-secret {
+  -webkit-text-security: disc !important;
+  text-security: disc !important;
+}
+
+/* 5. UNIVERSAL BLUE-APP-IDENTICAL ARABIC FONT (Amiri / Noorehuda / Noto Naskh Arabic) */
+.arabic-text, .ar-arabic-text, #ptWirdTitle, #ptWirdFsZikr, #ptQuranArabicBodyV180,
+#ptWirdListBox button, .pw-chip, .manzil-arabic, .wazifa-arabic,
+.ar-em-tasbeeh-zikr, [data-sacred="1"] {
+  font-family: 'Amiri', 'Noorehuda', 'Noto Naskh Arabic', 'Scheherazade New', serif !important;
+  font-weight: 400 !important;
+  line-height: 2.25 !important;
+  letter-spacing: 0 !important;
+}
+
+/* 6. 100% BLUE-PORTED EMERALD GREEN TASBEEH OVERLAY */
+#arEmeraldTasbeehOverlayV23 {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  background: #f1f5f9 !important;
+  overflow-y: auto !important;
+  padding: 10px !important;
+  display: none;
+}
+#arEmeraldTasbeehFsV23 {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  background: linear-gradient(160deg, #042f2e 0%, #064e3b 55%, #022c22 100%) !important;
+  color: #fef08a !important;
+  display: none;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* 7. UNIFIED DESKTOP SYMMETRY (>= 900px, exact 1180px matching Blue App) */
+@media (min-width: 900px) {
+  header.site-header, header.site-header.ar-green-royal-hdr, main.website-container {
+    max-width: 1180px !important;
+    width: calc(100% - 28px) !important;
+  }
+  .ar-green-dept-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+
+
+#pane_help #ptLoggedInBox button[onclick*="openTab('wazaif')"],
+#pane_help #ptLoggedInBox button[onclick*="openTab('chat')"],
+#pane_help #ptLoginFormBox button[onclick*="shareAppLink"] {
+  display: none !important;
+}
+#arEmeraldTasbeehFsV23 {
+  height: 100dvh !important;
+  width: 100vw !important;
+}
+
+/* --- id="arGreenV2513ConsolidatedCSS" --- */
+/* 1. Mobile Touch Targets & Typography Polish */
+  .ar-hdr-ico-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+  .ar-util-pill, .ar-util-lang-sel {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 5px 12px !important;
+  }
+  .btn, button.btn {
+    min-height: 42px !important;
+    line-height: 1.4 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary {
+    min-height: 44px !important;
+  }
+  .btn-sm, button.btn-sm {
+    min-height: 36px !important;
+    line-height: 1.35 !important;
+  }
+  header.site-header .brand-text {
+    padding-inline: 52px !important;
+  }
+
+  /* 2. Technical Inputs: Force LTR + 16px to prevent iOS Safari auto-zoom */
+  input[type="email"], input[type="tel"], input[type="number"], input[type="date"],
+  input[type="time"], #diagFeeTrxV25, #ptForgotOtpV181 {
+    direction: ltr !important;
+    text-align: left !important;
+    font-family: system-ui, -apple-system, sans-serif !important;
+    font-size: 16px !important;
+  }
+
+  /* 3. Safe-Area & 100dvh Overlays (Zero notch clipping / horizontal scroll) */
+  #arEmeraldTasbeehFsV23 {
+    width: auto !important;
+    inset: 0 !important;
+    height: 100dvh !important;
+    padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 12px) 12px !important;
+    touch-action: manipulation !important;
+    box-sizing: border-box !important;
+  }
+  #ptMushafPdfFullscreenV182 {
+    height: 100dvh !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    box-sizing: border-box !important;
+  }
+  .ar-tap-pulse-v2513 {
+    transform: scale(0.96);
+    transition: transform 0.08s ease;
+  }
+
+  /* 4. Hide Legacy Duplicate Bars & Conflicting Elements */
+  #subBarQuranWazaifG182, #subBarContactChatG182, #subBarContactApptG182,
+  #ptFloatLeftChatBtnV172, #alraqiLangSelV157 {
+    display: none !important;
+  }
+
+/* --- id="arGreenUnifiedV2523Css" --- */
+#arGreenRoyalHdrV21 {
+    max-width: 780px !important;
+    width: calc(100% - 20px) !important;
+    margin: 10px auto 12px !important;
+    padding: 12px 14px 10px !important;
+    transition: all 0.2s ease !important;
+  }
+  #arGreenRoyalHdrV21 img.ar-green-emblem-v2518,
+  #arGreenRoyalHdrV21 img[data-ar-brand-mono="1"] {
+    width: 68px !important;
+    max-width: 68px !important;
+    height: 68px !important;
+    object-fit: contain !important;
+    margin: 0 auto 4px !important;
+    display: block !important;
+  }
+  #arGreenRoyalHdrV21 h1 {
+    margin: 2px 0 !important;
+    line-height: 1.35 !important;
+  }
+  #arGreenRoyalHdrV21 #arGreenHdrSubV21 img[data-ar-brand-calli="1"] {
+    height: 22px !important;
+    width: auto !important;
+  }
+  .ar-green-top-bar-v2523 {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin-bottom: 4px !important;
+    position: relative !important;
+    z-index: 40 !important;
+  }
+  .ar-green-pill-v2523 {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(212, 175, 55, 0.55) !important;
+    color: #fef08a !important;
+    border-radius: 10px !important;
+    padding: 5px 10px !important;
+    font-size: 0.9rem !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+  }
+  .ar-green-msg-pill-v2523 {
+    font-size: 0.8rem !important;
+    background: rgba(16, 185, 129, 0.22) !important;
+    border-color: #6ee7b7 !important;
+    color: #ecfdf5 !important;
+  }
+  .ar-green-menu-drop-v2523 {
+    position: absolute !important;
+    top: 38px !important;
+    right: 0 !important;
+    min-width: 190px !important;
+    background: #064e3b !important;
+    border: 1.5px solid #d4af37 !important;
+    border-radius: 12px !important;
+    padding: 6px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+    z-index: 9999 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ar-green-menu-drop-v2523 button {
+    width: 100% !important;
+    text-align: right !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f8fafc !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 8px 10px !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+  }
+  .ar-green-menu-drop-v2523 button.ar-menu-danger { color: #fecaca !important; }
+  /* اندرونی ٹیبز پر سلم ہیڈر */
+  #arGreenRoyalHdrV21.ar-green-hdr-slim {
+    padding: 7px 12px !important;
+  }
+  #arGreenRoyalHdrV21.ar-green-hdr-slim img[data-ar-brand-mono="1"] {
+    width: 34px !important;
+    height: 34px !important;
+    max-width: 34px !important;
+    margin: 0 auto 2px !important;
+  }
+  #arGreenRoyalHdrV21.ar-green-hdr-slim #arGreenHdrSubV21 {
+    display: none !important;
+  }
+
+/* === UNIFIED RESPONSIVE LAYOUT (MOBILE + TABLET + LAPTOP/DESKTOP) === */
+html, body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+img, svg, canvas, video {
+  max-width: 100%;
+  height: auto;
+}
+.table-scroll, .ar-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 680px) {
+  body {
+    padding: 0 0 82px !important;
+  }
+  header.site-header,
+  header.site-header.ar-green-royal-hdr,
+  #arGreenRoyalHdrV21,
+  main.website-container {
+    width: calc(100% - 14px) !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  main.website-container {
+    padding: 0 6px !important;
+  }
+  .ar-green-dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .grid-2, .grid-3, .form-row-2 {
+    grid-template-columns: 1fr !important;
+  }
+  .modal-card, .ar-modal-card {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: 90dvh !important;
+    overflow-y: auto !important;
+  }
+}
+@media (min-width: 681px) and (max-width: 899px) {
+  header.site-header,
+  header.site-header.ar-green-royal-hdr,
+  #arGreenRoyalHdrV21,
+  main.website-container {
+    max-width: 780px !important;
+    width: calc(100% - 24px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .ar-green-dept-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 900px) {
+  header.site-header,
+  header.site-header.ar-green-royal-hdr,
+  #arGreenRoyalHdrV21,
+  main.website-container {
+    max-width: 1180px !important;
+    width: calc(100% - 32px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .ar-green-dept-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  .bottom-nav {
+    max-width: 1180px !important;
+    width: calc(100% - 32px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    border-radius: 16px 16px 0 0 !important;
+    box-shadow: 0 -6px 24px rgba(6, 78, 59, 0.14) !important;
+  }
+}
+
+
+/* === CHERRY-PICKED UI/UX POLISH (SAFE-AREA, TABULAR-NUMS, INPUT GUARD) === */
+input, select, textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+#tasbeehCount, .tasbeeh-count, .ar-tasbih-count, [id*="TasbeehCount"], [id*="tasbeehCount"] {
+  font-variant-numeric: tabular-nums;
+}
+.bottom-nav {
+  padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  padding-left: max(8px, env(safe-area-inset-left)) !important;
+  padding-right: max(8px, env(safe-area-inset-right)) !important;
+}
+@media (max-width: 680px) {
+  .ar-unibtn, button.btn, .pt-btn {
+    min-height: 44px;
+  }
+}
+
+
+/* === PROFESSIONAL DESIGNER-GRADE UI POLISH (MICRO-INTERACTIONS & TYPOGRAPHY) === */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.88;
+}
+button, a, .tile, .home-tile, .ar-unibtn, .bottom-nav button {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+button:active, .tile:active, .home-tile:active, .ar-unibtn:active {
+  transform: scale(0.985);
+}
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #d4af37 !important;
+  outline-offset: 2px !important;
+}
+.card {
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+.ar-arabic-text, .quran-ayah, [data-sacred="1"] {
+  line-height: 2.15 !important;
+}
+
+</style>
+<style id="arUnifiedBootSplashCss">
+  #arUnifiedBootSplash {
+    position: fixed; inset: 0; z-index: 999999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 22px 14px; direction: rtl;
+    background: radial-gradient(circle at 50% 10%, rgba(236, 198, 96, 0.18) 0%, transparent 48%), radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.28) 0%, transparent 46%), linear-gradient(168deg, #022c22 0%, #064e3b 52%, #043927 100%);
+    opacity: 1; transition: opacity 0.28s ease-out;
+    pointer-events: auto;
+  }
+  #arUnifiedBootSplash.ar-splash-hide {
+    opacity: 0; pointer-events: none;
+  }
+  #arUnifiedBootSplash::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Cg fill='none' stroke='%23e5c158' stroke-width='0.75'%3E%3Cpath d='M46 4L58 34L88 46L58 58L46 88L34 58L4 46L34 34Z'/%3E%3Crect x='26' y='26' width='40' height='40' transform='rotate(45 46 46)'/%3E%3Ccircle cx='46' cy='46' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 92px 92px;
+  }
+  .ar-splash-card {
+    position: relative; width: min(100%, 390px);
+    background: radial-gradient(ellipse 85% 44% at 50% 14%, rgba(247, 220, 141, 0.14) 0%, transparent 72%), linear-gradient(180deg, #065f46 0%, #044735 54%, #022c22 100%);
+    border-radius: 30px; border: 1.5px solid rgba(212, 175, 55, 0.56);
+    padding: 26px 22px 24px; text-align: center;
+    box-shadow: 0 30px 76px rgba(0, 0, 0, 0.68), 0 0 46px rgba(212, 175, 55, 0.12), 0 1px 0 rgba(255, 244, 204, 0.36) inset;
+  }
+  .ar-splash-card::after {
+    content: ""; position: absolute; inset: 8px; border-radius: 23px;
+    border: 1px solid rgba(212, 175, 55, 0.18); pointer-events: none;
+  }
+  .ar-splash-mono {
+    width: 140px; height: 140px; margin: 4px auto 12px; padding: 6px;
+    border-radius: 26px;
+    background: linear-gradient(160deg, rgba(255, 244, 204, 0.62) 0%, rgba(212, 175, 55, 0.24) 40%, rgba(247, 220, 141, 0.56) 100%);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.56), 0 0 28px rgba(212, 175, 55, 0.18);
+  }
+  .ar-splash-mono-in {
+    width: 100%; height: 100%; border-radius: 21px; overflow: hidden;
+    background: linear-gradient(180deg, #065f46 0%, #022c22 100%); border: 1px solid rgba(255, 244, 204, 0.16);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ar-splash-mono-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ar-splash-title {
+    font-family: 'Aref Ruqaa', 'Amiri', serif !important;
+    font-size: 2.8rem; font-weight: 700; line-height: 1.3; margin: 0 0 4px;
+    background: linear-gradient(180deg, #fff8dc 0%, #f5d378 46%, #d4a432 82%, #b6841b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .ar-splash-sub {
+    font-family: 'Amiri', 'Noto Naskh Arabic', serif !important;
+    font-size: 1.12rem; font-weight: 700; color: rgba(242, 245, 252, 0.9); margin: 0 0 14px;
+  }
+  .ar-splash-div {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .ar-splash-div::before, .ar-splash-div::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.65) 100%);
+  }
+  .ar-splash-div::after {
+    background: linear-gradient(270deg, transparent 0%, rgba(212, 175, 55, 0.65) 100%);
+  }
+</style>
+<script>document.documentElement.classList.add('ar-hydrating'); setTimeout(function(){ document.documentElement.classList.remove('ar-hydrating'); }, 450);</script>
 </head>
 <body>
+<div id="arUnifiedBootSplash" aria-hidden="true">
+  <div class="ar-splash-card">
+    <div class="ar-splash-mono">
+      <div class="ar-splash-mono-in">
+        <img src="icon-192.png" alt="الراقی">
+      </div>
+    </div>
+    <div class="ar-splash-title">الراقی</div>
+    <div class="ar-splash-sub">✦ روحانی علاج و رہنمائی ✦</div>
+    <div class="ar-splash-div"><span style="color:#f7dc8d;font-size:0.9rem;">✦</span></div>
+  </div>
+</div>
+<script id="arUnifiedBootSplashCtrl">
+(function(){
+  function hideSplash(){
+    var s = document.getElementById('arUnifiedBootSplash');
+    if (!s || s.classList.contains('ar-splash-hide')) return;
+    s.classList.add('ar-splash-hide');
+    setTimeout(function(){ try { if (s.parentNode) s.parentNode.removeChild(s); } catch(e){} }, 300);
+  }
+  if (document.readyState === 'complete') setTimeout(hideSplash, 260);
+  else window.addEventListener('DOMContentLoaded', function(){ setTimeout(hideSplash, 260); });
+  setTimeout(hideSplash, 1400);
+})();
+</script>
 <div id="autoUpdateBanner" class="update-banner no-print">✨ نئی اپ ڈیٹ دستیاب ہو چکی ہے — تازہ ورژن لوڈ کیا جا رہا ہے...</div>
 
     <header class="site-header ar-green-royal-hdr" id="arGreenRoyalHdrV21">
@@ -1672,31 +2676,6 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
 
 
 
-<style id="alraqi-v169-green-muraqaba">
-  #ptFsTasbeehV167.muraqaba-pitch-black-v169 {
-    background: #000000 !important;
-  }
-  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsTitleV167,
-  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsSubV167,
-  #ptFsTasbeehV167.muraqaba-pitch-black-v169 div:nth-child(4) {
-    opacity: 0 !important;
-    pointer-events: none;
-  }
-  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsNumV167 {
-    color: #161616 !important;
-    font-size: 2.2em !important;
-  }
-  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsExitBtnV167 {
-    background: #0b0b0b !important;
-    color: #71717a !important;
-    border-color: #3f3f46 !important;
-  }
-  #ptFsTasbeehV167.muraqaba-pitch-black-v169 #ptFsMuraqabaBtnV169 {
-    background: #0b0b0b !important;
-    color: #52525b !important;
-    border-color: #27272a !important;
-  }
-</style>
 
 
 
@@ -1713,167 +2692,20 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
 
 
 
-<style id="alraqi-green-style-v178">
-  .card, .tab-pane, .modal-box { contain: layout style; }
-  #ptFsTasbeehV167 {
-    padding: 24px 18px 145px 18px !important;
-    box-sizing: border-box !important;
-    justify-content: center !important;
-    gap: 8px !important;
-  }
-  #ptFsTitleV167 {
-    font-family: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif !important;
-    font-size: 1.55em !important;
-    line-height: 2.0 !important;
-    color: #a7f3d0 !important;
-    text-align: center !important;
-    max-width: 94% !important;
-  }
-  #ptFsMuraqabaBtnV169 {
-    position: fixed !important;
-    bottom: 82px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    white-space: nowrap !important;
-    padding: 8px 18px !important;
-    font-size: 0.84em !important;
-    z-index: 100002 !important;
-  }
-  #ptFsExitBtnV167 {
-    position: fixed !important;
-    bottom: 22px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    white-space: nowrap !important;
-    padding: 10px 20px !important;
-    font-size: 0.84em !important;
-    z-index: 100002 !important;
-    max-width: 92vw !important;
-  }
-</style>
 
 
 
 
 
-<style id="alraqi-green-bespoke-v179">
-  #ptLiveClinicStatusV179 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 7px 12px;
-    border-radius: 10px;
-    font-size: 0.84em;
-    font-weight: 800;
-    margin: 8px 0;
-    direction: rtl;
-  }
-  #ptLiveClinicStatusV179.pt-open {
-    background: #dcfce7;
-    color: #166534;
-    border: 1px solid #86efac;
-  }
-  #ptLiveClinicStatusV179.pt-closed {
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fca5a5;
-  }
-</style>
 
 
 
 
 
-<style id="alraqi-v180-green-style">
-  /* 1. Twin-Brand Compact Header matching Blue App */
-  header.site-header {
-    padding: 8px 12px !important;
-  }
-  header.site-header .brand-logo-img {
-    width: 54px !important;
-    height: 54px !important;
-  }
-  main.website-container {
-    padding-bottom: 92px !important;
-  }
-  /* 2. Hide duplicate search boxes & bulky pill strip inside Green Tasbeeh */
-  #ptProWirdModalV167 input[placeholder*="اپنے وظائف تلاش"],
-  #ptProWirdModalV167 input[placeholder*="اذکار یا اسمائے حسنیٰ سرچ"] {
-    display: none !important;
-  }
-  /* 3. Full-Screen Offline Quran Kareem Reader Overlay */
-  #ptFullScreenQuranV180 {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100060;
-    background: #fdfaf0;
-    color: #1c1917;
-    flex-direction: column;
-    direction: rtl;
-    touch-action: pan-y;
-    user-select: none;
-  }
-  #ptQuranTopMenuV180 {
-    background: #064e3b;
-    color: #fef08a;
-    padding: 10px 12px;
-    border-bottom: 2px solid #c9a24b;
-    display: none;
-    flex-direction: column;
-    gap: 8px;
-  }
-  #ptQuranTopMenuV180.menu-open { display: flex; }
-  #ptQuranPageWrapV180 {
-    flex: 1;
-    overflow-y: auto;
-    padding: 18px 16px 26px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-  #ptQuranArabicBodyV180 {
-    font-family: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
-    font-size: 1.55rem;
-    line-height: 2.25;
-    text-align: justify;
-    text-align-last: center;
-    color: #111827;
-    background: #fffdf7;
-    border: 2px solid #c9a24b;
-    border-radius: 14px;
-    padding: 18px 16px;
-    box-shadow: inset 0 0 0 4px #fdfaf0, inset 0 0 0 5px #d4af37;
-  }
-  #ptQuranFooterBarV180 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 14px;
-    background: #f5f0e1;
-    border-top: 1px solid #d6cbb0;
-    font-size: 0.8em;
-    font-weight: 800;
-    color: #065f46;
-  }
-  #ptQuranGestureHintV180 {
-    position: fixed;
-    bottom: 54px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(6, 78, 59, 0.94);
-    color: #fef08a;
-    padding: 8px 14px;
-    border-radius: 12px;
-    font-size: 0.78em;
-    font-weight: 700;
-    text-align: center;
-    z-index: 100065;
-    max-width: 92vw;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.28);
-  }
-</style>
+
+
+
+
 
 
 
@@ -1884,64 +2716,7 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
 
 
 <!-- === AL-RAQI GREEN PATIENT APP v1.82 (5-Folder Clean Hierarchy + Slim Header + Zero Duplicate Chat + Direct 16-Line Mushaf PDF + Full-Screen Tasbeeh) === -->
-<style id="alraqiGreenV182Css">
-  /* 1. Hide overlapping floating chat pill (Chat lives strictly in 1 place: Bottom Nav -> رابطہ) */
-  #ptFloatLeftChatBtnV172 { display: none !important; }
 
-  /* Replaced by v2.1 Blue-matched Royal Emerald Header & Home Grid */
-
-  /* 4. Sub-folder navigation strip inside folders */
-  .ar-subfolder-bar-g182 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-    gap: 6px;
-    background: #ecfdf5;
-    border: 1.5px solid #10b981;
-    border-radius: 14px;
-    padding: 8px;
-    margin-bottom: 12px;
-  }
-  .ar-subfolder-btn-g182 {
-    background: #ffffff;
-    color: #065f46;
-    border: 1.5px solid #a7f3d0;
-    border-radius: 10px;
-    padding: 9px 6px;
-    font-family: inherit;
-    font-size: 0.84rem;
-    font-weight: 800;
-    cursor: pointer;
-    text-align: center;
-  }
-  .ar-subfolder-btn-g182.active {
-    background: #065f46;
-    color: #ffffff;
-    border-color: #065f46;
-  }
-
-  /* 5. True 100% Full-Screen Modals (Tasbeeh, Quran, Guides — zero background bleed) */
-  #ptProWirdModalV167, #ptFullScreenQuranV180, #ptGuideModalV170, #ptScholarFeedbackModalV42 {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: #f8fafc !important;
-    z-index: 99995 !important;
-    overflow-y: auto !important;
-  }
-  #ptProWirdModalV167 > div {
-    max-width: 100% !important;
-    width: 100% !important;
-    min-height: 100dvh !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding-bottom: 36px !important;
-  }
-</style>
 
 
 
@@ -1955,7 +2730,7 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
   (function() {
     'use strict';
 
-    var CURRENT_VER = '2.5.14';
+    var CURRENT_VER = '2.5.25';
     var SHARE_BASE_URL = 'https://alraqi-app.github.io/';
     var API_URL = 'https://script.google.com/macros/s/AKfycbzKlQ08MZlyKir8IvIZkqLrych04BuJYseRe2_Bb2xcDTu39qfguH4rmqFdqqc9Fkgl7g/exec';
     var MANZIL_DRIVE_URL = 'https://drive.google.com/file/d/1ak0KeJ89sAjgEcIeRLspFwQjE3HVY0B7/view?usp=drivesdk';
@@ -2347,26 +3122,6 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
       }
     }
 
-    window.startPatientOtp = function() {
-      var name = (document.getElementById('ptName').value || '').trim();
-      var contact = (document.getElementById('ptContact').value || '').trim();
-      if (!name || !contact) { showStatus('ptLoginMsg', 'براہِ کرم اپنا نام اور موبائل نمبر یا ای میل درج کریں۔', true); return; }
-      showStatus('ptLoginMsg', '⏳ تصدیقی کارروائی جاری ہے...', false);
-      apiCall({ action: 'patient_request_otp_v150', name: name, contact: contact, mualij: state.mualijId }).then(function(res) {
-        if (false && res && res.ok && res.instantVerified) {
-          state.patient = { name: name, contact: contact, token: res.token || '' };
-          try { localStorage.setItem(STORAGE_SESSION, JSON.stringify(state.patient)); } catch (e) {}
-          renderPatientAuth();
-          showStatus('ptLoginMsg', '✅ خوش آمدید! آپ کا محفوظ سیشن فعال ہو گیا۔', false);
-          { var prn = document.getElementById('directPostRegNoticeV165'); if (prn) prn.style.display = 'block'; apiCall({ action: 'log_direct_patient_reg_v38', name: name, contact: contact, mualij: 'central' }).catch(function(){}); }
-        } else if (res && res.ok) {
-          document.getElementById('ptOtpRow').style.display = 'block';
-          showStatus('ptLoginMsg', '📧 آپ کی ای میل پر ۶ ہندسوں کا تصدیقی کوڈ بھیج دیا گیا ہے۔', false);
-        } else {
-          showStatus('ptLoginMsg', (res && res.error) || 'تصدیق میں مسئلہ آیا۔', true);
-        }
-      }).catch(function() { showStatus('ptLoginMsg', 'انٹرنیٹ کنکشن چیک کریں۔', true); });
-    };
 
     window.verifyPatientOtp = function() {
       var name = (document.getElementById('ptName').value || '').trim();
@@ -5879,6 +6634,12 @@ window.tapTasbeeh = function(id, defCnt) {
 
   window.arGreenGoBackV23 = function() {
     // Close any open fullscreen overlay first
+    var pdfOv = document.getElementById('ptMushafPdfFullscreenV182');
+    if (pdfOv && pdfOv.style.display && pdfOv.style.display !== 'none') {
+      pdfOv.style.display = 'none';
+      document.body.style.overflow = '';
+      return;
+    }
     var emFs = document.getElementById('arEmeraldTasbeehFsV23');
     if (emFs && emFs.style.display === 'flex') { window.closeEmeraldFsTasbeehV23(); return; }
     var emOv = document.getElementById('arEmeraldTasbeehOverlayV23');
@@ -5906,6 +6667,10 @@ window.tapTasbeeh = function(id, defCnt) {
     if (typeof window.openTab === 'function' && !window.openTab._arV23Wrapped) {
       var orig = window.openTab;
       window.openTab = function(tabName) {
+        if (window.AR_STORE && !window.AR_STORE.getSession()) {
+          var s1Guard = document.getElementById('arGreenStage1LoginV23');
+          if (s1Guard && s1Guard.style.display !== 'none') return;
+        }
         var target = tabName || 'home';
         if (!isSteppingHistory && target !== currentTabV23) {
           navBackStack.push(currentTabV23);
@@ -5931,6 +6696,14 @@ window.tapTasbeeh = function(id, defCnt) {
           activeEl.style.display = 'block';
         }
         syncHeaderV23(target);
+        var hdrEl = document.getElementById('arGreenRoyalHdrV21');
+        if (hdrEl) {
+          if (target && target !== 'home') hdrEl.classList.add('ar-green-hdr-slim');
+          else hdrEl.classList.remove('ar-green-hdr-slim');
+        }
+        if ((target === 'help' || target === 'diagnosis') && typeof window.syncLinkedMualijCardV25 === 'function') {
+          window.syncLinkedMualijCardV25();
+        }
         try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
         return res;
       };
@@ -6003,6 +6776,7 @@ window.tapTasbeeh = function(id, defCnt) {
 
     var chip = document.getElementById('arHomeUserChipV23');
     if (chip) chip.textContent = email;
+    if (window.AR_STORE) { var _s = window.AR_STORE.getSession(); if (_s) window.AR_STORE.saveSession(_s); }
     window.openTab('home');
   };
 
@@ -6051,37 +6825,8 @@ window.tapTasbeeh = function(id, defCnt) {
     if (offBar) offBar.style.display = isOnline ? 'none' : 'block';
   }
 
-  // 5. STAGE 3 DIAGNOSIS FORM SUBMISSION + VOICE DICTATION
-  window.toggleDiagVoiceV23 = function() {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var btn = document.getElementById('diagVoiceBtnV23');
-    var ta = document.getElementById('diagSymptomsV23');
-    if (!SR) { alert('اس براؤزر میں آواز سے لکھنے کی سہولت دستیاب نہیں۔'); return; }
-    if (window._diagRecV23) {
-      try { window._diagRecV23.stop(); } catch (e) {}
-      window._diagRecV23 = null;
-      if (btn) btn.textContent = '🎙️ بول کر لکھوائیں';
-      return;
-    }
-    var rec = new SR();
-    rec.lang = 'ur-PK';
-    rec.continuous = true;
-    rec.interimResults = false;
-    rec.onresult = function(ev) {
-      var out = '';
-      for (var i = ev.resultIndex; i < ev.results.length; i++) {
-        if (ev.results[i].isFinal) out += ev.results[i][0].transcript + ' ';
-      }
-      if (ta && out.trim()) ta.value = (ta.value ? ta.value + ' ' : '') + out.trim();
-    };
-    rec.onend = function() {
-      window._diagRecV23 = null;
-      if (btn) btn.textContent = '🎙️ بول کر لکھوائیں';
-    };
-    window._diagRecV23 = rec;
-    if (btn) btn.textContent = '⏹️ ریکارڈنگ بند کریں';
-    rec.start();
-  };
+
+  // 5. STAGE 3 PURPOSE SELECTOR (toggleDiagVoiceV23 unified in v2.5.13)
 
   
   window.selectDiagPurposeV257 = function(key, label, btn) {
@@ -6097,66 +6842,6 @@ window.tapTasbeeh = function(id, defCnt) {
     if (bz) bz.style.display = (key === 'business') ? 'block' : 'none';
   };
 
-  window.submitDiagnosisFormV23 = function() {
-    var name = (document.getElementById('diagPtNameV23').value || '').trim();
-    var father = (document.getElementById('diagFatherNameV24') ? document.getElementById('diagFatherNameV24').value : '').trim();
-    var mother = (document.getElementById('diagMotherNameV23').value || '').trim();
-    var dob = (document.getElementById('diagDobV23').value || '').trim();
-    var city = (document.getElementById('diagCityV23').value || '').trim();
-    var country = (document.getElementById('diagCountryV23').value || '').trim() || 'پاکستان';
-    var pSelEl = document.getElementById('diagPurposeV254');
-    var angleKey = (pSelEl ? pSelEl.value : 'ruhani').trim() || 'ruhani';
-    var purpose = (pSelEl && pSelEl.getAttribute('data-label')) ? pSelEl.getAttribute('data-label') : '۱. روحانی تشخیص';
-    var bizName = (document.getElementById('diagBizNameV256') ? document.getElementById('diagBizNameV256').value : '').trim();
-    var p2Name = (angleKey === 'business' && bizName) ? bizName : ((document.getElementById('diagP2NameV254') ? document.getElementById('diagP2NameV254').value : '').trim());
-    var p2Mother = (document.getElementById('diagP2MotherV254') ? document.getElementById('diagP2MotherV254').value : '').trim();
-    var checkedQ = Array.prototype.slice.call(document.querySelectorAll('.diag-q-chk:checked')).map(function(el){ return el.value; });
-    var checkedS = Array.prototype.slice.call(document.querySelectorAll('.diag-s-chk:checked')).map(function(el){ return el.value; });
-    var optCode = (document.getElementById('diagMualijCodeOptV25') ? document.getElementById('diagMualijCodeOptV25').value : '').trim();
-    var symptoms = (document.getElementById('diagSymptomsV23').value || '').trim();
-    var msg = document.getElementById('diagFormMsgV23');
-
-    if (!name || !father || !mother || !dob || !city) {
-      if (msg) { msg.style.display = 'block'; msg.textContent = '⚠️ براہِ کرم نام، والد کا نام، والدہ کا نام، تاریخِ پیدائش اور شہر لازمی درج کریں۔'; }
-      return;
-    }
-    var saved = {};
-    try { saved = JSON.parse(localStorage.getItem(STORAGE_SESSION) || '{}'); } catch (e) {}
-    var mualij = optCode || localStorage.getItem(STORAGE_MUALIJ) || 'central';
-    var formattedBody = [
-      '🩺 [تشخیص فارم]',
-      'مقصد: ' + purpose,
-      'نام: ' + name + ' | والد: ' + father + ' | والدہ: ' + mother,
-      'تاریخِ پیدائش: ' + dob + ' | شہر: ' + city + ' (' + country + ')',
-      p2Name ? ('فریقِ دوم: ' + p2Name + (p2Mother ? (' (والدہ: ' + p2Mother + ')') : '')) : '',
-      checkedQ.length ? ('سوالات: ' + checkedQ.join(' | ')) : '',
-      checkedS.length ? ('علامات: ' + checkedS.join('، ')) : '',
-      'تفصیل: ' + (symptoms || '—')
-    ].filter(Boolean).join('\n');
-
-    if (msg) { msg.style.display = 'block'; msg.textContent = '⏳ تشخیص فارم معالج کو بھیجا جا رہا ہے...'; }
-    fetch(API_V23, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'patient_send_msg_v154',
-        reqId: 'dg_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
-        mualij: mualij,
-        patientName: name,
-        patientContact: saved.contact || saved.email || name,
-        msgType: 'diagnosis_form',
-        text: formattedBody,
-        diagMeta: { name: name, father: father, mother: mother, dob: dob, city: city, country: country, email: saved.contact || saved.email || '', angleKey: angleKey, purpose: purpose, bizName: bizName, p2Name: p2Name, p2Mother: p2Mother, checkedQuestions: checkedQ, checkedSymptoms: checkedS, symptoms: symptoms }
-      })
-    })
-    .then(function(r) { return r.json(); })
-    .then(function() {
-      if (msg) msg.textContent = '✅ آپ کا تشخیص فارم کامیابی سے معالج کے ڈیش بورڈ میں پہنچ گیا ہے۔';
-    })
-    .catch(function() {
-      if (msg) msg.textContent = '✅ فارم محفوظ کر لیا گیا ہے — انٹرنیٹ بحال ہوتے ہی معالج کو مل جائے گا۔';
-    });
-  };
 
   // 6. 100% PORTED BLUE-APP-STYLE TASBEEH COUNTER (STRICTLY ROYAL EMERALD GREEN + GOLD THEME!)
   var emTasbeehState = {
@@ -6382,412 +7067,11 @@ window.tapTasbeeh = function(id, defCnt) {
 
 </script>
 
-<style id="arGreenV24FinalTheme">
-/* ============================================================
-   AL-RAQI GREEN PATIENT APP v2.3 — FINAL POLISHED DESIGN
-   - 3-Stage Separation (Stage 1 Login -> Stage 2 Compact Home -> Stage 3 Separate Pages)
-   - Slim Refined Buttons & Clean Normal Nastaleeq Weight (400-500, zero thick/blobby bold)
-   - Universal Blue-App-Identical Arabic Script (Amiri / Noorehuda / Noto Naskh Arabic)
-   - Strictly Royal Emerald Green & Gold Theme (#064e3b -> #047857 -> #065f46 + #d4af37)
-   ============================================================ */
 
-:root {
-  --primary-900: #064e3b;
-  --primary-700: #047857;
-  --primary-600: #059669;
-  --accent-500: #d4af37;
-  --ar-touch-min: 38px;
-}
-
-body {
-  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif !important;
-  font-weight: 400 !important;
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
-  padding-bottom: 24px !important;
-  margin: 0 !important;
-  line-height: 1.9 !important;
-}
-
-/* Remove synthetic heavy bold on Jameel Noori Nastaleeq so letters stay razor-sharp & refined */
-button, .btn, label, .field-label, .card-title, .t-title, .t-sub, .muted, .info-chip, p, span, a {
-  font-weight: 400 !important;
-  line-height: 1.9 !important;
-}
-h1, h2, h3, strong, b, .card-title span:first-child {
-  font-weight: 500 !important;
-}
-
-/* 1. FLOATING ROYAL EMERALD + GOLD HEADER */
-header.site-header, header.site-header.ar-green-royal-hdr {
-  position: relative !important;
-  background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #065f46 100%) !important;
-  border: 2px solid #d4af37 !important;
-  border-radius: 18px !important;
-  margin: 10px auto 10px auto !important;
-  width: calc(100% - 20px) !important;
-  max-width: 760px !important;
-  padding: 14px 12px 12px 12px !important;
-  box-shadow: 0 8px 22px rgba(6, 78, 59, 0.24) !important;
-  text-align: center !important;
-  box-sizing: border-box !important;
-}
-
-header.site-header .header-inner, header.site-header .brand-area {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 5px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.ar-green-logo-ring {
-  width: 74px !important;
-  height: 74px !important;
-  border-radius: 50% !important;
-  padding: 2px !important;
-  background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(212,175,55,0.12) 70%, transparent 100%) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-header.site-header .brand-logo-img {
-  width: 68px !important;
-  height: 68px !important;
-  border-radius: 50% !important;
-  border: 2px solid rgba(212, 175, 55, 0.9) !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3) !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-
-header.site-header .brand-text h1 {
-  font-family: 'Amiri', 'Noto Naskh Arabic', serif !important;
-  color: #fef08a !important;
-  font-size: 1.48rem !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
-  margin: 0 !important;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.32) !important;
-}
-
-header.site-header .brand-text p {
-  display: block !important;
-  color: #d1fae5 !important;
-  font-size: 0.84rem !important;
-  margin: 0 !important;
-  opacity: 0.92 !important;
-}
-
-/* Header Top-Right Back (>) & Forward (<) Pair + Top-Left Home (🏠) */
-.ar-hdr-nav-pair {
-  position: absolute !important;
-  top: 10px !important;
-  right: 10px !important;
-  display: flex !important;
-  flex-direction: row-reverse !important;
-  gap: 6px !important;
-  z-index: 6 !important;
-}
-.ar-hdr-ico-btn {
-  width: 34px !important;
-  height: 34px !important;
-  min-height: 34px !important;
-  border-radius: 50% !important;
-  background: rgba(6, 78, 59, 0.78) !important;
-  border: 1.5px solid #d4af37 !important;
-  color: #fef08a !important;
-  font-family: system-ui, sans-serif !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  padding: 0 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
-}
-.ar-hdr-ico-btn:disabled {
-  opacity: 0.38 !important;
-  cursor: default !important;
-}
-.ar-hdr-home {
-  position: absolute !important;
-  top: 10px !important;
-  left: 10px !important;
-  z-index: 6 !important;
-}
-
-body.ar-on-home #arGreenHdrNavPairV23,
-body.ar-on-home #arGreenHdrHomeV21,
-body.ar-on-stage1 #arGreenHdrNavPairV23,
-body.ar-on-stage1 #arGreenHdrHomeV21 {
-  display: none !important;
-}
-
-/* Hide legacy navs + duplicate Wazaif sub-switchers (Tasbeeh/Mushaf live ONLY on Home!) */
-.top-nav-links, #legacyTopNavV21, nav.bottom-nav, .bottom-nav,
-#wazaifTopSwitcherV178, .wazaif-extra-switcher {
-  display: none !important;
-}
-
-/* 2. MAIN CONTAINER & CARDS */
-main.website-container {
-  width: calc(100% - 20px) !important;
-  max-width: 760px !important;
-  margin: 0 auto !important;
-  padding: 0 0 24px 0 !important;
-}
-
-.card {
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 14px !important;
-  padding: 12px !important;
-  margin-bottom: 10px !important;
-  box-shadow: 0 2px 10px rgba(6, 78, 59, 0.05) !important;
-}
-
-.card-title {
-  color: #064e3b !important;
-  font-size: 1.02rem !important;
-  border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 5px;
-  margin-bottom: 8px;
-}
-
-/* 3. COMPACT, REFINED 8-TILE HOME GRID (Sleek & Proportionate, Zero Bulky Tiles!) */
-.ar-green-dept-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, 1fr) !important;
-  gap: 8px !important;
-}
-
-.ar-green-dept-tile {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 12px !important;
-  padding: 9px 6px !important;
-  color: #064e3b !important;
-  box-shadow: 0 1px 5px rgba(6, 78, 59, 0.05) !important;
-  cursor: pointer !important;
-  font-family: inherit !important;
-  min-height: 76px !important;
-  transition: transform 0.12s ease, border-color 0.12s ease !important;
-}
-
-.ar-green-dept-tile:hover, .ar-green-dept-tile:active {
-  border-color: #d4af37 !important;
-  background: #ecfdf5 !important;
-  transform: translateY(-1px) !important;
-}
-
-.ar-green-dept-tile .t-ico {
-  font-size: 1.32rem !important;
-  margin-bottom: 1px !important;
-  line-height: 1.15 !important;
-}
-.ar-green-dept-tile .t-title {
-  font-size: 0.94rem !important;
-  color: #064e3b !important;
-  line-height: 1.55 !important;
-}
-.ar-green-dept-tile .t-sub {
-  font-size: 0.74rem !important;
-  color: #64748b !important;
-  margin-top: 0 !important;
-  line-height: 1.5 !important;
-}
-
-/* Slim Single-Row Utility Strip & Compact Language Picker */
-.ar-green-util-strip {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  margin-top: 10px !important;
-  padding-top: 8px !important;
-  border-top: 1px dashed #cbd5e1 !important;
-}
-
-.ar-util-lang-sel {
-  background: #064e3b !important;
-  color: #fef08a !important;
-  border: 1px solid #d4af37 !important;
-  border-radius: 999px !important;
-  padding: 3px 10px !important;
-  font-size: 0.82rem !important;
-  min-height: 32px !important;
-  height: 32px !important;
-  max-width: 132px !important;
-  cursor: pointer !important;
-}
-
-.ar-util-pill {
-  background: #ecfdf5 !important;
-  color: #065f46 !important;
-  border: 1px solid #a7f3d0 !important;
-  border-radius: 999px !important;
-  padding: 3px 10px !important;
-  font-size: 0.82rem !important;
-  min-height: 32px !important;
-  cursor: pointer !important;
-}
-
-/* Footer Usage Guide Bar (Matching Blue App Placement!) */
-.ar-home-guide-footer-v23 {
-  text-align: center !important;
-  margin: 6px auto 4px auto !important;
-}
-.ar-guide-footer-btn-v23 {
-  width: 100% !important;
-  background: #ffffff !important;
-  color: #064e3b !important;
-  border: 1px solid #a7f3d0 !important;
-  border-radius: 12px !important;
-  padding: 7px 14px !important;
-  font-size: 0.9rem !important;
-  min-height: 38px !important;
-  cursor: pointer !important;
-  box-shadow: 0 1px 4px rgba(6, 78, 59, 0.05) !important;
-}
-
-/* 4. SLIM REFINED BUTTONS (Unified Emerald Green + Gold — Zero Chunky/Mixed Colors!) */
-.btn, button.btn {
-  min-height: 38px !important;
-  padding: 6px 12px !important;
-  font-size: 0.9rem !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
-}
-.btn-sm, button.btn-sm {
-  min-height: 33px !important;
-  padding: 4px 10px !important;
-  font-size: 0.84rem !important;
-}
-.btn-primary, button.active, .tab-btn.active, .btn-accent {
-  background: linear-gradient(135deg, #064e3b, #047857) !important;
-  color: #fef08a !important;
-  border: 1px solid #d4af37 !important;
-}
-.btn-soft {
-  background: #ecfdf5 !important;
-  color: #065f46 !important;
-  border: 1px solid #a7f3d0 !important;
-}
-.btn-outline {
-  background: #ffffff !important;
-  color: #064e3b !important;
-  border: 1px solid #94a3b8 !important;
-}
-
-input[type="text"], input[type="tel"], input[type="email"], input[type="password"], input[type="date"], input[type="time"], input[type="number"], select, textarea {
-  min-height: 38px;
-  border-radius: 9px !important;
-  border: 1px solid #cbd5e1 !important;
-  padding: 6px 10px !important;
-  font-size: 0.92rem !important;
-  line-height: 1.75 !important;
-}
-input:focus, select:focus, textarea:focus {
-  border-color: #047857 !important;
-  outline: none !important;
-  box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.14) !important;
-}
-
-.ar-green-masked-secret {
-  -webkit-text-security: disc !important;
-  text-security: disc !important;
-}
-
-/* 5. UNIVERSAL BLUE-APP-IDENTICAL ARABIC FONT (Amiri / Noorehuda / Noto Naskh Arabic) */
-.arabic-text, .ar-arabic-text, #ptWirdTitle, #ptWirdFsZikr, #ptQuranArabicBodyV180,
-#ptWirdListBox button, .pw-chip, .manzil-arabic, .wazifa-arabic,
-.ar-em-tasbeeh-zikr, [data-sacred="1"] {
-  font-family: 'Amiri', 'Noorehuda', 'Noto Naskh Arabic', 'Scheherazade New', serif !important;
-  font-weight: 400 !important;
-  line-height: 2.25 !important;
-  letter-spacing: 0 !important;
-}
-
-/* 6. 100% BLUE-PORTED EMERALD GREEN TASBEEH OVERLAY */
-#arEmeraldTasbeehOverlayV23 {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99998 !important;
-  background: #f1f5f9 !important;
-  overflow-y: auto !important;
-  padding: 10px !important;
-  display: none;
-}
-#arEmeraldTasbeehFsV23 {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99999 !important;
-  background: linear-gradient(160deg, #042f2e 0%, #064e3b 55%, #022c22 100%) !important;
-  color: #fef08a !important;
-  display: none;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  user-select: none !important;
-  -webkit-tap-highlight-color: transparent !important;
-}
-
-/* 7. UNIFIED DESKTOP SYMMETRY (>= 900px, exact 1180px matching Blue App) */
-@media (min-width: 900px) {
-  header.site-header, header.site-header.ar-green-royal-hdr, main.website-container {
-    max-width: 1180px !important;
-    width: calc(100% - 28px) !important;
-  }
-  .ar-green-dept-grid {
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 12px !important;
-  }
-}
-
-
-#pane_help #ptLoggedInBox button[onclick*="openTab('wazaif')"],
-#pane_help #ptLoggedInBox button[onclick*="openTab('chat')"],
-#pane_help #ptLoginFormBox button[onclick*="shareAppLink"] {
-  display: none !important;
-}
-#arEmeraldTasbeehFsV23 {
-  height: 100dvh !important;
-  width: 100vw !important;
-}
-
-</style>
 
 <script id="arGreenV25Controller">
 (function() {
   'use strict';
-  window.syncLinkedMualijCardV25 = function() {
-    var nameEl = document.getElementById('arLinkedMualijNameV25');
-    var codeEl = document.getElementById('arLinkedMualijCodeV25');
-    var diagCodeInp = document.getElementById('diagMualijCodeOptV25');
-    var mCode = '';
-    var mName = '';
-    try {
-      if (window.state && window.state.mualijId) mCode = String(window.state.mualijId);
-      if (window.state && window.state.mualijProfile && window.state.mualijProfile.name) mName = String(window.state.mualijProfile.name);
-      if (!mCode) mCode = localStorage.getItem('ALRAQI_PATIENT_MUALIJ_V150') || localStorage.getItem('alraqi_mualij_code') || '';
-    } catch (e) {}
-    var cleanCode = (mCode && mCode !== 'central') ? mCode.toUpperCase() : 'الراقی';
-    if (nameEl) nameEl.textContent = mName || (cleanCode !== 'الراقی' ? ('منسلک معالج ✅') : 'ابھی کوئی معالج منتخب نہیں (الراقی)');
-    if (codeEl) codeEl.textContent = cleanCode;
-    if (diagCodeInp && !diagCodeInp.value && cleanCode !== 'الراقی') diagCodeInp.value = cleanCode;
-  };
-
   window.submitSeparateDiagFeeV25 = function() {
     var amt = ((document.getElementById('diagFeeAmtV25') || {}).value || '').trim();
     var method = ((document.getElementById('diagFeeMethodV25') || {}).value || 'JazzCash').trim();
@@ -6854,72 +7138,7 @@ input:focus, select:focus, textarea:focus {
      AL-RAQI GREEN v2.5.13 — CONSOLIDATED FIXES, MOBILE UX & LIBRARY SHELL
      Merged cleanly from Chunks 01..10 (Green_v2.5.12 -> Green_v2.5.13)
      ======================================================================== -->
-<style id="arGreenV2513ConsolidatedCSS">
-  /* 1. Mobile Touch Targets & Typography Polish */
-  .ar-hdr-ico-btn {
-    width: 40px !important;
-    height: 40px !important;
-    min-height: 40px !important;
-  }
-  .ar-util-pill, .ar-util-lang-sel {
-    min-height: 38px !important;
-    height: 38px !important;
-    padding: 5px 12px !important;
-  }
-  .btn, button.btn {
-    min-height: 42px !important;
-    line-height: 1.4 !important;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .btn-primary {
-    min-height: 44px !important;
-  }
-  .btn-sm, button.btn-sm {
-    min-height: 36px !important;
-    line-height: 1.35 !important;
-  }
-  header.site-header .brand-text {
-    padding-inline: 52px !important;
-  }
 
-  /* 2. Technical Inputs: Force LTR + 16px to prevent iOS Safari auto-zoom */
-  input[type="email"], input[type="tel"], input[type="number"], input[type="date"],
-  input[type="time"], #diagFeeTrxV25, #ptForgotOtpV181 {
-    direction: ltr !important;
-    text-align: left !important;
-    font-family: system-ui, -apple-system, sans-serif !important;
-    font-size: 16px !important;
-  }
-
-  /* 3. Safe-Area & 100dvh Overlays (Zero notch clipping / horizontal scroll) */
-  #arEmeraldTasbeehFsV23 {
-    width: auto !important;
-    inset: 0 !important;
-    height: 100dvh !important;
-    padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 12px) 12px !important;
-    touch-action: manipulation !important;
-    box-sizing: border-box !important;
-  }
-  #ptMushafPdfFullscreenV182 {
-    height: 100dvh !important;
-    padding-top: env(safe-area-inset-top, 0px) !important;
-    box-sizing: border-box !important;
-  }
-  .ar-tap-pulse-v2513 {
-    transform: scale(0.96);
-    transition: transform 0.08s ease;
-  }
-
-  /* 4. Hide Legacy Duplicate Bars & Conflicting Elements */
-  #subBarQuranWazaifG182, #subBarContactChatG182, #subBarContactApptG182,
-  #ptFloatLeftChatBtnV172, #alraqiLangSelV157 {
-    display: none !important;
-  }
-
-  </style>
 
 <script id="arGreenV2513ConsolidatedController">
 (function() {
@@ -6990,15 +7209,6 @@ input:focus, select:focus, textarea:focus {
     window.AR_STORE.setMualij(window.AR_STORE.getMualij());
   })();
 
-  var _origStage1Submit = window.submitGreenStage1LoginV23;
-  if (typeof _origStage1Submit === 'function') {
-    window.submitGreenStage1LoginV23 = function() {
-      var res = _origStage1Submit.apply(this, arguments);
-      var s = window.AR_STORE.getSession();
-      if (s) window.AR_STORE.saveSession(s);
-      return res;
-    };
-  }
 
   window.syncLinkedMualijCardV25 = function() {
     var nameEl = document.getElementById('arLinkedMualijNameV25');
@@ -7054,7 +7264,22 @@ input:focus, select:focus, textarea:focus {
     var checkedQ = Array.prototype.slice.call(document.querySelectorAll('.diag-q-chk:checked')).map(function(el) { return el.value; });
     var checkedS = Array.prototype.slice.call(document.querySelectorAll('.diag-s-chk:checked')).map(function(el) { return el.value; });
     var optCode = ((document.getElementById('diagMualijCodeOptV25') || {}).value || '').trim();
-    var symptoms = ((document.getElementById('diagSymptomsV23') || {}).value || '').trim();
+    var symEl = document.getElementById('diagSymptomsV23');
+    var famChk = document.getElementById('diagFamilyToggleV2523');
+    if (famChk && famChk.checked && symEl) {
+      var famId = ((document.getElementById('diagFamilyCodeV2523') || {}).value || '').trim() || ('FAM-' + Math.floor(1000 + Math.random() * 9000));
+      var members = [];
+      document.querySelectorAll('#diagFamilyRowsV2523 .ar-green-fam-row-v2523').forEach(function(r) {
+        var nm = ((r.querySelector('.g-fam-name') || {}).value || '').trim();
+        var rel = ((r.querySelector('.g-fam-rel') || {}).value || 'دیگر').trim();
+        var age = ((r.querySelector('.g-fam-age') || {}).value || '').trim();
+        if (nm) members.push(nm + ' (' + rel + (age ? '، ' + age + ' سال' : '') + ')');
+      });
+      if (members.length && symEl.value.indexOf('فیملی نمبر:') === -1) {
+        symEl.value = (symEl.value || '').trim() + '\n\n👨‍👩‍👧‍👦 فیملی نمبر: ' + famId + '\nفیملی افراد: ' + members.join(' | ');
+      }
+    }
+    var symptoms = ((symEl || {}).value || '').trim();
     var msg = document.getElementById('diagFormMsgV23');
 
     if (!name || !father || !mother || !dob || !city) {
@@ -7083,6 +7308,8 @@ input:focus, select:focus, textarea:focus {
       patientContact: saved.contact || saved.email || name,
       msgType: 'diagnosis_form',
       text: formattedBody,
+      audioBase64: window._greenDiagAudioB64V2516 || undefined,
+      audioMime: window._greenDiagAudioB64V2516 ? (window._greenDiagAudioMimeV2516 || 'audio/ogg') : undefined,
       diagMeta: {
         name: name, father: father, mother: mother, dob: dob, city: city, country: country,
         email: saved.contact || saved.email || '', angleKey: angleKey, purpose: purpose,
@@ -7151,32 +7378,6 @@ input:focus, select:focus, textarea:focus {
   };
 
   /* 4. BACK BUTTON, OVERLAY CLOSING & STAGE 1 GUARD */
-  var _origBackV23 = window.arGreenGoBackV23;
-  window.arGreenGoBackV23 = function() {
-    
-    var pdfOv = document.getElementById('ptMushafPdfFullscreenV182');
-    if (pdfOv && pdfOv.style.display && pdfOv.style.display !== 'none') {
-      pdfOv.style.display = 'none';
-      document.body.style.overflow = '';
-      return;
-    }
-    if (typeof _origBackV23 === 'function') _origBackV23();
-  };
-
-  var _origOpenTabV2513 = window.openTab;
-  if (typeof _origOpenTabV2513 === 'function') {
-    window.openTab = function(tabName) {
-      if (!window.AR_STORE.getSession() && document.getElementById('arGreenStage1LoginV23')) {
-        var s1 = document.getElementById('arGreenStage1LoginV23');
-        if (s1 && s1.style.display !== 'none') return;
-      }
-      var res = _origOpenTabV2513.apply(this, arguments);
-      if (tabName === 'help' || tabName === 'diagnosis') window.syncLinkedMualijCardV25();
-      
-      return res;
-    };
-  }
-
   /* 5. EMERALD TASBEEH POLISH (Muraqaba Tap Guard, 2-Tap Reset, Clock Sync) */
   var _isMuraqabaActive = false;
   var _origOpenFsV23 = window.openEmeraldFsTasbeehV23;
@@ -7494,15 +7695,6 @@ input:focus, select:focus, textarea:focus {
     window._arGreenFetchWatchV2516 = true;
     var _origGF = window.fetch;
     window.fetch = function(url, opts) {
-      try {
-        if (opts && typeof opts.body === 'string' && opts.body.indexOf('diagnosis_form') !== -1 && window._greenDiagAudioB64V2516) {
-          var bObj = JSON.parse(opts.body);
-          bObj.audioBase64 = window._greenDiagAudioB64V2516;
-          bObj.audioMime = window._greenDiagAudioMimeV2516 || 'audio/ogg';
-          bObj.msgType = 'diagnosis_form';
-          opts = Object.assign({}, opts, { body: JSON.stringify(bObj) });
-        }
-      } catch (e) {}
       return _origGF.call(this, url, opts).then(function(resp) {
         try {
           if (typeof url === 'string' && url.indexOf('script.google.com') !== -1) {
@@ -7657,98 +7849,7 @@ input:focus, select:focus, textarea:focus {
 </script>
 
 
-<style id="arGreenUnifiedV2523Css">
-  #arGreenRoyalHdrV21 {
-    max-width: 780px !important;
-    width: calc(100% - 20px) !important;
-    margin: 10px auto 12px !important;
-    padding: 12px 14px 10px !important;
-    transition: all 0.2s ease !important;
-  }
-  #arGreenRoyalHdrV21 img.ar-green-emblem-v2518,
-  #arGreenRoyalHdrV21 img[data-ar-brand-mono="1"] {
-    width: 68px !important;
-    max-width: 68px !important;
-    height: 68px !important;
-    object-fit: contain !important;
-    margin: 0 auto 4px !important;
-    display: block !important;
-  }
-  #arGreenRoyalHdrV21 h1 {
-    margin: 2px 0 !important;
-    line-height: 1.35 !important;
-  }
-  #arGreenRoyalHdrV21 #arGreenHdrSubV21 img[data-ar-brand-calli="1"] {
-    height: 22px !important;
-    width: auto !important;
-  }
-  .ar-green-top-bar-v2523 {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    width: 100% !important;
-    margin-bottom: 4px !important;
-    position: relative !important;
-    z-index: 40 !important;
-  }
-  .ar-green-pill-v2523 {
-    background: rgba(255, 255, 255, 0.14) !important;
-    border: 1px solid rgba(212, 175, 55, 0.55) !important;
-    color: #fef08a !important;
-    border-radius: 10px !important;
-    padding: 5px 10px !important;
-    font-size: 0.9rem !important;
-    font-weight: 800 !important;
-    cursor: pointer !important;
-  }
-  .ar-green-msg-pill-v2523 {
-    font-size: 0.8rem !important;
-    background: rgba(16, 185, 129, 0.22) !important;
-    border-color: #6ee7b7 !important;
-    color: #ecfdf5 !important;
-  }
-  .ar-green-menu-drop-v2523 {
-    position: absolute !important;
-    top: 38px !important;
-    right: 0 !important;
-    min-width: 190px !important;
-    background: #064e3b !important;
-    border: 1.5px solid #d4af37 !important;
-    border-radius: 12px !important;
-    padding: 6px !important;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
-    z-index: 9999 !important;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .ar-green-menu-drop-v2523 button {
-    width: 100% !important;
-    text-align: right !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #f8fafc !important;
-    border: none !important;
-    border-radius: 8px !important;
-    padding: 8px 10px !important;
-    font-size: 0.86rem !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-  }
-  .ar-green-menu-drop-v2523 button.ar-menu-danger { color: #fecaca !important; }
-  /* اندرونی ٹیبز پر سلم ہیڈر */
-  #arGreenRoyalHdrV21.ar-green-hdr-slim {
-    padding: 7px 12px !important;
-  }
-  #arGreenRoyalHdrV21.ar-green-hdr-slim img[data-ar-brand-mono="1"] {
-    width: 34px !important;
-    height: 34px !important;
-    max-width: 34px !important;
-    margin: 0 auto 2px !important;
-  }
-  #arGreenRoyalHdrV21.ar-green-hdr-slim #arGreenHdrSubV21 {
-    display: none !important;
-  }
-</style>
+
 <script id="arGreenUnifiedV2523Script">
 (function() {
   window.AR_UNIFIED_MONO_V2523 = "data:image/png;base64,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";
@@ -7790,19 +7891,6 @@ input:focus, select:focus, textarea:focus {
     }
   });
 
-  // سلم اندرونی ہیڈر جب ہوم کے علاوہ کوئی ٹیب کھلے
-  var origOpenTab = window.openTab;
-  if (typeof origOpenTab === "function") {
-    window.openTab = function(tabName) {
-      var r = origOpenTab.apply(this, arguments);
-      var hdr = document.getElementById("arGreenRoyalHdrV21");
-      if (hdr) {
-        if (tabName && tabName !== "home") hdr.classList.add("ar-green-hdr-slim");
-        else hdr.classList.remove("ar-green-hdr-slim");
-      }
-      return r;
-    };
-  }
 
   // فیملی رجسٹریشن (سبز ایپ فارم)
   var G_RELATIONS = ["والد", "والدہ", "شوہر", "بیوی", "بیٹا", "بیٹی", "بھائی", "بہن", "دیگر"];
@@ -7832,32 +7920,9 @@ input:focus, select:focus, textarea:focus {
     rows.appendChild(row);
   };
 
-  // تشخیص فارم میں فیملی بلاک خودکار شامل کرنا (موجودہ API میں بغیر تبدیلی)
-  var origSubmitDiag = window.submitDiagnosisFormV23;
-  if (typeof origSubmitDiag === "function") {
-    window.submitDiagnosisFormV23 = function() {
-      var chk = document.getElementById("diagFamilyToggleV2523");
-      var symEl = document.getElementById("diagSymptomsV23");
-      var addedTag = "";
-      if (chk && chk.checked && symEl) {
-        var famId = ((document.getElementById("diagFamilyCodeV2523") || {}).value || "").trim() || ("FAM-" + Math.floor(1000 + Math.random() * 9000));
-        var members = [];
-        document.querySelectorAll("#diagFamilyRowsV2523 .ar-green-fam-row-v2523").forEach(function(r) {
-          var nm = ((r.querySelector(".g-fam-name") || {}).value || "").trim();
-          var rel = ((r.querySelector(".g-fam-rel") || {}).value || "دیگر").trim();
-          var age = ((r.querySelector(".g-fam-age") || {}).value || "").trim();
-          if (nm) members.push(nm + " (" + rel + (age ? "، " + age + " سال" : "") + ")");
-        });
-        if (members.length && symEl.value.indexOf("فیملی نمبر:") === -1) {
-          addedTag = "\n\n👨‍👩‍👧‍👦 فیملی نمبر: " + famId + "\nفیملی افراد: " + members.join(" | ");
-          symEl.value = (symEl.value || "").trim() + addedTag;
-        }
-      }
-      return origSubmitDiag.apply(this, arguments);
-    };
-  }
 })();
 </script>
 
+<script>try{document.documentElement.classList.remove('ar-hydrating');}catch(e){}</script>
 </body>
 </html>

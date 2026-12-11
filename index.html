@@ -25,7 +25,7 @@
 
 
 
-<style id="arGreenUnifiedStyles">
+<style>
 /* --- id="shifaBaseCss" --- */
 :root {
       --primary-950: #022c22;
@@ -1901,10 +1901,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .ar-arabic-text, .quran-ayah, [data-sacred="1"] {
   line-height: 2.15 !important;
 }
-
-</style>
-
-<style id="arGreenNoorehudaFontV2527">
 @font-face {
   font-family: 'IndoPakQuranMushaf';
   src: url('https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/noorehuda-regular.woff2') format('woff2'),
@@ -1914,11 +1910,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .ar-em-tasbeeh-zikr, .ar-arabic-text, .quran-ayah, [data-sacred="1"] {
   font-family: 'IndoPakQuranMushaf', 'Scheherazade New', 'Amiri', serif !important;
 }
-</style>
-
-
-<style id="arGreenBlueMatchedThemeV2529">
-  /* Never let any inactive pane (e.g., pane_help) stay visible */
+/* Never let any inactive pane (e.g., pane_help) stay visible */
   .section-pane:not(.active) { display: none !important; }
   .section-pane.active { display: block !important; }
 
@@ -2254,10 +2246,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .ar-em-tap-count-v2529 { font-family: system-ui, sans-serif; font-size: 2.75rem; font-weight: 900; line-height: 1; }
   .ar-zikr-pills-v2531 { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
   .ar-zikr-pill-v2531 { padding: 4px 10px; border-radius: 999px; border: 1px solid #a7f3d0; background: #ecfdf5; color: #065f46; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
-</style>
-
-<style id="arGreenV2532FixesCSS">
-  body { transition: none !important; opacity: 1 !important; }
+body { transition: none !important; opacity: 1 !important; }
   html[lang="ur"] body, html[lang="ur"] button, html[lang="ur"] input, html[lang="ur"] select, html[lang="ur"] textarea,
   body, button, input, select, textarea {
     font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif !important;
@@ -2343,7 +2332,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     <header class="site-header ar-green-royal-hdr" id="arGreenRoyalHdrV21">
       <div class="ar-green-top-bar-v2523">
         <div class="ar-hdr-right-slot" style="position:relative; display:flex; align-items:center; gap:6px;">
-          <button type="button" id="arGreenMenuBtnV2523" class="ar-green-pill-v2523" onclick="window.toggleGreenHeaderMenuV2523 && window.toggleGreenHeaderMenuV2523(event)" aria-label="مینیو">☰</button>
+          <button type="button" id="arGreenMenuBtnV2523" class="ar-green-pill-v2523" onclick="window.toggleGreenHeaderMenuV2523 && window.toggleGreenHeaderMenuV2523(event)" aria-label="مینیو"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="pointer-events:none;"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
           <div class="ar-hdr-nav-pair" id="arGreenHdrNavPairV23" style="display:none; position:static !important;">
             <button type="button" id="arGreenHdrBackV21" dir="ltr" class="ar-hdr-ico-btn" onclick="window.arGreenGoBackV23 && window.arGreenGoBackV23()" title="پیچھے" aria-label="پیچھے">&gt;</button>
             <button type="button" id="arGreenHdrFwdV23" dir="ltr" class="ar-hdr-ico-btn" onclick="window.arGreenGoForwardV23 && window.arGreenGoForwardV23()" title="آگے" aria-label="آگے" disabled>&lt;</button>
@@ -2398,8 +2387,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         <!-- STAGE 1: ULTRA-SIMPLE FIRST-ENTRY LOGIN SCREEN (Gmail + Optional Mualij Code ONLY) -->
     <section id="arGreenStage1LoginV23" class="section-pane">
       <div class="card ar-stage1-card-v23">
-        <div class="card-title" style="justify-content:center;text-align:center;border-bottom:1px solid #d1fae5;">
-          <span>🌿 خوش آمدید — الراقی شفاء</span>
+        <div class="card-title" style="justify-content:space-between;align-items:center;border-bottom:1px solid #d1fae5;">
+          <span>🔐 لاگ اِن — الراقی شفاء</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openTab('home')" style="padding:3px 10px;font-size:0.78rem;">✕ بند کریں</button>
         </div>
         <p class="muted" style="text-align:center;margin:0 0 12px;font-size:0.92rem;">
           آگے بڑھنے کے لیے صرف اپنا جی میل درج کریں۔ اگر کسی معالج کا کوڈ موجود ہو تو لکھ دیں، ورنہ خالی چھوڑ دیں۔
@@ -2426,13 +2416,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <span id="arHomeUserChipV23" style="font-size:0.8em;color:#047857;">الراقی شفاء</span>
         </div>
         <!-- P15: Always-Visible Linked Mualij Status Card -->
-        <div id="arGreenLinkedMualijCardV25" style="margin-bottom:10px;padding:8px 11px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #10b981;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-          <div style="font-size:0.85rem;color:#064e3b;line-height:1.5;display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        <div id="arGreenLinkedMualijCardV25" style="margin-bottom:8px;padding:7px 10px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #10b981;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:nowrap;">
+          <div style="font-size:0.82rem;color:#064e3b;line-height:1.45;display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 auto;min-width:0;">
             <b>🩺 معالج:</b> <span id="arLinkedMualijNameV25">الراقی</span>
-            <span style="background:#065f46;color:#fef08a;padding:1px 8px;border-radius:999px;font-size:0.75rem;font-weight:700;" dir="ltr" id="arLinkedMualijCodeV25">الراقی</span>
-            <span id="arHomeClinicHoursBadgeV2532" style="background:#ffffff;color:#065f46;border:1px solid #a7f3d0;padding:1px 8px;border-radius:999px;font-size:0.74rem;font-weight:700;" dir="ltr">10:00 AM – 6:00 PM</span>
+            <span style="background:#065f46;color:#fef08a;padding:1px 7px;border-radius:999px;font-size:0.73rem;font-weight:700;" dir="ltr" id="arLinkedMualijCodeV25">الراقی</span>
+            <span id="arHomeClinicHoursBadgeV2532" style="background:#ffffff;color:#065f46;border:1px solid #a7f3d0;padding:1px 7px;border-radius:999px;font-size:0.72rem;font-weight:700;white-space:nowrap;" dir="ltr">10:00 AM – 6:00 PM</span>
           </div>
-          <button type="button" class="btn btn-outline" style="padding:3px 9px;font-size:0.76rem;min-height:28px;" onclick="openTab('help')">تبدیل</button>
+          <button type="button" class="btn btn-outline" style="flex:0 0 auto;padding:3px 9px;font-size:0.75rem;min-height:28px;white-space:nowrap;" onclick="window.openMualijChangerV2533 ? window.openMualijChangerV2533() : openTab('help')">تبدیل</button>
         </div>
         <div id="arHomeCourseStripV2531" onclick="openTab('wazaif')"><span id="arHomeCourseStripTxtV2531">📖 آج کا وظیفہ</span><span style="font-size:0.78rem;color:#065f46;">کھولیں ◀</span></div>
         <div class="ar-green-dept-grid" id="arGreenHomeGridV21">
@@ -2479,7 +2469,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           </button>
         </div>
         <div class="ar-green-util-strip">
-          <button type="button" class="ar-util-pill" onclick="var s1=document.getElementById('arGreenStage1LoginV23');if(s1){document.querySelectorAll('.section-pane').forEach(function(p){p.classList.remove('active');p.style.display='none';});s1.classList.add('active');s1.style.display='block';}else{openTab('help');}">🔐 لاگ اِن</button>
           <select id="alraqiLangSelectV22" class="ar-util-lang-sel" aria-label="زبان منتخب کریں">
             <option value="ur">🌐 اردو (پاکستان)</option>
             <option value="ar">🇸🇦 العربية (عربی)</option>
@@ -2511,15 +2500,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <button type="button" class="ar-util-pill" onclick="triggerPatientInstall()">📲 انسٹال</button>
           <button type="button" class="ar-util-pill" onclick="shareAppLink()">📤 شیئر</button>
         </div>
-        <div class="ar-home-dock-v2531">
-          <button type="button" style="background:#065f46;color:#fef08a;" onclick="openTab('chat')">💬 رابطہ معالج</button>
-          <button type="button" style="background:#ecfdf5;color:#065f46;" onclick="window.openBluePortedEmeraldTasbeehV23 && window.openBluePortedEmeraldTasbeehV23()">📿 تسبیح کھولیں</button>
-        </div>
-      </div>
-
-      <!-- Footer Usage Guide Bar (Exact Blue App Placement!) -->
-      <div class="ar-home-guide-footer-v23">
-        <button type="button" class="ar-guide-footer-btn-v23" onclick="window.openPatientGuideModalV171 && window.openPatientGuideModalV171()">📘 ایپ استعمال کرنے کی رہنمائی</button>
       </div>
 
       <!-- Dignified Ilajgah Card (No پرائیویٹ, No stiff wrapper, Bold English Timings) -->
@@ -2610,19 +2590,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         <div id="diagFeeStatusV25" class="status-box" style="margin-top:8px;"></div>
       </div>
 
-      <!-- P11 (Green): Light Cross-App Intro for Blue Practitioner App -->
-      <div class="card" id="arGreenCompanionBlueIntroV25" style="border:1px solid #93c5fd;background:linear-gradient(135deg,#eff6ff,#ffffff);padding:10px 13px;">
-        <div style="font-size:0.86rem;color:#1e3a8a;line-height:1.75;text-align:center;">
-          📘 <b>کیا آپ روحانی معالج ہیں؟</b> معالجین کے لیے مکمل تشخیص، نقوش، ساعات اور مکتبۂ الراقی کی خصوصی <a href="https://alraqi-app.github.io/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:800;text-decoration:underline;">الراقی معالج ایپ (نیلی ایپ)</a> دستیاب ہے۔
+      <!-- Compact Blue Companion + Single Important Notice -->
+      <div class="card" id="arGreenCompanionBlueIntroV25" style="border:1px solid #93c5fd;background:linear-gradient(135deg,#eff6ff,#ffffff);padding:7px 11px;margin-bottom:8px;">
+        <div style="font-size:0.8rem;color:#1e3a8a;line-height:1.6;text-align:center;">
+          📘 <b>روحانی معالجین کے لیے:</b> <a href="https://alraqi-app.github.io/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:800;text-decoration:underline;">الراقی معالج ایپ (نیلی ایپ)</a> دستیاب ہے۔
         </div>
       </div>
-
-      <!-- Dignified Important Notice -->
-      <div class="card" id="adminNonLiabilityCardV165" style="border:1.5px solid #d97706;background:linear-gradient(135deg,#fffbeb,#fef3c7);">
-        <div class="card-title" style="margin-bottom:6px;color:#92400e;"><span>📌 اہم نوٹ</span></div>
-        <p style="margin:0;font-size:0.89em;color:#78350f;line-height:1.75;font-weight:600;">
-          اس ایپ پر مریض اور معالج اپنی آزاد مرضی اور باہمی اعتماد کی بنیاد پر رابطہ رکھتے ہیں۔ معالج اور مریض کے آپسی معاملات، علاج یا مالی لین دین کا ایڈمن / الراقی انتظامیہ سے کوئی تعلق نہیں۔
-        </p>
+      <div class="card" id="adminNonLiabilityCardV165" style="border:1px solid #f59e0b;background:#fffbeb;padding:8px 11px;margin-bottom:8px;">
+        <div style="font-size:0.78rem;color:#78350f;line-height:1.65;text-align:center;">
+          📌 <b>اہم نوٹ:</b> اس ایپ پر مریض اور معالج اپنی آزاد مرضی اور باہمی اعتماد پر رابطہ رکھتے ہیں؛ ان کے آپسی معاملات، علاج یا مالی لین دین کا ایڈمن / الراقی انتظامیہ سے کوئی تعلق نہیں۔
+        </div>
       </div>
 
       <!-- Identity -->
@@ -3121,7 +3098,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   (function() {
     'use strict';
 
-    var CURRENT_VER = '2.5.32';
+    var CURRENT_VER = '2.5.35';
     var SHARE_BASE_URL = 'https://alraqi-app.github.io/';
     var API_URL = 'https://script.google.com/macros/s/AKfycbzKlQ08MZlyKir8IvIZkqLrych04BuJYseRe2_Bb2xcDTu39qfguH4rmqFdqqc9Fkgl7g/exec';
     var MANZIL_DRIVE_URL = 'https://drive.google.com/file/d/1ak0KeJ89sAjgEcIeRLspFwQjE3HVY0B7/view?usp=drivesdk';
@@ -3521,6 +3498,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         if (formBox) formBox.style.display = 'none';
         if (info) info.innerHTML = '<strong>سائل کا نام:</strong> ' + esc(state.patient.name) + '<br/><strong>رابطہ:</strong> ' + esc(state.patient.contact);
         if (!state.mualijId || state.mualijId === 'central') {
+          var _arTok=(localStorage.getItem('ALRAQI_PATIENT_TOKEN')||sessionStorage.getItem('ALRAQI_PATIENT_TOKEN')||localStorage.getItem('ptAuthToken')||'');if(!_arTok||_arTok.indexOf('ART1.')!==0)return;
           apiCall({ action: 'patient_check_assigned_mualij_v154', patientContact: state.patient.contact }).then(function(r) {
             if (r && r.ok && r.assignedMualij) {
               state.mualijId = r.assignedMualij;
@@ -3827,6 +3805,7 @@ window.tapTasbeeh = function(id, defCnt) {
 
     function loadAssignedWazaif() {
       if (!state.patient || !state.patient.contact) { state.assignedPlan = null; renderWazaif(); return; }
+      var _arTok=(localStorage.getItem('ALRAQI_PATIENT_TOKEN')||sessionStorage.getItem('ALRAQI_PATIENT_TOKEN')||localStorage.getItem('ptAuthToken')||'');if(!_arTok||_arTok.indexOf('ART1.')!==0){ state.assignedPlan = null; renderWazaif(); return; }
       apiCall({ action: 'patient_get_assigned_wazaif_v154', mualij: state.mualijId || 'central', patientContact: state.patient.contact })
         .then(function(res) {
           if (res && res.ok && res.plan) {
@@ -4159,6 +4138,7 @@ window.tapTasbeeh = function(id, defCnt) {
 
     window.loadPatientThread = function() {
       if (!state.patient || !state.patient.contact) return;
+      var _arTok=(localStorage.getItem('ALRAQI_PATIENT_TOKEN')||sessionStorage.getItem('ALRAQI_PATIENT_TOKEN')||localStorage.getItem('ptAuthToken')||'');if(!_arTok||_arTok.indexOf('ART1.')!==0)return;
       apiCall({ action: 'get_patient_thread_v154', mualij: state.mualijId || 'central', patientContact: state.patient.contact }).then(function(res) {
         var items = (res && res.ok && res.items) ? res.items : [];
         var repliedCount = items.filter(function(x) { return !!x.replyText; }).length;
@@ -7183,10 +7163,7 @@ window.tapTasbeeh = function(id, defCnt) {
     if (typeof window.openTab === 'function' && !window.openTab._arV23Wrapped) {
       var orig = window.openTab;
       window.openTab = function(tabName) {
-        if (window.AR_STORE && !window.AR_STORE.getSession()) {
-          var s1Guard = document.getElementById('arGreenStage1LoginV23');
-          if (s1Guard && s1Guard.style.display !== 'none') return;
-        }
+
         window._arUserNavigatedV2530 = true;
         var target = tabName || 'home';
         if (!isSteppingHistory && target !== currentTabV23) {
@@ -7260,24 +7237,17 @@ window.tapTasbeeh = function(id, defCnt) {
     var s1 = document.getElementById('arGreenStage1LoginV23');
     var home = document.getElementById('pane_home');
     var chip = document.getElementById('arHomeUserChipV23');
-    if (hasEmail) {
-      if (s1) s1.style.display = 'none';
-      document.body.classList.remove('ar-on-stage1');
-      if (home) { home.style.display = 'block'; home.classList.add('active'); }
-      if (chip) chip.textContent = saved.name || saved.contact || 'الراقی شفاء';
-      syncHeaderV23('home');
-    } else {
-      document.querySelectorAll('.section-pane').forEach(function(p) { p.style.display = 'none'; p.classList.remove('active'); });
-      if (s1) { s1.style.display = 'block'; s1.classList.add('active'); }
-      document.body.classList.add('ar-on-stage1');
-      // Pre-fill Mualij code if URL has ?m= or ?ref=
-      try {
-        var sp = new URLSearchParams(location.search);
-        var refCode = sp.get('m') || sp.get('ref') || localStorage.getItem(STORAGE_MUALIJ) || '';
-        var codeInp = document.getElementById('arStage1CodeV23');
-        if (codeInp && refCode && refCode !== 'central') codeInp.value = refCode;
-      } catch (e) {}
-    }
+    if (s1) { s1.style.display = 'none'; s1.classList.remove('active'); }
+    document.body.classList.remove('ar-on-stage1');
+    if (home) { home.style.display = 'block'; home.classList.add('active'); }
+    if (chip) chip.textContent = (hasEmail && (saved.name || saved.contact)) ? (saved.name || saved.contact) : 'الراقی شفاء';
+    syncHeaderV23('home');
+    try {
+      var sp = new URLSearchParams(location.search);
+      var refCode = sp.get('m') || sp.get('ref') || localStorage.getItem(STORAGE_MUALIJ) || '';
+      var codeInp = document.getElementById('arStage1CodeV23');
+      if (codeInp && refCode && refCode !== 'central') codeInp.value = refCode;
+    } catch (e) {}
   }
 
   window.submitGreenStage1LoginV23 = function() {
@@ -7317,7 +7287,7 @@ window.tapTasbeeh = function(id, defCnt) {
     }
     var chip = document.getElementById('arHomeUserChipV23');
     if (chip) chip.textContent = email;
-    if (window.AR_STORE) { var _s = window.AR_STORE.getSession(); if (_s) window.AR_STORE.saveSession(_s); }
+    if (window.AR_STORE && typeof window.AR_STORE.saveSession === 'function') { window.AR_STORE.saveSession(ptObj); }
     if (typeof window.loadPatientThread === 'function') window.loadPatientThread();
     window.openTab('home');
   };
@@ -7327,7 +7297,34 @@ window.tapTasbeeh = function(id, defCnt) {
     var helpPane = document.getElementById('pane_help');
     var homePane = document.getElementById('pane_home');
     if (!helpPane || !homePane) return;
-    var idsToMove = []; // Keep Home notices/cards out of Settings (pane_help) in v2.5.32
+    var idsToMove = [];
+    // Keep Home Page compact: move Fee Packages & Separate Diag Fee into pane_diagnosis, and Mualij Finder into modal
+    var diagPane = document.getElementById('pane_diagnosis');
+    if (diagPane) {
+      ['mualijFeePackagesCardV165', 'arGreenSeparateDiagFeeCardV25'].forEach(function(fid) {
+        var fel = document.getElementById(fid);
+        if (fel && fel.parentNode === homePane) diagPane.appendChild(fel);
+      });
+    }
+    var mBox = document.getElementById('mualijCardBox');
+    if (mBox && !document.getElementById('arMualijFinderModalV2533')) {
+      var mod = document.createElement('div');
+      mod.id = 'arMualijFinderModalV2533';
+      mod.style.cssText = 'display:none;position:fixed;inset:0;z-index:99995;background:rgba(2,44,34,0.72);align-items:center;justify-content:center;padding:12px;';
+      mod.onclick = function(ev) { if (ev.target === mod) mod.style.display = 'none'; };
+      var inner = document.createElement('div');
+      inner.style.cssText = 'width:min(100%,520px);max-height:88vh;overflow-y:auto;background:#f0fdf4;border-radius:16px;border:2px solid #10b981;padding:12px;position:relative;';
+      inner.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="color:#065f46;">🩺 معالج کی تفصیل و تبدیلی</strong><button type="button" onclick="document.getElementById(\'arMualijFinderModalV2533\').style.display=\'none\'" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:3px 10px;cursor:pointer;font-weight:700;">✕</button></div>';
+      inner.appendChild(mBox);
+      mod.appendChild(inner);
+      document.body.appendChild(mod);
+    }
+    window.openMualijChangerV2533 = function() {
+      var m = document.getElementById('arMualijFinderModalV2533');
+      var fw = document.getElementById('unassignedFinderWrap');
+      if (fw) fw.style.display = 'block';
+      if (m) m.style.display = 'flex';
+    };
     var chatPane = document.getElementById('pane_chat');
     var wk = document.getElementById('weeklyCheckinCardV169');
     if (wk && chatPane && wk.parentNode !== chatPane) chatPane.insertBefore(wk, chatPane.firstChild);
@@ -8239,7 +8236,7 @@ window.tapTasbeeh = function(id, defCnt) {
   window.openGreenSimpleAuthV2516 = function() {
     var hasTok = false;
     try { hasTok = !!(localStorage.getItem('ALRAQI_PATIENT_TOKEN') || sessionStorage.getItem('ALRAQI_PATIENT_TOKEN') || localStorage.getItem('ptAuthToken')); } catch (e) {}
-    if (hasTok && typeof window.logoutPatient === 'function' && confirm('کیا آپ سائن آؤٹ کرنا چاہتے ہیں؟')) {
+    if (hasTok && typeof window.logoutPatient === 'function' && confirm('کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟')) {
       window.logoutPatient();
     }
     var stg = document.getElementById('arGreenStage1LoginV23');
@@ -8261,7 +8258,7 @@ window.tapTasbeeh = function(id, defCnt) {
     if (!btn) return;
     var hasTok = false;
     try { hasTok = !!(localStorage.getItem('ALRAQI_PATIENT_TOKEN') || sessionStorage.getItem('ALRAQI_PATIENT_TOKEN') || localStorage.getItem('ptAuthToken')); } catch (e) {}
-    btn.textContent = hasTok ? '🚪 سائن آؤٹ' : '🔐 سائن اِن';
+    btn.textContent = hasTok ? '🚪 لاگ آؤٹ' : '🔐 لاگ اِن';
   }
   setInterval(syncGreenAuthBtnV2516, 2000);
 
@@ -8280,11 +8277,8 @@ window.tapTasbeeh = function(id, defCnt) {
                   if (/\b(ping|health|get_public|list_public|heartbeat|device_reauth_v4513|patient_list_approved_mualijeen|get_patient_notifications)\b/i.test(bStr)) return;
                 } catch (e) {}
                 var mEl = document.getElementById('arStage1MsgV23');
-                if (mEl) { mEl.style.display = 'block'; mEl.textContent = '🔒 آپ کا سیشن ختم ہو گیا ہے — بس نیچے «لاگ اِن کریں» دبا کر 1-کلک سائن اِن کریں۔'; }
-                if (!window._arGreenAuthShownOnceV2521) {
-                  window._arGreenAuthShownOnceV2521 = true;
-                  window.openGreenSimpleAuthV2516();
-                }
+                if (mEl) { mEl.style.display = 'block'; mEl.textContent = '🔒 آپ کا سیشن ختم ہو گیا ہے — بس نیچے «لاگ اِن کریں» دبا کر 1-کلک لاگ اِن کریں۔'; }
+                /* Auto-login popup permanently disabled so navigation is never interrupted */
               }
             }).catch(function(){});
           }
@@ -8307,7 +8301,7 @@ window.tapTasbeeh = function(id, defCnt) {
         btn.id = 'ptHdrAuthBtnV2516';
         btn.type = 'button';
         btn.onclick = function(){ if (typeof window.openGreenSimpleAuthV2516 === 'function') window.openGreenSimpleAuthV2516(); };
-        btn.style.cssText = 'background:#065f46; color:#ffffff !important; border:none; border-radius:8px; padding:5px 11px; font-size:0.82rem; font-weight:800; cursor:pointer; margin-inline-start:8px;';
+        btn.className = 'ar-util-pill';
         if (bar.classList && bar.classList.contains('sec-lbl')) {
           bar.appendChild(btn);
         } else {
@@ -8318,8 +8312,7 @@ window.tapTasbeeh = function(id, defCnt) {
     if (btn) {
       var hasTok = false;
       try { hasTok = !!(localStorage.getItem('ALRAQI_PATIENT_TOKEN') || sessionStorage.getItem('ALRAQI_PATIENT_TOKEN') || localStorage.getItem('ptAuthToken')); } catch(e){}
-      btn.textContent = hasTok ? '🚪 سائن آؤٹ' : '🔐 سائن اِن';
-      btn.style.color = '#ffffff';
+      btn.textContent = hasTok ? '🚪 لاگ آؤٹ' : '🔐 لاگ اِن';
     }
   }
   document.addEventListener('DOMContentLoaded', ensureGreenAuthBtnV2517);
@@ -8331,7 +8324,7 @@ window.tapTasbeeh = function(id, defCnt) {
 <script id="arGreenRoyalBrandScriptV2518">
 (function(){
   var MONO = (window.AR_UNIFIED_MONO_V2523 || "icon-192.png");
-  var CALLI = "data:image/png;base64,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";
+  var CALLI = (window.AR_UNIFIED_CALLI_V2523 || "");
   var CORNERS = '<svg class="ar-hdr-corner-filigree tr" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2 2H18M2 2V18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="6" r="1.8" fill="currentColor"/></svg>' +
     '<svg class="ar-hdr-corner-filigree tl" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2 2H18M2 2V18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="6" r="1.8" fill="currentColor"/></svg>' +
     '<svg class="ar-hdr-corner-filigree br" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M2 2H18M2 2V18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="6" r="1.8" fill="currentColor"/></svg>' +

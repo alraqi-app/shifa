@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
 
 
 
@@ -2326,6 +2326,13 @@ body { transition: none !important; opacity: 1 !important; }
   }
 
 /* === v2.5.36 GLOBAL TYPOGRAPHY, CONTRAST, HEADER & MOBILE POLISH === */
+@font-face {
+  font-family: 'JameelNooriWeb';
+  src: url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 body, html, button, input, select, textarea, .btn, .field-label, .card-title, .muted, p, span, div {
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
 }
@@ -2474,6 +2481,24 @@ body:not(.ar-on-home) .ar-green-home-sub-btn-v2529 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-top: 6px;
+}
+
+
+body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+#weeklyCheckinCardV169 .v2536-choice-btn,
+#drMultiStateGridV2536 .v2536-choice-btn {
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+  padding: 5px 4px !important;
+}
+#alraqiLangSelectV22 {
+  padding-inline: 8px 22px !important;
+  font-size: 0.82rem !important;
 }
 
 /* True Pitch-Black Muraqaba Mode (Zero Distraction in Dark Room) */
@@ -2844,7 +2869,7 @@ body:not(.ar-on-home) .ar-green-home-sub-btn-v2529 {
             <input type="text" id="diagMotherNameV23" class="input" placeholder="والدہ کا نام" />
           </div>
           <div>
-            <label class="field-label" for="diagDobV23">تاریخِ پیدائش (DD-MM-YYYY)</label>
+            <label class="field-label" for="diagDobV23">تاریخِ پیدائش</label>
             <input type="date" id="diagDobV23" class="input" />
           </div>
         </div>
@@ -7357,6 +7382,10 @@ window.tapTasbeeh = function(id, defCnt) {
   } catch (e) {}
 
   window.addEventListener('popstate', function() {
+    var fsEl = document.getElementById('arEmeraldTasbeehFsV23');
+    if (fsEl && fsEl.style.display === 'flex') { if (window.closeEmeraldFsTasbeehV23) window.closeEmeraldFsTasbeehV23(); return; }
+    var ovEl = document.getElementById('arEmeraldTasbeehOverlayV23');
+    if (ovEl && ovEl.style.display === 'block') { if (window.closeEmTasbeehOvV23) window.closeEmTasbeehOvV23(); return; }
     if (navBackStack.length > 0 || currentTabV23 !== 'home') {
       window.arGreenGoBackV23();
       try { history.pushState({ arGreenTab: currentTabV23, step: navBackStack.length }, '', '#t=' + currentTabV23); } catch (e) {}
@@ -7675,7 +7704,7 @@ window.tapTasbeeh = function(id, defCnt) {
     var tg = Math.max(1, emTasbeehState.target || 100);
     var rem = Math.max(0, tg - emTasbeehState.count);
     if (t1) t1.textContent = emTasbeehState.count + ' / ' + tg + (rem === 0 ? '  ✅ مکمل!' : ('  |  باقی: ' + rem));
-    if (d1) d1.textContent = 'آج کے کل اذکار: ' + getTodayDailyTotalV2536();
+    if (d1) d1.textContent = 'اس وظیفے کا کل: ' + emTasbeehState.count + ' / ' + tg;
     if (ring) {
       var pct = Math.min(1, emTasbeehState.count / tg);
       var circ = 2 * Math.PI * 66;
@@ -7736,7 +7765,7 @@ window.tapTasbeeh = function(id, defCnt) {
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;">' +
             '<button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#ffffff;border:1px solid rgba(255,255,255,0.45);min-height:34px;font-weight:800;" onclick="var tb=document.getElementById(\'emTimerBoxV2529\');if(tb)tb.style.display=(tb.style.display===\'none\'?\'block\':\'none\');">⏱️ ٹائمر</button>' +
-            '<button type="button" id="emVibBtnV2529" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fef08a;border:1px solid rgba(254,240,138,0.45);min-height:34px;font-weight:800;" onclick="var c=localStorage.getItem(\'ALRAQI_VIB_V161\')!==\'0\';localStorage.setItem(\'ALRAQI_VIB_V161\',c?\'0\':\'1\');this.textContent=!c?\'📳 وائبریشن: آن\':\'📳 وائبریشن: آف\';">📳 وائبریشن: آن</button>' +
+            '<button type="button" id="emVibBtnV2529" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fef08a;border:1px solid rgba(254,240,138,0.45);min-height:34px;font-weight:800;font-size:0.78rem;white-space:nowrap;" onclick="var c=localStorage.getItem(\'ALRAQI_VIB_V161\')!==\'0\';localStorage.setItem(\'ALRAQI_VIB_V161\',c?\'0\':\'1\');this.textContent=!c?\'📳 وائبریشن: آن\':\'📳 وائبریشن: آف\';">📳 وائبریشن</button>' +
             '<button type="button" id="emSndBtnV2536" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#ffffff;border:1px solid rgba(255,255,255,0.45);min-height:34px;font-weight:800;" onclick="var c=localStorage.getItem(\'ALRAQI_TASBEEH_SND_V2536\')!==\'0\';localStorage.setItem(\'ALRAQI_TASBEEH_SND_V2536\',c?\'0\':\'1\');this.textContent=!c?\'🔊 آواز: آن\':\'🔇 آواز: آف\';">' + (sndOn ? '🔊 آواز: آن' : '🔇 آواز: آف') + '</button>' +
           '</div>' +
           '<div id="emTimerBoxV2529" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,0.25);">' +
@@ -7782,7 +7811,7 @@ window.tapTasbeeh = function(id, defCnt) {
   window.closeEmTasbeehOvV23 = function() { var e = document.getElementById('arEmeraldTasbeehOverlayV23'); if (e) e.style.display = 'none'; };
   window.openBluePortedEmeraldTasbeehV23 = function() {
     buildEmTasbeehDOM();
-    document.getElementById('arEmeraldTasbeehOverlayV23').style.display = 'block';
+    document.getElementById('arEmeraldTasbeehOverlayV23').style.display = 'block'; try { history.pushState({ arGreenTab: 'tasbeeh' }, '', '#t=tasbeeh'); } catch(e){}
     updateEmTasbeehUI();
   };
   window.openEmeraldFsTasbeehV23 = function(isMuraqaba) {
@@ -7808,7 +7837,7 @@ window.tapTasbeeh = function(id, defCnt) {
       if (cEl) cEl.style.display = 'block';
       if (hEl) hEl.textContent = 'گنتی کے لیے اسکرین پر کہیں بھی ٹیپ کریں';
     }
-    fs.style.display = 'flex';
+    fs.style.display = 'flex'; try { history.pushState({ arGreenTab: 'tasbeeh-fs' }, '', '#t=tasbeeh-fs'); } catch(e){}
     updateEmTasbeehUI();
     document.body.style.overflow = 'hidden';
   };
@@ -8949,49 +8978,8 @@ window.tapTasbeeh = function(id, defCnt) {
   }
 
   /* Upgrade Green Emerald Tasbeeh: No forced 100 target, manual+tap unified, custom zikr, vibration */
-  function upgradeGreenTasbeehV2527() {
-    var origBuild = window.openBluePortedEmeraldTasbeehV23;
-    if (typeof origBuild === 'function' && !origBuild._v2527) {
-      window.openBluePortedEmeraldTasbeehV23 = function() {
-        var r = origBuild.apply(this, arguments);
-        setTimeout(function() {
-          var ov = document.getElementById('arEmeraldTasbeehOverlayV23');
-          if (!ov || document.getElementById('emBulkAddInpV2527')) return;
-          var tInp = document.getElementById('emTargetInp');
-          if (tInp) {
-            tInp.value = '';
-            tInp.placeholder = 'ہدف (اختیاری)';
-          }
-          var tTxt = document.getElementById('emTasbeehTargetTxt');
-          if (tTxt) tTxt.style.display = 'none';
-
-          var card = ov.querySelector('.card');
-          var tapBox = document.getElementById('emTasbeehCountTxt') ? document.getElementById('emTasbeehCountTxt').parentNode : null;
-          if (tapBox && card) {
-            /* Duplicate emBulkAddInpV2527 removed in v2.5.31 (emBulkAddInpV2529 in buildEmTasbeehDOM is the single clean row) */
-            var custRow = document.createElement('div');
-            custRow.style.cssText = 'display:flex; gap:6px; margin-bottom:8px;';
-            custRow.innerHTML =
-              '<input type="text" id="emCustomZikrInpV2527" class="input" placeholder="اپنا ذکر یا آیت لکھیں..." style="flex:1;">' +
-              '<button type="button" class="btn btn-soft btn-sm" onclick="var v=(document.getElementById(\'emCustomZikrInpV2527\')||{}).value||\'\'; if(v.trim()&&window.pickEmZikrV23){window.pickEmZikrV23(v.trim()); document.getElementById(\'emCustomZikrInpV2527\').value=\'\';}">منتخب</button>';
-            card.insertBefore(custRow, card.firstChild);
-          }
-        }, 60);
-        return r;
-      };
-      window.openBluePortedEmeraldTasbeehV23._v2527 = true;
-    }
-
-    window.addEmBulkCountV2527 = function() {
-      var inp = document.getElementById('emBulkAddInpV2527');
-      var v = parseInt((inp && inp.value) || '0', 10);
-      if (v > 0 && typeof window.incEmTasbeehV23 === 'function') {
-        window.incEmTasbeehV23(v);
-        inp.value = '';
-      }
-    };
-  }
-
+  function upgradeGreenTasbeehV2527() {}
+  window.addEmBulkCountV2527 = function(){};
   function bootGreenV2527() {
     renderCourseCardV2527();
     upgradeGreenTasbeehV2527();

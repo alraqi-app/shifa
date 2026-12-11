@@ -7,6 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>الراقی — روحانی علاج و رہنمائی</title>
+  <meta name="description" content="🌙 تعبیرِ خواب • 🩺 روحانی تشخیص و رہنمائی • 📁 مقررہ وظائف و مسنون اذکار • 📗 قرآنِ کریم و مکمل منزل • 📿 تسبیح و مراقبہ • 📅 معالج سے آن لائن رابطہ" />
+  <meta property="og:title" content="الراقی شفاء — روحانی علاج، تعبیرِ خواب و رہنمائی" />
+  <meta property="og:description" content="🌙 تعبیرِ خواب • 🩺 روحانی تشخیص • 📁 مقررہ وظائف و مسنون اذکار • 📗 قرآنِ کریم و مکمل منزل • 📿 تسبیح و مراقبہ • 📅 معالج سے آن لائن ملاقات" />
+  <meta property="og:image" content="https://alraqi-app.github.io/shifa/icon-512.png" />
+  <meta property="og:url" content="https://alraqi-app.github.io/shifa/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#065f46" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -2534,7 +2541,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
 }
 
 
-/* v2.5.44: Hide duplicate legacy login card & floating privacy pin inside #pane_help */
+/* v2.5.45: Hide duplicate legacy login card & floating privacy pin inside #pane_help */
 #pane_help > .card:has(#ptLoginFormBox),
 #pane_help > .card:has(#ptLoggedInBox),
 #pane_help #arPrivacyPinEntryBtnV18,
@@ -2752,7 +2759,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
             <button type="button" class="btn btn-outline" style="width:100%;" onclick="toggleCityFinder()">🔍 شہر کے حساب سے اپنے معالج کو تلاش کریں</button>
             <div id="cityFinderBox" style="display:none;margin-top:10px;">
               <div class="grid-2">
-                <input type="text" id="finderCityInput" class="input" placeholder="شہر کا نام لکھیں..." oninput="filterPractitionerList()" />
+                <input type="text" id="finderCityInput" list="arCitiesListV2545" class="input" placeholder="شہر کا نام لکھیں..." oninput="filterPractitionerList()" />
                 <input type="text" id="finderNameInput" class="input" placeholder="معالج کا نام لکھیں..." oninput="filterPractitionerList()" />
               </div>
               <div id="finderListResults" style="margin-top:10px;"></div>
@@ -2918,11 +2925,11 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
         <div class="grid-2" style="margin-bottom:8px;">
           <div>
             <label class="field-label" for="diagCityV23">شہر (لازمی)</label>
-            <input type="text" id="diagCityV23" class="input" placeholder="شہر کا نام" />
+            <input type="text" id="diagCityV23" list="arCitiesListV2545" class="input" placeholder="شہر کا نام" />
           </div>
           <div>
             <label class="field-label" for="diagCountryV23">ملک</label>
-            <input type="text" id="diagCountryV23" class="input" value="" autocomplete="country-name" placeholder="ملک کا نام" />
+            <input type="text" id="diagCountryV23" list="arCountriesListV2545" class="input" value="" autocomplete="country-name" placeholder="ملک کا نام" />
           </div>
         </div>
         <div style="margin-bottom:10px;">
@@ -3636,7 +3643,14 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
     window.shareAppLink = function() {
       var url = SHARE_BASE_URL + (state.mualijId && state.mualijId !== 'central' ? ('?m=' + encodeURIComponent(state.mualijId) + '&v=8') : '?v=8');
       var mName = (state.mualijProfile && state.mualijProfile.name && state.mualijId && state.mualijId !== 'central') ? state.mualijProfile.name : 'الراقی — روحانی علاج و رہنمائی';
-      var shareBody = 'السلام علیکم!\n🌙 خواب کی تعبیر پوچھیں، 📿 تسبیح، مسنون وظائف اور ' + mName + ' سے محفوظ رابطے کے لیے الراقی ایپ استعمال کریں:';
+      var shareBody = '✨ *' + mName + '* ✨\n' +
+        'روحانی علاج، رہنمائی اور اذکار کی مکمل مستند ایپ:\n\n' +
+        '🌙 *تعبیرِ خواب:* تاریخ وار خواب محفوظ کریں اور معالج سے تعبیر جانیں\n' +
+        '🩺 *تشخیص فارم:* روحانی علامات و کیفیات معالج کو ارسال کریں\n' +
+        '📁 *وظائف و اذکار:* مقررہ روحانی پڑھائی، مسنون اذکار، مکمل منزل اور قرآنِ کریم\n' +
+        '📿 *تسبیح و مراقبہ:* ڈیجیٹل تسبیح اور پُر سکون مراقبہ موڈ\n' +
+        '📅 *ملاقات کا وقت:* علاج گاہ یا آن لائن وقت بک کریں\n\n' +
+        '👇 ابھی ایپ کھولیں:';
       if (navigator.share) {
         navigator.share({ title: 'الراقی — روحانی علاج و رہنمائی', text: shareBody, url: url }).catch(function() {});
       } else {
@@ -3766,7 +3780,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
         if (formBox) formBox.style.display = 'none';
         if (info) info.innerHTML = '<strong>سائل کا نام:</strong> ' + esc(state.patient.name) + '<br/><strong>رابطہ:</strong> ' + esc(state.patient.contact);
         if (!state.mualijId || state.mualijId === 'central') {
-          /* v2.5.44: allow Stage-1 logged-in patient thread sync */
+          /* v2.5.45: allow Stage-1 logged-in patient thread sync */
           apiCall({ action: 'patient_check_assigned_mualij_v154', patientContact: state.patient.contact }).then(function(r) {
             if (r && r.ok && r.assignedMualij) {
               state.mualijId = r.assignedMualij;
@@ -7238,7 +7252,7 @@ window.tapTasbeeh = function(id, defCnt) {
       if (!raw) return;
       var st = JSON.parse(raw);
       if (!st || (Date.now() - (st.ts || 0)) > 2 * 3600000) return;
-      /* v2.5.44: Do not hijack Home on startup/refresh; keep user on Home unless explicit URL hash */
+      /* v2.5.45: Do not hijack Home on startup/refresh; keep user on Home unless explicit URL hash */
       if (st.inputs) {
         Object.keys(st.inputs).forEach(function(k) {
           var el = document.getElementById(k);
@@ -9550,27 +9564,24 @@ input.input:focus, select.select:focus, textarea.textarea:focus, select.input:fo
 
   window.toggleLoginLogoutV2538 = function() {
     var saved = null;
-    try { saved = JSON.parse(localStorage.getItem('alraqi_patient_session_v1') || 'null'); } catch(e) {}
+    try { saved = JSON.parse(localStorage.getItem('alraqi_patient_session_v1') || localStorage.getItem('ALRAQI_PATIENT_SESSION_V150') || 'null'); } catch(e) {}
     if (saved && (saved.contact || saved.email)) {
       if (typeof window.logoutPatient === 'function') window.logoutPatient();
+      var chip = document.getElementById('arHomeUserChipV23');
+      if (chip) chip.textContent = 'مہمان / سائل';
       syncAllUserViewsV2538();
       if (typeof window.showToast === 'function') window.showToast('🚪 آپ لاگ آؤٹ ہو چکے ہیں۔');
       return;
     }
-    // 1-Tap Re-Login from remembered profile
-    var rem = null;
-    try { rem = JSON.parse(localStorage.getItem(REMEMBER_KEY) || 'null'); } catch(e) {}
-    if (rem && (rem.email || rem.contact)) {
-      var ptObj = { name: rem.name || rem.email.split('@')[0], contact: rem.email || rem.contact, email: rem.email || rem.contact, mualij: rem.mualij || 'central', verified: true, ts: Date.now() };
-      try {
-        localStorage.setItem('alraqi_patient_session_v1', JSON.stringify(ptObj));
-        localStorage.setItem('ALRAQI_PATIENT_SESSION_V150', JSON.stringify(ptObj));
-      } catch(e) {}
-      if (typeof state !== 'undefined') state.patient = ptObj;
-      if (typeof renderPatientAuth === 'function') renderPatientAuth();
-      syncAllUserViewsV2538();
-      if (typeof window.openTab === 'function') window.openTab('home');
-      if (typeof window.showToast === 'function') window.showToast('✅ خوش آمدید ' + ptObj.name);
+    var stg = document.getElementById('arGreenStage1LoginV23');
+    if (stg) {
+      document.querySelectorAll('.section-pane').forEach(function(p) { p.classList.remove('active'); p.style.display = 'none'; });
+      document.body.classList.remove('ar-on-home');
+      document.body.classList.add('ar-on-stage1');
+      stg.style.display = 'block';
+      stg.classList.add('active');
+      if (typeof renderRememberedLoginV2538 === 'function') renderRememberedLoginV2538();
+      window.scrollTo(0, 0);
       return;
     }
     if (typeof window.openGreenSimpleAuthV2516 === 'function') window.openGreenSimpleAuthV2516();
@@ -9940,21 +9951,20 @@ input.input:focus, select.select:focus, textarea.textarea:focus, select.input:fo
 </script>
 
 
-<style id="arGreenV2544MasterFix">
-/* v2.5.44: Bold Everywhere (Text + Buttons + Headers), Crisp White/Gold on Dark Green, Aligned Util Strip, Zero Tap Flash */
+<style id="arGreenV2545MasterFix">
+/* v2.5.45: Clean Bold Nastaliq (Zero Word Jamming), Crisp Numbers, Aligned <select>, White/Gold on Green */
 *, *::before, *::after {
   -webkit-tap-highlight-color: transparent !important;
 }
 html {
-  font-size: 17.5px !important;
+  font-size: 17px !important;
 }
 body {
   font-synthesis: weight !important;
   color: #000000 !important;
-  font-size: 1.05rem !important;
+  font-size: 1.03rem !important;
 }
 
-/* Bold black ink for normal light-background content */
 .section-pane .card,
 .section-pane .card p,
 .section-pane .card label,
@@ -9974,7 +9984,7 @@ textarea.textarea,
   color: #000000 !important;
 }
 
-/* Heavy crisp stroke on ALL Urdu text, buttons, and headers via currentColor */
+/* Balanced crisp thickness + clean word spacing so Nastaliq words never stick together */
 body, p, label, summary, button, .btn, .t-title, .t-sub, .field-label, .muted,
 .ar-util-pill, .ar-util-lang-sel, input.input, select.select, textarea.textarea,
 .card-title, .card-title span,
@@ -9984,17 +9994,31 @@ body, p, label, summary, button, .btn, .t-title, .t-sub, .field-label, .muted,
 #arGreenRoyalHdrV21 .ar-brand-text span,
 #arGreenHdrMualijPillV2529,
 #arGreenHdrMualijPillV2529 span {
-  font-weight: 800 !important;
-  -webkit-text-stroke: 0.55px currentColor !important;
-  text-shadow: 0.28px 0 0 currentColor, -0.28px 0 0 currentColor !important;
+  font-weight: 700 !important;
+  -webkit-text-stroke: 0.30px currentColor !important;
+  text-shadow: none !important;
+  word-spacing: 2.5px !important;
+}
+p, .muted, .t-sub, .card div {
+  line-height: 1.75 !important;
 }
 
 .card-title, .card-title span {
   color: #064e3b !important;
-  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  font-size: 1.12rem !important;
 }
 
-/* Guarantee crisp WHITE/GOLD text on ALL dark-green backgrounds (never hidden black) */
+/* Crisp Latin Numbers, Dates & -A/+A buttons (no heavy stroke on digits) */
+[dir="ltr"], .en-time, #pane_wazaif [dir="ltr"], #pane_wazaif button[onclick*="Zoom"], #pane_wazaif button[onclick*="zoom"] {
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  word-spacing: normal !important;
+  letter-spacing: 0.2px !important;
+}
+
+/* Crisp WHITE/GOLD text on ALL dark-green backgrounds */
 .btn-primary, .btn-primary *,
 .v2536-choice-btn.is-selected, .v2536-choice-btn.is-selected *,
 .ar-appt-chip-v2531.active, .ar-appt-chip-v2531.active *,
@@ -10007,6 +10031,7 @@ div[style*="background:#065f46"], div[style*="background: #065f46"],
 span[style*="background:#065f46"], span[style*="background: #065f46"],
 .mualij-pill-dark, .mualij-pill-dark * {
   color: #ffffff !important;
+  -webkit-text-stroke: 0.18px currentColor !important;
 }
 
 #arGreenRoyalHdrV21,
@@ -10020,26 +10045,29 @@ span[style*="background:#065f46"], span[style*="background: #065f46"],
 #arGreenHdrMualijPillV2529 span,
 #arGreenSplashV2520 span {
   color: #fef3c7 !important;
+  -webkit-text-stroke: 0.22px currentColor !important;
 }
 
-/* Keep sacred Arabic/Quranic text & Tasbeeh Arabic crisp without heavy stroke */
+/* Keep sacred Arabic/Quranic text crisp */
 [data-sacred="1"], .arabic-text, .dua-arabic, .ar-em-tasbeeh-zikr, #ptQuranArabicBodyV180, .quran-ayah {
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
+  word-spacing: normal !important;
 }
 
-/* Main Menu Bottom Utility Strip: Exact Equal Alignment */
+/* Main Menu Bottom Utility Strip: Exact Equal Alignment (including <select>) */
 .ar-green-util-strip {
   display: grid !important;
   grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
   gap: 8px !important;
   width: 100% !important;
   align-items: stretch !important;
+  box-sizing: border-box !important;
 }
-#ptHdrAuthBtnV2516,
-#alraqiLangSelectV22 {
+#ptHdrAuthBtnV2516 {
   grid-column: span 3 !important;
   width: 100% !important;
+  max-width: 100% !important;
   min-width: 0 !important;
   height: 44px !important;
   min-height: 44px !important;
@@ -10051,9 +10079,28 @@ span[style*="background:#065f46"], span[style*="background: #065f46"],
   justify-content: center !important;
   font-size: 0.92rem !important;
 }
+#alraqiLangSelectV22 {
+  grid-column: span 3 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  text-align: center !important;
+  text-align-last: center !important;
+  line-height: 42px !important;
+  font-size: 0.88rem !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
 .ar-green-util-strip > .ar-util-pill:not(#ptHdrAuthBtnV2516) {
   grid-column: span 2 !important;
   width: 100% !important;
+  max-width: 100% !important;
   min-width: 0 !important;
   height: 44px !important;
   min-height: 44px !important;
@@ -10095,5 +10142,63 @@ span[style*="background:#065f46"], span[style*="background: #065f46"],
 }
 </style>
 
+<datalist id="arCitiesListV2545">
+  <option value="اسلام آباد">
+  <option value="راولپنڈی">
+  <option value="لاہور">
+  <option value="کراچی">
+  <option value="پشاور">
+  <option value="ملتان">
+  <option value="فیصل آباد">
+  <option value="کوئٹہ">
+  <option value="سیالکوٹ">
+  <option value="گوجرانوالہ">
+  <option value="حیدرآباد">
+  <option value="بہاولپور">
+  <option value="سکھر">
+  <option value="ایبٹ آباد">
+  <option value="مظفرآباد">
+  <option value="گلگت">
+  <option value="سوات">
+  <option value="مردان">
+  <option value="سرگودھا">
+  <option value="ساہیوال">
+  <option value="مکہ مکرمہ">
+  <option value="مدینہ منورہ">
+  <option value="ریاض">
+  <option value="جدہ">
+  <option value="دبئی">
+  <option value="ابوظہبی">
+  <option value="شارجہ">
+  <option value="دوحہ">
+  <option value="لندن">
+  <option value="برمنگھم">
+  <option value="مانچسٹر">
+  <option value="ٹورنٹو">
+  <option value="نیویارک">
+  <option value="سڈنی">
+  <option value="استنبول">
+  <option value="کوالالمپور">
+</datalist>
+<datalist id="arCountriesListV2545">
+  <option value="پاکستان">
+  <option value="سعودی عرب">
+  <option value="متحدہ عرب امارات">
+  <option value="برطانیہ">
+  <option value="امریکہ">
+  <option value="کینیڈا">
+  <option value="قطر">
+  <option value="کویت">
+  <option value="عمان">
+  <option value="بحرین">
+  <option value="آسٹریلیا">
+  <option value="ترکی">
+  <option value="ملائیشیا">
+  <option value="جرمنی">
+  <option value="فرانس">
+  <option value="انڈیا">
+  <option value="بنگلہ دیش">
+  <option value="افغانستان">
+</datalist>
 </body>
 </html>

@@ -2527,14 +2527,14 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
   margin-top: 10px !important;
 }
 #ptHdrAuthBtnV2516 {
-  grid-column: span 2 !important;
+  grid-column: span 3 !important;
 }
 #alraqiLangSelectV22 {
-  grid-column: span 2 !important;
+  grid-column: span 3 !important;
 }
 
 
-/* v2.5.39: Hide duplicate legacy login card & floating privacy pin inside #pane_help */
+/* v2.5.41: Hide duplicate legacy login card & floating privacy pin inside #pane_help */
 #pane_help > .card:has(#ptLoginFormBox),
 #pane_help > .card:has(#ptLoggedInBox),
 #pane_help #arPrivacyPinEntryBtnV18,
@@ -2810,7 +2810,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
       <!-- Compact Blue Companion + Single Important Notice -->
       <div class="card" id="arGreenCompanionBlueIntroV25" style="border:1px solid #93c5fd;background:linear-gradient(135deg,#eff6ff,#ffffff);padding:7px 11px;margin-bottom:8px;">
         <div style="font-size:0.8rem;color:#1e3a8a;line-height:1.6;text-align:center;">
-          📘 <b>روحانی معالجین کے لیے:</b> <a href="https://alraqi-app.github.io/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:800;text-decoration:underline;">الراقی معالج ایپ (نیلی ایپ)</a>
+          📘 <b>روحانی معالجین کے لیے:</b> <a href="https://alraqi-app.github.io/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:800;text-decoration:none;border-bottom:1.5px solid #1d4ed8;padding-bottom:1px;">الراقی معالج ایپ (نیلی ایپ)</a>
         </div>
       </div>
       <div class="card" id="adminNonLiabilityCardV165" style="border:1px solid #f59e0b;background:#fffbeb;padding:8px 11px;margin-bottom:8px;">
@@ -3011,13 +3011,9 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
     <section id="pane_dream" class="section-pane">
       <div class="card">
         <div class="card-title"><span>🌙 تعبیرِ خواب</span></div>
-        <label class="field-label" for="ptCaseType">نوعیت</label>
-        <select id="ptCaseType" class="select">
-          <option value="خواب کی تعبیر">🌙 خواب کی تعبیر</option>
-          <option value="روحانی علامات / کیفیت">🩺 روحانی علامات / کیفیت</option>
-        </select>
+        <input type="hidden" id="ptCaseType" value="خواب کی تعبیر" />
         <details id="dreamerContextBoxV166" style="margin:8px 0;padding:8px 10px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;">
-          <summary style="cursor:pointer;font-weight:800;color:#065f46;font-size:0.9rem;">👤 خواب دیکھنے والے کی کیفیت</summary>
+          <summary style="cursor:pointer;font-weight:800;color:#065f46;font-size:0.9rem;">👤 خواب دیکھنے والے کی کیفیت — تفصیل درج کریں (اختیاری) ▾</summary>
           <div style="margin-top:8px;">
             <div class="grid-2" style="grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:8px !important;">
               <div>
@@ -3071,8 +3067,8 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
             </div>
           </div>
         </details>
-        <label class="field-label" for="ptDreamText">خواب یا علامات</label>
-        <textarea id="ptDreamText" class="textarea" maxlength="2000" placeholder="یہاں اپنا خواب یا علامات تحریر کریں..."></textarea>
+        <label class="field-label" for="ptDreamText">خواب تحریر کریں</label>
+        <textarea id="ptDreamText" class="textarea" maxlength="2000" placeholder="یہاں اپنا خواب تفصیل سے تحریر کریں..."></textarea>
         <div id="dreamAudioPreviewWrap" style="display:none;margin-top:8px;" class="info-chip">
           <div id="dreamAudioFileName" style="font-size:0.82em;font-weight:700;color:#047857;margin-bottom:4px;"></div>
           <audio id="dreamAudioPreviewEl" controls style="width:100%;height:38px;"></audio>
@@ -3770,7 +3766,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
         if (formBox) formBox.style.display = 'none';
         if (info) info.innerHTML = '<strong>سائل کا نام:</strong> ' + esc(state.patient.name) + '<br/><strong>رابطہ:</strong> ' + esc(state.patient.contact);
         if (!state.mualijId || state.mualijId === 'central') {
-          var _arTok=(localStorage.getItem('ALRAQI_PATIENT_TOKEN')||sessionStorage.getItem('ALRAQI_PATIENT_TOKEN')||localStorage.getItem('ptAuthToken')||'');if(!_arTok||_arTok.indexOf('ART1.')!==0)return;
+          /* v2.5.41: allow Stage-1 logged-in patient thread sync */
           apiCall({ action: 'patient_check_assigned_mualij_v154', patientContact: state.patient.contact }).then(function(r) {
             if (r && r.ok && r.assignedMualij) {
               state.mualijId = r.assignedMualij;
@@ -4480,7 +4476,11 @@ window.tapTasbeeh = function(id, defCnt) {
         var chatItems = items.filter(function(x) { return x.msgType === 'نجی پیغام' || x.msgType === 'وائس میسج'; });
         var dreamItems = items.filter(function(x) { return x.msgType !== 'نجی پیغام' && x.msgType !== 'وائس میسج'; });
         var _pcb = document.getElementById('patientChatThreadBox'); _pcb.innerHTML = renderList(chatItems.length ? chatItems : items); var _wa = _pcb.querySelector('.ar-wa-chat-wrap-v2531'); if (_wa) _wa.scrollTop = _wa.scrollHeight;
-        document.getElementById('patientDreamThreadBox').innerHTML = renderList(dreamItems);
+        if (typeof window.renderPatientDreamsDateWiseV2540 === 'function') {
+          window.renderPatientDreamsDateWiseV2540(dreamItems);
+        } else {
+          document.getElementById('patientDreamThreadBox').innerHTML = renderList(dreamItems);
+        }
       }).catch(function() {});
     };
 
@@ -8655,9 +8655,17 @@ window.tapTasbeeh = function(id, defCnt) {
   function syncGreenAuthBtnV2516() {
     var btn = document.getElementById('ptHdrAuthBtnV2516');
     if (!btn) return;
-    var hasTok = false;
-    try { hasTok = !!(localStorage.getItem('ALRAQI_PATIENT_TOKEN') || sessionStorage.getItem('ALRAQI_PATIENT_TOKEN') || localStorage.getItem('ptAuthToken')); } catch (e) {}
-    btn.textContent = hasTok ? '🚪 لاگ آؤٹ' : '🔐 لاگ اِن';
+    var hasSess = false;
+    try {
+      var s = JSON.parse(localStorage.getItem('alraqi_patient_session_v1') || 'null');
+      hasSess = !!(s && (s.contact || s.email));
+      if (!hasSess) hasSess = !!(localStorage.getItem('ALRAQI_PATIENT_TOKEN') || sessionStorage.getItem('ALRAQI_PATIENT_TOKEN') || localStorage.getItem('ptAuthToken'));
+    } catch (e) {}
+    btn.textContent = hasSess ? '🚪 لاگ آؤٹ' : '🔐 لاگ اِن';
+    btn.onclick = function() {
+      if (typeof window.toggleLoginLogoutV2538 === 'function') { window.toggleLoginLogoutV2538(); }
+      else if (typeof window.openGreenSimpleAuthV2516 === 'function') { window.openGreenSimpleAuthV2516(); }
+    };
   }
   setInterval(syncGreenAuthBtnV2516, 2000);
 
@@ -9331,6 +9339,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <style id="arGreenV2538MasterPolish">
 /* Professional Engineering Polish: Crisp Typography, Deep Black Ink, Zero Overlap, Circular Tasbeeh */
+#arGreenRoyalHdrV21,
+#arGreenRoyalHdrV21 #arGreenHdrSubV21,
+#arGreenRoyalHdrV21 #arGreenHdrSubV21 span,
+#arGreenRoyalHdrV21 .ar-brand-text p,
+#arGreenRoyalHdrV21 .ar-brand-text span,
+#arGreenRoyalHdrV21 h1,
+#arGreenRoyalHdrV21 h2,
+#arGreenSplashV2520 span {
+  color: #fef3c7 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
 body, p, div, span, label, summary, button, input, select, textarea {
   color: #111827;
 }
@@ -9712,6 +9731,211 @@ input.input:focus, select.select:focus, textarea.textarea:focus, select.input:fo
       }
     }, 500);
   });
+})();
+</script>
+
+
+<script id="arGreenV2540DreamVault">
+(function() {
+  var VAULT_KEY = 'ALRAQI_PATIENT_DREAMS_V2540';
+
+  function getActivePatientKey() {
+    try {
+      if (window.state && window.state.patient && (window.state.patient.contact || window.state.patient.email)) {
+        return String(window.state.patient.contact || window.state.patient.email).trim().toLowerCase();
+      }
+      var s = JSON.parse(localStorage.getItem('alraqi_patient_session_v1') || 'null');
+      if (s && (s.contact || s.email)) return String(s.contact || s.email).trim().toLowerCase();
+    } catch (e) {}
+    return 'guest';
+  }
+
+  function formatDmyFromIso(ts) {
+    if (!ts) {
+      var d = new Date();
+      return String(d.getDate()).padStart(2, '0') + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + d.getFullYear();
+    }
+    var m = String(ts).match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[3] + '-' + m[2] + '-' + m[1];
+    var m2 = String(ts).match(/(\d{2})-(\d{2})-(\d{4})/);
+    if (m2) return m2[0];
+    return String(ts).slice(0, 10);
+  }
+
+  function formatTimeFromIso(ts) {
+    if (!ts) {
+      var d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    var m = String(ts).match(/(\d{2}:\d{2})/);
+    return m ? m[1] : '';
+  }
+
+  function readVault() {
+    try {
+      var all = JSON.parse(localStorage.getItem(VAULT_KEY) || '{}');
+      var pk = getActivePatientKey();
+      return Array.isArray(all[pk]) ? all[pk] : [];
+    } catch (e) { return []; }
+  }
+
+  function writeVault(arr) {
+    try {
+      var all = JSON.parse(localStorage.getItem(VAULT_KEY) || '{}');
+      var pk = getActivePatientKey();
+      all[pk] = (arr || []).slice(0, 200);
+      localStorage.setItem(VAULT_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  window.saveDreamToVaultV2540 = function(item) {
+    var list = readVault();
+    var now = new Date();
+    var isoDate = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    var hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    var rec = {
+      id: item.id || ('local_dr_' + now.getTime()),
+      dateStr: item.dateStr || formatDmyFromIso(item.ts || isoDate),
+      timeStr: item.timeStr || formatTimeFromIso(item.ts || hm),
+      ts: item.ts || (isoDate + ' ' + hm),
+      text: item.text || '',
+      audioUrl: item.audioUrl || '',
+      replyText: item.replyText || '',
+      translatedForPatient: item.translatedForPatient || '',
+      replyCategory: item.replyCategory || '',
+      repliedAt: item.repliedAt || '',
+      synced: !!item.synced
+    };
+    var idx = list.findIndex(function(x) { return (x.id && rec.id && x.id === rec.id) || (x.ts === rec.ts && x.text === rec.text); });
+    if (idx >= 0) { list[idx] = Object.assign({}, list[idx], rec); }
+    else { list.unshift(rec); }
+    writeVault(list);
+    return rec;
+  };
+
+  window.renderPatientDreamsDateWiseV2540 = function(cloudItems) {
+    var box = document.getElementById('patientDreamThreadBox');
+    if (!box) return;
+    var pk = getActivePatientKey();
+    var localList = readVault();
+
+    if (Array.isArray(cloudItems) && cloudItems.length) {
+      cloudItems.forEach(function(ci) {
+        var dStr = formatDmyFromIso(ci.ts);
+        var tStr = formatTimeFromIso(ci.ts);
+        var idx = localList.findIndex(function(x) {
+          return (x.id && ci.id && x.id === ci.id) || (x.text && ci.text && x.text.trim() === ci.text.trim() && x.dateStr === dStr);
+        });
+        var merged = {
+          id: ci.id || ('cloud_' + Date.now()),
+          dateStr: dStr,
+          timeStr: tStr,
+          ts: ci.ts || '',
+          text: ci.text || '',
+          audioUrl: ci.audioUrl || '',
+          replyText: ci.replyText || '',
+          translatedForPatient: ci.translatedForPatient || '',
+          replyCategory: ci.replyCategory || '',
+          repliedAt: ci.repliedAt || '',
+          synced: true
+        };
+        if (idx >= 0) localList[idx] = Object.assign({}, localList[idx], merged);
+        else localList.push(merged);
+      });
+      localList.sort(function(a, b) { return String(b.ts || '').localeCompare(String(a.ts || '')); });
+      writeVault(localList);
+    }
+
+    if (pk === 'guest' && !localList.length) {
+      box.innerHTML = '<div class="muted">لاگ اِن کے بعد آپ کے خواب اور تعبیر تاریخ کے حساب سے یہاں محفوظ رہیں گے۔</div>';
+      return;
+    }
+    if (!localList.length) {
+      box.innerHTML = '<div class="muted">ابھی تک کوئی خواب محفوظ نہیں کیا گیا۔ اوپر خواب تحریر کر کے ارسال کریں، تاریخ کے مطابق ریکارڈ یہاں محفوظ ہوتا رہے گا۔</div>';
+      return;
+    }
+
+    var groups = {};
+    var order = [];
+    localList.forEach(function(it) {
+      var dk = it.dateStr || formatDmyFromIso(it.ts);
+      if (!groups[dk]) { groups[dk] = []; order.push(dk); }
+      groups[dk].push(it);
+    });
+
+    box.innerHTML = order.map(function(dk) {
+      var cards = groups[dk].map(function(it) {
+        var rep = it.translatedForPatient || it.replyText || '';
+        var repHtml = rep
+          ? '<div style="margin-top:8px;padding:8px 10px;background:#ecfdf5;border:1px solid #86efac;border-radius:10px;">' +
+              '<div style="font-weight:800;color:#065f46;font-size:0.84rem;">✅ ' + escHtml(it.replyCategory || 'معالج کی تصدیق شدہ تعبیر') + '</div>' +
+              '<div style="margin-top:4px;white-space:pre-line;color:#111827;">' + escHtml(rep) + '</div>' +
+            '</div>'
+          : '<div style="margin-top:6px;"><span class="badge-pending">⏳ معالج کے جائزے کے لیے زیرِ التواء</span></div>';
+        return '<div style="padding:10px;background:#ffffff;border:1.5px solid #cbd5e1;border-right:4px solid #065f46;border-radius:12px;margin-bottom:8px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#475569;margin-bottom:4px;">' +
+            '<span>🌙 خواب</span>' +
+            '<span class="en-time" dir="ltr">🕒 ' + escHtml(it.timeStr || '') + '</span>' +
+          '</div>' +
+          '<div style="white-space:pre-line;color:#111827;font-size:0.95rem;">' + escHtml(it.text || '🎙️ وائس خواب') + '</div>' +
+          (it.audioUrl ? '<div style="margin-top:6px;"><a class="btn btn-soft btn-sm" target="_blank" rel="noopener noreferrer" href="' + escHtml(it.audioUrl) + '">🎙️ وائس سنیں</a></div>' : '') +
+          repHtml +
+        '</div>';
+      }).join('');
+      return '<div style="margin-bottom:12px;">' +
+        '<div style="display:inline-block;padding:3px 10px;background:#065f46;color:#ffffff;border-radius:999px;font-size:0.8rem;font-weight:800;margin-bottom:6px;" dir="ltr">📅 ' + escHtml(dk) + '</div>' +
+        cards +
+      '</div>';
+    }).join('');
+  };
+
+  // Wrap submitDreamOrSymptoms so every dream is saved date-wise locally immediately
+  function hookDreamSubmit() {
+    if (typeof window.submitDreamOrSymptoms === 'function' && !window.submitDreamOrSymptoms._v2540Hooked) {
+      var origSubmit = window.submitDreamOrSymptoms;
+      window.submitDreamOrSymptoms = function() {
+        var txtEl = document.getElementById('ptDreamText');
+        var rawTxt = txtEl ? (txtEl.value || '').trim() : '';
+        if (rawTxt && window.state && window.state.patient && window.state.patient.contact) {
+          window.saveDreamToVaultV2540({ text: rawTxt, synced: false });
+          window.renderPatientDreamsDateWiseV2540();
+        }
+        return origSubmit.apply(this, arguments);
+      };
+      window.submitDreamOrSymptoms._v2540Hooked = true;
+    }
+    if (typeof window.openTab === 'function' && !window.openTab._v2540DreamHooked) {
+      var origOpen = window.openTab;
+      window.openTab = function(t) {
+        var res = origOpen.apply(this, arguments);
+        if (t === 'dream') {
+          window.renderPatientDreamsDateWiseV2540();
+          if (typeof window.loadPatientThread === 'function') window.loadPatientThread();
+        }
+        return res;
+      };
+      window.openTab._v2540DreamHooked = true;
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      hookDreamSubmit();
+      window.renderPatientDreamsDateWiseV2540();
+    });
+  } else {
+    hookDreamSubmit();
+    window.renderPatientDreamsDateWiseV2540();
+  }
+  setTimeout(function() {
+    hookDreamSubmit();
+    window.renderPatientDreamsDateWiseV2540();
+    if (typeof window.loadPatientThread === 'function') window.loadPatientThread();
+  }, 1200);
 })();
 </script>
 

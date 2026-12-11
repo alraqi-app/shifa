@@ -1,5 +1,5 @@
 // AL-RAQI green PWA offline shell; no private API response caching.
-const CACHE = 'alraqi-green-shell-2537';
+const CACHE = 'alraqi-green-shell-2538';
 const CORE = ['./index.html','./manifest.json',
   './jameel-noori.woff2','./icon-192.png','./icon-512.png'];
 const EXTRA = [];

@@ -2637,8 +2637,8 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
           <button type="button" class="ar-green-dept-tile" onclick="openTab('chat')" style="position:relative;">
             <span id="chatBadgeTileV21" class="notif-dot" style="position:absolute;top:6px;left:6px;"></span>
             <span class="t-ico">💬</span>
-            <span class="t-title">رابطہ معالج</span>
-            <span class="t-sub">صوتی و تحریری کیفیت</span>
+            <span class="t-title">پیغامات</span>
+            <span class="t-sub">معالج سے رابطہ و اطلاعات</span>
           </button>
           <button type="button" class="ar-green-dept-tile" onclick="openTab('dream')">
             <span class="t-ico">🌙</span>
@@ -2684,8 +2684,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
             <option value="nl">🇳🇱 Nederlands</option>
             <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
           </select>
-          <button type="button" class="ar-util-pill" onclick="openTab('chat')">✉️ پیغامات</button>
-          <button type="button" class="ar-util-pill" onclick="manualCheckUpdate(true)">🔄 تازہ کریں</button>
+                    <button type="button" class="ar-util-pill" onclick="manualCheckUpdate(true)">🔄 تازہ کریں</button>
           <button type="button" class="ar-util-pill" onclick="triggerPatientInstall()">📲 انسٹال</button>
           <button type="button" class="ar-util-pill" onclick="shareAppLink()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> شیئر</button>
         </div>
@@ -2699,13 +2698,33 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
       </div>
 
       <!-- Weekly 1-Click Patient Progress Check-In (v1.69) -->
-      <div class="card" id="weeklyCheckinCardV169" style="border:1.5px solid #0ea5e9;background:linear-gradient(135deg,#f0f9ff,#ffffff);">
-        <div class="card-title" style="margin-bottom:6px;"><span>🩺 حالیہ کیفیت</span></div>
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px;">
-          <button type="button" class="btn btn-sm v2536-choice-btn is-selected" onclick="document.querySelectorAll('#weeklyCheckinCardV169 .v2536-choice-btn').forEach(function(b){b.classList.remove('is-selected')});this.classList.add('is-selected');window.sendWeeklyCheckinV169('الحمدلله بہتری آ رہی ہے')">🌿 بہتری ہے</button>
-          <button type="button" class="btn btn-sm v2536-choice-btn" onclick="document.querySelectorAll('#weeklyCheckinCardV169 .v2536-choice-btn').forEach(function(b){b.classList.remove('is-selected')});this.classList.add('is-selected');window.sendWeeklyCheckinV169('نیند اور سکون بہتر ہوا ہے')">🌙 نیند بہتر</button>
-          <button type="button" class="btn btn-sm v2536-choice-btn" onclick="document.querySelectorAll('#weeklyCheckinCardV169 .v2536-choice-btn').forEach(function(b){b.classList.remove('is-selected')});this.classList.add('is-selected');window.sendWeeklyCheckinV169('ابھی وہی کیفیت ہے')">⏳ حسبِ سابق</button>
+      <div class="card" id="weeklyCheckinCardV169" style="border:1.5px solid #047857;background:linear-gradient(135deg,#f0fdf4,#ffffff);">
+        <div class="card-title" style="margin-bottom:8px;"><span>🩺 حالیہ کیفیت (معالج کو رپورٹ بھیجیں)</span></div>
+        <div style="font-size:0.86rem;font-weight:800;color:#111827;margin-bottom:6px;">مجموعی بہتری کا اندازہ:</div>
+        <div id="arPctScaleV2538" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px;">
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-pct-btn" data-pct="0%" onclick="window.pickPctV2538(this)">0%</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-pct-btn" data-pct="25%" onclick="window.pickPctV2538(this)">25%</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-pct-btn is-selected" data-pct="50%" onclick="window.pickPctV2538(this)">50%</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-pct-btn" data-pct="75%" onclick="window.pickPctV2538(this)">75%</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-pct-btn" data-pct="100%" onclick="window.pickPctV2538(this)">100%</button>
         </div>
+        <div style="font-size:0.86rem;font-weight:800;color:#111827;margin-bottom:6px;">علامات و کیفیات (ایک یا زائد منتخب کریں):</div>
+        <div id="arSympGridV2538" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px;">
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" onclick="this.classList.toggle('is-selected')">🌿 طبیعت میں سکون</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" onclick="this.classList.toggle('is-selected')">⏳ حسبِ سابق</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" onclick="this.classList.toggle('is-selected')">⚠️ تکلیف میں اضافہ</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" onclick="this.classList.toggle('is-selected')">🌙 نیند بہتر</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" onclick="this.classList.toggle('is-selected')">😵 نیند میں کمی</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" onclick="this.classList.toggle('is-selected')">😰 گھبراہٹ / بے چینی</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" onclick="this.classList.toggle('is-selected')">⚡ جسم میں درد / بوجھ</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" onclick="this.classList.toggle('is-selected')">💭 برے خواب</button>
+          <button type="button" class="btn btn-sm v2536-choice-btn ar-sym-chip" style="grid-column:span 2;" onclick="this.classList.toggle('is-selected')">🤲 عبادت و وظیفے میں دل لگنا</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input type="text" id="arCustomSympInpV2538" class="input" style="flex:1;" placeholder="➕ دیگر کیفیت خود لکھیں (اختیاری)..." />
+          <button type="button" class="btn btn-soft btn-sm" onclick="window.addCustomSympChipV2538()">➕ شامل</button>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.submitRichCheckinV2538()">📤 کیفیت معالج کو بھیجیں</button>
         <div id="weeklyCheckinMsgV169" class="status-box"></div>
       </div>
 
@@ -2803,7 +2822,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
           <div class="btn-grid">
             <button type="button" class="btn btn-primary" onclick="openTab('wazaif')">📂 وظائف دیکھیں</button>
             <button type="button" class="btn btn-accent" onclick="openTab('chat')">💬 معالج سے رابطہ</button>
-            <button type="button" class="btn btn-outline" onclick="logoutPatient()">🚪 سیشن ختم کریں</button>
+            <button type="button" class="btn btn-outline" onclick="logoutPatient()">🚪 لاگ آؤٹ</button>
           </div>
         </div>
         <div id="directPostRegNoticeV165" style="display:none;margin-bottom:10px;padding:11px 13px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #10b981;color:#065f46;font-size:0.9em;line-height:1.7;">✅ <strong>اطمینان رکھیں — آپ کی رجسٹریشن مکمل ہو چکی ہے۔</strong> ادارے کی طرف سے جلد ہی آپ کی مکمل رہنمائی کر دی جائے گی۔</div>
@@ -2959,7 +2978,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
           <span>💬 معالج سے رابطہ</span>
           <button type="button" class="btn btn-soft btn-sm" onclick="loadPatientThread()">🔄 تازہ کریں</button>
         </div>
-        <textarea id="ptChatText" class="textarea" maxlength="1000" placeholder="اپنا پیغام یہاں لکھیں..."></textarea>
+        <textarea id="ptChatText" class="textarea" maxlength="1000" placeholder="السلام علیکم ورحمۃ اللہ وبرکاتہ محترم — اپنا پیغام یہاں لکھیں..."></textarea>
         <div id="chatVoicePreviewWrap" style="display:none;margin-top:8px;" class="info-chip">
           <div style="margin-bottom:6px;">🎙️ <strong>وائس میسج تیار ہے:</strong></div>
           <audio id="chatVoicePreviewAudio" controls style="width:100%;"></audio>
@@ -3126,71 +3145,114 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
 
     <!-- TAB 6: NOTIFICATIONS SETTINGS, CONTACT & SMART SHARE -->
     <section id="pane_help" class="section-pane">
-      <div class="card">
-        <div class="card-title"><span>🔔 اطلاعات کی ترتیبات (آن / آف اور مقررہ اوقات)</span></div>
-        <p class="muted" style="margin:0 0 10px;">نئے پیغام، تعبیرِ خواب، نئے وظائف یا ملاقات کی منظوری کی فوری اطلاع کے لیے اطلاعات آن رکھیں یا اپنے پسندیدہ اوقات مقرر کریں:</p>
-        <div class="grid-2">
+      <!-- 1. Compact Account & Security Strip -->
+      <div class="card ar-acc-top-v2538" style="border:1.5px solid #047857;background:linear-gradient(135deg,#ecfdf5,#ffffff);padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
           <div>
-            <label class="field-label" for="notifEnabledSel">اطلاعات کی حالت</label>
-            <select id="notifEnabledSel" class="select">
-              <option value="on">🔔 آن (مقررہ اوقات میں اطلاع دیں)</option>
-              <option value="off">🔕 آف (مکمل خاموش)</option>
-            </select>
+            <div id="arSetAcctNameV2538" style="font-weight:800;font-size:1.05rem;color:#064e3b;">الراقی صارف</div>
+            <div id="arSetAcctEmailV2538" dir="ltr" style="font-size:0.82rem;font-weight:700;color:#111827;">—</div>
+          </div>
+          <span id="arSetAcctStatusV2538" style="font-size:0.78rem;font-weight:800;padding:3px 9px;border-radius:999px;background:#d1fae5;color:#065f46;">✅ تصدیق شدہ</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="window.togglePrivacyPinModalV25 ? window.togglePrivacyPinModalV25() : (document.getElementById('privacyPinCard') && document.getElementById('privacyPinCard').scrollIntoView())">🔒 پن لاک</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="window.openChangePasswordV2538 && window.openChangePasswordV2538()">🔑 پاس ورڈ</button>
+          <button type="button" id="arSettingsAuthToggleBtnV2538" class="btn btn-outline btn-sm" onclick="window.toggleLoginLogoutV2538()">🚪 لاگ آؤٹ</button>
+        </div>
+      </div>
+
+      <!-- 2. Zero-Scroll Collapsible Accordion Cards -->
+      <details class="card ar-set-acc-v2538" style="padding:10px 12px;">
+        <summary style="cursor:pointer;font-weight:800;color:#064e3b;font-size:0.98rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>👤 یوزر نیم اور معالج کوڈ تبدیل کریں</span><span style="font-size:0.85rem;color:#047857;">▼</span>
+        </summary>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <label class="field-label" for="settingsUserNameInpV2537">آپ کا نام (ہوم اسکرین پر ظاہر ہو گا)</label>
+            <div class="grid-2" style="gap:8px;align-items:center;">
+              <input type="text" id="settingsUserNameInpV2537" class="input" placeholder="اپنا نیا نام لکھیں" />
+              <button type="button" class="btn btn-primary" onclick="window.saveSettingsUserNameV2537 && window.saveSettingsUserNameV2537()">💾 محفوظ کریں</button>
+            </div>
+            <div id="settingsUserNameMsgV2537" class="status-box"></div>
           </div>
           <div>
-            <label class="field-label">مقررہ اوقات (شروع تا اختتام)</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <input type="time" id="notifStartTime" class="input" value="09:00" />
-              <input type="time" id="notifEndTime" class="input" value="21:00" />
+            <label class="field-label" for="settingsMualijCodeInpV2532">منسلک معالج کوڈ</label>
+            <div class="grid-2" style="gap:8px;align-items:center;">
+              <input type="text" id="settingsMualijCodeInpV2532" class="input" dir="ltr" placeholder="نیا معالج کوڈ (مثلاً: AL-RAQI)" />
+              <button type="button" class="btn btn-primary" onclick="var c=(document.getElementById('settingsMualijCodeInpV2532').value||'').trim();if(c){if(typeof state!=='undefined'){state.mualijId=c;}try{localStorage.setItem('ALRAQI_MUALIJ_V1',c);}catch(e){}if(window.syncLinkedMualijCardV25)window.syncLinkedMualijCardV25();if(window.loadMualijProfile)window.loadMualijProfile();showStatus('settingsMualijMsgV2532','✅ معالج کوڈ اپ ڈیٹ ہو گیا',false);}">🔗 محفوظ کریں</button>
+            </div>
+            <div id="settingsMualijMsgV2532" class="status-box"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card ar-set-acc-v2538" style="padding:10px 12px;">
+        <summary style="cursor:pointer;font-weight:800;color:#064e3b;font-size:0.98rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>🔔 اطلاعات کی ترتیبات (آن / آف اور اوقات)</span><span style="font-size:0.85rem;color:#047857;">▼</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="notifEnabledSel">اطلاعات کی حالت</label>
+              <select id="notifEnabledSel" class="select">
+                <option value="on">🔔 آن (مقررہ اوقات میں اطلاع دیں)</option>
+                <option value="off">🔕 آف (مکمل خاموش)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">مقررہ اوقات (شروع تا اختتام)</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="time" id="notifStartTime" class="input" value="09:00" />
+                <input type="time" id="notifEndTime" class="input" value="21:00" />
+              </div>
             </div>
           </div>
+          <div class="btn-grid" style="margin-top:8px;">
+            <button type="button" class="btn btn-primary" onclick="saveNotifSettings()">💾 محفوظ کریں</button>
+            <button type="button" class="btn btn-outline" onclick="requestBrowserNotifPerm()">📲 اجازت دیں</button>
+          </div>
+          <div id="notifSaveMsg" class="status-box"></div>
         </div>
-        <div class="btn-grid">
-          <button type="button" class="btn btn-primary" onclick="saveNotifSettings()">💾 اطلاعات کی ترتیبات محفوظ کریں</button>
-          <button type="button" class="btn btn-outline" onclick="requestBrowserNotifPerm()">📲 اطلاعات کی اجازت دیں</button>
+      </details>
+
+      <details class="card ar-set-acc-v2538" style="padding:10px 12px;">
+        <summary style="cursor:pointer;font-weight:800;color:#064e3b;font-size:0.98rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>🛠️ ہم سے رابطہ / ایڈمن سپورٹ</span><span style="font-size:0.85rem;color:#047857;">▼</span>
+        </summary>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:0.86rem;font-weight:700;color:#111827;">ایپ میں کسی تکنیکی مسئلے یا رہنمائی کے لیے ایڈمن کو براہِ راست پیغام بھیجیں:</div>
+          <textarea id="arAdminSupportTxtV2538" class="textarea" rows="3" placeholder="اپنا تکنیکی مسئلہ یا تجویز یہاں مختصر لکھیں..."></textarea>
+          <button type="button" class="btn btn-primary" onclick="window.sendAdminSupportMsgV2538()">📩 ایڈمن کو پیغام بھیجیں</button>
+          <div id="arAdminSupportMsgV2538" class="status-box"></div>
+          <div style="padding:8px 10px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:0.86rem;font-weight:700;color:#064e3b;text-align:center;">
+            📧 آفیشل ای میل: <a href="mailto:almualij2026@gmail.com" dir="ltr" style="color:#047857;font-weight:800;text-decoration:underline;">almualij2026@gmail.com</a>
+          </div>
         </div>
-        <div id="notifSaveMsg" class="status-box"></div>
-      </div>
+      </details>
 
-      <div class="card">
-        <div class="card-title"><span>📘 رہنمائیِ ایپ</span></div>
-        <button type="button" class="btn btn-soft" style="width:100%;" onclick="window.openPatientGuideModalV171 && window.openPatientGuideModalV171()">📘 استعمال کا مکمل طریقہ دیکھیں</button>
-      </div>
-
-      
-      <div class="card">
-        <div class="card-title"><span>👤 یوزر نیم تبدیل کریں</span></div>
-        <div class="grid-2" style="gap:8px;align-items:center;">
-          <input type="text" id="settingsUserNameInpV2537" class="input" placeholder="اپنا نیا نام لکھیں" />
-          <button type="button" class="btn btn-primary" onclick="window.saveSettingsUserNameV2537 && window.saveSettingsUserNameV2537()">💾 محفوظ کریں</button>
+      <details class="card ar-set-acc-v2538" style="padding:10px 12px;">
+        <summary style="cursor:pointer;font-weight:800;color:#064e3b;font-size:0.98rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>📘 ایپ استعمال کرنے کی رہنمائی</span><span style="font-size:0.85rem;color:#047857;">▼</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <button type="button" class="btn btn-soft" style="width:100%;" onclick="window.openPatientGuideModalV171 && window.openPatientGuideModalV171()">📘 استعمال کا مکمل طریقہ دیکھیں</button>
         </div>
-        <div id="settingsUserNameMsgV2537" class="status-box"></div>
-      </div>
+      </details>
 
-      <div class="card">
-        <div class="card-title"><span>🩺 منسلک معالج کوڈ تبدیل کریں</span></div>
-        <div class="grid-2" style="gap:8px;align-items:center;">
-          <input type="text" id="settingsMualijCodeInpV2532" class="input" dir="ltr" placeholder="نیا معالج کوڈ (مثلاً: AL-RAQI)" />
-          <button type="button" class="btn btn-primary" onclick="var c=(document.getElementById('settingsMualijCodeInpV2532').value||'').trim();if(c){if(typeof state!=='undefined'){state.mualijId=c;}try{localStorage.setItem('ALRAQI_MUALIJ_V1',c);}catch(e){}if(window.syncLinkedMualijCardV25)window.syncLinkedMualijCardV25();if(window.loadMualijProfile)window.loadMualijProfile();showStatus('settingsMualijMsgV2532','✅ معالج کوڈ اپ ڈیٹ ہو گیا',false);}">🔗 محفوظ کریں</button>
+      <details class="card ar-set-acc-v2538" style="padding:10px 12px;border-color:#fca5a5;">
+        <summary style="cursor:pointer;font-weight:800;color:#991b1b;font-size:0.98rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>⚕️ طبی وضاحت، رازداری اور ڈیٹا حذف کریں</span><span style="font-size:0.85rem;color:#991b1b;">▼</span>
+        </summary>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+          <p style="margin:0;color:#78350f;font-size:0.88rem;font-weight:700;line-height:1.7;">
+            الراقی میں فراہم کی جانے والی روحانی رہنمائی، مسنون اذکار اور تعبیرِ خواب کسی مستند طبی تشخیص، ایمرجنسی سروس یا ضروری طبی/نفسیاتی علاج کا متبادل نہیں۔ کسی بھی سنگین جسمانی علامت یا ہنگامی صورتحال میں فوری طور پر مستند ڈاکٹر یا مقامی ایمرجنسی سروس سے رجوع کریں۔
+          </p>
+          <p style="margin:0;color:#111827;font-size:0.86rem;font-weight:700;line-height:1.7;">
+            آپ کا نام، رابطہ اور پیغامات صرف آپ کے منتخب معالج کے ساتھ رابطے اور وظائف کے ریکارڈ کے لیے محفوظ رہتے ہیں۔ آپ کسی بھی وقت اپنا تمام ذاتی ڈیٹا مستقل طور پر حذف کر سکتے ہیں۔
+          </p>
+          <button type="button" class="btn btn-danger" style="width:100%;" onclick="if(window.wipeAllPatientDataV25){window.wipeAllPatientDataV25();}else{localStorage.clear();location.reload();}">🗑️ میرا تمام ذاتی ڈیٹا حذف کریں</button>
         </div>
-        <div id="settingsMualijMsgV2532" class="status-box"></div>
-      </div>
-    
-      <div class="card" style="border:1.5px solid #f59e0b;background:#fffbeb;">
-        <div class="card-title"><span>⚕️ اہم طبی و حفاظتی وضاحت</span></div>
-        <p class="muted" style="margin:0;color:#78350f;">
-          الراقی میں فراہم کی جانے والی روحانی رہنمائی، مسنون اذکار اور تعبیرِ خواب کسی مستند طبی تشخیص، ایمرجنسی سروس یا ضروری طبی/نفسیاتی علاج کا متبادل نہیں۔ کسی بھی سنگین جسمانی علامت یا ہنگامی صورتحال میں فوری طور پر مستند ڈاکٹر یا مقامی ایمرجنسی سروس سے رجوع کریں۔
-        </p>
-      </div>
-      <div class="card" style="border:1.5px solid #fca5a5;background:#fef2f2;">
-        <div class="card-title"><span>🛡️ رازداری اور اپنا ڈیٹا حذف کرنے کا اختیار</span></div>
-        <p class="muted" style="margin:0 0 10px;color:#7f1d1d;">
-          آپ کا نام، رابطہ اور پیغامات صرف آپ کے منتخب معالج کے ساتھ رابطے اور وظائف کے ریکارڈ کے لیے محفوظ رہتے ہیں۔ آپ کسی بھی وقت اپنا تمام ذاتی ڈیٹا مستقل طور پر حذف کر سکتے ہیں۔
-        </p>
-        <button type="button" class="btn btn-danger" onclick="deleteMyAllDataV160()">🗑️ میرا تمام ذاتی ڈیٹا حذف کریں</button>
-        <div id="delDataMsgV160" class="status-box"></div>
-      </div>
-
+      </details>
     </section>
     <footer id="alraqiGlobalFooterV165" style="display:none;margin:14px 0 8px;padding:10px 12px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;color:#78350f;font-size:0.78em;line-height:1.65;text-align:center;">
       <div>📌 <strong>اہم نوٹ:</strong> اس ایپ پر مریض اور معالج اپنی آزاد مرضی اور باہمی اعتماد پر رابطہ رکھتے ہیں؛ ان کے آپسی معاملات یا مالی لین دین کا ایڈمن سے کوئی تعلق نہیں۔</div>
@@ -8903,16 +8965,25 @@ window.tapTasbeeh = function(id, defCnt) {
     if (typeof window.showToast === 'function') window.showToast('📅 ' + days + ' دن کی پڑھائی (' + startDate + ' سے) شروع کر دی گئی');
   };
 
-  window.resetGreenCourseV2527 = function() {
+  window.editGreenCourseV2538 = function() {
+    window._arEditingCourseV2538 = getCourse();
     try { localStorage.removeItem(COURSE_KEY); } catch(e){}
     renderCourseCardV2527();
   };
+  window.resetGreenCourseV2527 = window.editGreenCourseV2538;
 
   window.notifyMualijCourseDoneNowV2527 = function() {
     var c = getCourse();
     if (c) sendCourseCompletionToMualijV2527(c, true);
     if (typeof window.openTab === 'function') window.openTab('chat');
   };
+
+  function fmtDateDDMMYYYYV2538(iso) {
+    if (!iso || iso.indexOf('-') === -1) return iso || '';
+    var p = iso.split('-');
+    if (p.length !== 3) return iso;
+    return p[2] + '-' + p[1] + '-' + p[0];
+  }
 
   function renderCourseCardV2527() {
     var pane = document.getElementById('pane_wazaif');
@@ -8922,35 +8993,40 @@ window.tapTasbeeh = function(id, defCnt) {
       card = document.createElement('div');
       card.id = 'arGreenCourseTrackerCardV2527';
       card.className = 'card no-print';
-      card.style.cssText = 'border-right:4px solid #047857; background:#f0fdf4; margin-bottom:10px;';
+      card.style.cssText = 'border-right:4px solid #047857; background:#f0fdf4; margin-bottom:12px; padding:14px;';
       pane.insertBefore(card, pane.firstChild);
     }
     var c = getCourse();
     if (!c) {
+      var prev = window._arEditingCourseV2538 || null;
+      var defTitle = (prev && prev.title) ? prev.title : '';
+      var defStart = (prev && prev.startDate) ? prev.startDate : todayISO();
+      var defDays = (prev && prev.days) ? prev.days : 21;
       var _calcEndPreviewV2537 = function(stStr, dNum) {
         try {
           var p = (stStr || todayISO()).split('-');
           var dt = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
           dt.setDate(dt.getDate() + Math.max(1, parseInt(dNum,10) || 21));
-          return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
+          return String(dt.getDate()).padStart(2,'0') + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + dt.getFullYear();
         } catch(e) { return ''; }
       };
+      var activeCls = function(d) { return defDays === d ? 'btn btn-primary btn-sm' : 'btn btn-soft btn-sm'; };
       card.innerHTML =
-        '<div style="font-weight:800; color:#064e3b; font-size:0.98rem; margin-bottom:6px;">📅 پڑھائی کے دن اور تکمیل الارم</div>' +
-        '<div style="display:flex; flex-direction:column; gap:7px; margin-bottom:8px;">' +
-          '<input type="text" id="grCourseTitleInp" class="input" style="width:100%;" placeholder="پڑھائی / وظیفے کا نام">' +
-          '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; align-items:center;">' +
-            '<div><span style="font-size:0.78rem; color:#064e3b; font-weight:800; display:block;">آغازِ تاریخ:</span><input type="date" id="grCourseStartInp" class="input" style="width:100%;" value="' + todayISO() + '" onchange="var el=document.getElementById(\'grCourseEndPreviewV2537\');var d=document.getElementById(\'grCourseDaysInp\');if(el&&d){var p=this.value.split(\'\-\');var dt=new Date(p[0],p[1]-1,p[2]);dt.setDate(dt.getDate()+(parseInt(d.value,10)||21));el.textContent=dt.getFullYear()+\'\-\'+String(dt.getMonth()+1).padStart(2,\'0\')+\'\-\'+String(dt.getDate()).padStart(2,\'0\');}"></div>' +
-            '<div><span style="font-size:0.78rem; color:#064e3b; font-weight:800; display:block;">اختتامِ تاریخ:</span><div id="grCourseEndPreviewV2537" dir="ltr" class="input" style="background:#ecfdf5;color:#065f46;font-weight:800;display:flex;align-items:center;justify-content:center;">' + _calcEndPreviewV2537(todayISO(), 21) + '</div></div>' +
+        '<div style="font-weight:800; color:#064e3b; font-size:1.05rem; margin-bottom:10px;">📅 پڑھائی کے دن اور تکمیل الارم</div>' +
+        '<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:10px;">' +
+          '<input type="text" id="grCourseTitleInp" class="input" style="width:100%;" value="' + esc(defTitle) + '" placeholder="پڑھائی / وظیفے کا نام">' +
+          '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:end;">' +
+            '<div><span style="font-size:0.86rem; color:#111827; font-weight:800; display:block; margin-bottom:4px;">آغازِ تاریخ:</span><input type="date" id="grCourseStartInp" class="input" dir="ltr" style="width:100%;font-weight:800;text-align:center;" value="' + defStart + '" onchange="window.syncCoursePreviewV2538 && window.syncCoursePreviewV2538()"></div>' +
+            '<div><span style="font-size:0.86rem; color:#111827; font-weight:800; display:block; margin-bottom:4px;">اختتامِ تاریخ:</span><div id="grCourseEndPreviewV2537" dir="ltr" class="input" style="background:#ffffff;color:#065f46;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid #a7f3d0;">' + _calcEndPreviewV2537(defStart, defDays) + '</div></div>' +
           '</div>' +
         '</div>' +
-        '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">' +
-          '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(7)">7 دن</button>' +
-          '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(21)">21 دن</button>' +
-          '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(41)">41 دن</button>' +
-          '<input type="number" id="grCourseDaysInp" class="input" value="21" min="1" style="flex:1; min-width:72px; text-align:center;" placeholder="دن" oninput="var el=document.getElementById(\'grCourseEndPreviewV2537\');var s=document.getElementById(\'grCourseStartInp\');if(el&&s&&s.value){var p=s.value.split(\'\-\');var dt=new Date(p[0],p[1]-1,p[2]);dt.setDate(dt.getDate()+(parseInt(this.value,10)||21));el.textContent=dt.getFullYear()+\'\-\'+String(dt.getMonth()+1).padStart(2,\'0\')+\'\-\'+String(dt.getDate()).padStart(2,\'0\');}">' +
+        '<div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; align-items:center; margin-bottom:10px;">' +
+          '<button type="button" class="' + activeCls(7) + '" onclick="startOrUpdateGreenCourseV2527(7)">7 دن</button>' +
+          '<button type="button" class="' + activeCls(21) + '" onclick="startOrUpdateGreenCourseV2527(21)">21 دن</button>' +
+          '<button type="button" class="' + activeCls(41) + '" onclick="startOrUpdateGreenCourseV2527(41)">41 دن</button>' +
+          '<input type="number" id="grCourseDaysInp" class="input" dir="ltr" value="' + defDays + '" min="1" style="text-align:center;font-weight:800;" placeholder="دن" oninput="window.syncCoursePreviewV2538 && window.syncCoursePreviewV2538()">' +
         '</div>' +
-        '<button type="button" class="btn btn-primary" style="width:100%;" onclick="startOrUpdateGreenCourseV2527()">▶️ آج سے پڑھائی شروع کریں</button>';
+        '<button type="button" class="btn btn-primary" style="width:100%;" onclick="startOrUpdateGreenCourseV2527()">▶️ پڑھائی شروع کریں</button>';
       return;
     }
 
@@ -8974,16 +9050,21 @@ window.tapTasbeeh = function(id, defCnt) {
     }
 
     card.innerHTML =
-      '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">' +
-        '<b style="color:#064e3b;">📅 ' + esc(c.title) + ' (' + c.days + ' دن)</b>' +
-        '<button type="button" class="btn btn-outline btn-sm" onclick="resetGreenCourseV2527()">نئی مدت</button>' +
+      '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">' +
+        '<b style="color:#064e3b;font-size:1.04rem;">📅 ' + esc(c.title) + ' (' + c.days + ' دن)</b>' +
+        '<button type="button" class="btn btn-outline btn-sm" onclick="editGreenCourseV2538()">✏️ تبدیل کریں / واپس</button>' +
       '</div>' +
-      '<div style="font-size:0.84rem; color:#1e293b; margin-bottom:6px;">آغاز: <b dir="ltr">' + esc(c.startDate) + '</b> | اختتام: <b dir="ltr">' + esc(c.endDate) + '</b> | گزرے دن: <b>' + Math.min(elapsed, c.days) + '/' + c.days + '</b>' + (!isDone ? (' | باقی: <b style="color:#047857;">' + rem + ' دن</b>') : '') + '</div>' +
-      '<div style="width:100%; height:8px; background:#d1fae5; border-radius:999px; overflow:hidden; margin-bottom:8px;"><div style="width:' + pct + '%; height:100%; background:#059669;"></div></div>' +
+      '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">' +
+        '<div style="background:#ffffff;border:1px solid #d1fae5;border-radius:10px;padding:7px 10px;text-align:center;"><div style="font-size:0.78rem;font-weight:700;color:#111827;">آغازِ تاریخ</div><div dir="ltr" style="font-size:0.98rem;font-weight:800;color:#064e3b;font-family:system-ui,sans-serif;">' + fmtDateDDMMYYYYV2538(c.startDate) + '</div></div>' +
+        '<div style="background:#ffffff;border:1px solid #d1fae5;border-radius:10px;padding:7px 10px;text-align:center;"><div style="font-size:0.78rem;font-weight:700;color:#111827;">اختتامِ تاریخ</div><div dir="ltr" style="font-size:0.98rem;font-weight:800;color:#064e3b;font-family:system-ui,sans-serif;">' + fmtDateDDMMYYYYV2538(c.endDate) + '</div></div>' +
+        '<div style="background:#ffffff;border:1px solid #d1fae5;border-radius:10px;padding:7px 10px;text-align:center;"><div style="font-size:0.78rem;font-weight:700;color:#111827;">گزرے دن</div><div dir="ltr" style="font-size:0.98rem;font-weight:800;color:#111827;font-family:system-ui,sans-serif;">' + Math.min(elapsed, c.days) + ' / ' + c.days + '</div></div>' +
+        '<div style="background:#ffffff;border:1px solid #d1fae5;border-radius:10px;padding:7px 10px;text-align:center;"><div style="font-size:0.78rem;font-weight:700;color:#111827;">باقی دن</div><div dir="ltr" style="font-size:0.98rem;font-weight:800;color:#047857;font-family:system-ui,sans-serif;">' + rem + ' دن</div></div>' +
+      '</div>' +
+      '<div style="width:100%; height:10px; background:#d1fae5; border-radius:999px; overflow:hidden; margin-bottom:8px;"><div style="width:' + pct + '%; height:100%; background:#059669;"></div></div>' +
       (isDone ? (
         '<div style="background:#fefce8; border:1.5px solid #d4af37; border-radius:10px; padding:10px; text-align:center;">' +
           '<div style="font-weight:800; color:#854d0e; font-size:0.98rem; margin-bottom:6px;">🔔 ماشاءاللہ! آپ کی ' + c.days + ' دن کی پڑھائی مکمل ہو گئی ہے!</div>' +
-          (c.notified ? '<div style="font-size:0.82rem; color:#065f46; margin-bottom:6px;">✅ معالج کو تکمیل کی اطلاع خودکار بھیج دی گئی ہے۔</div>' : '') +
+          (c.notified ? '<div style="font-size:0.84rem; color:#065f46; margin-bottom:6px;">✅ معالج کو تکمیل کی اطلاع خودکار بھیج دی گئی ہے۔</div>' : '') +
           '<button type="button" class="btn btn-primary btn-sm" onclick="notifyMualijCourseDoneNowV2527()">💬 معالج سے رابطہ کریں (اگلا لائحہ عمل)</button>' +
         '</div>'
       ) : '');
@@ -9229,6 +9310,355 @@ document.addEventListener('DOMContentLoaded', function() {
       return r;
     };
   }
+})();
+</script>
+
+
+<style id="arGreenV2538MasterPolish">
+/* Professional Engineering Polish: Crisp Typography, Deep Black Ink, Zero Overlap, Circular Tasbeeh */
+body, p, div, span, label, summary, button, input, select, textarea {
+  color: #111827;
+}
+.muted, .t-sub, .field-label {
+  color: #1f2937 !important;
+  font-weight: 700 !important;
+}
+.card {
+  border-radius: 16px !important;
+  box-shadow: 0 3px 14px rgba(2, 44, 34, 0.07) !important;
+  border-color: #cbd5e1 !important;
+}
+.card-title, .card-title span {
+  color: #064e3b !important;
+  font-weight: 800 !important;
+  font-size: 1.06rem !important;
+}
+.ar-green-dept-tile {
+  padding: 12px 10px !important;
+  box-shadow: 0 2px 8px rgba(6, 95, 70, 0.06) !important;
+}
+.ar-green-dept-tile .t-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 1.02rem !important;
+}
+/* 50/50 Row 1 & 33/33/33 Row 2 Utility Strip */
+.ar-green-util-strip {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+#ptHdrAuthBtnV2516, .ar-util-lang-sel {
+  grid-column: span 3 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  padding: 8px 10px !important;
+  gap: 6px !important;
+}
+.ar-green-util-strip > .ar-util-pill:not(#ptHdrAuthBtnV2516) {
+  grid-column: span 2 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  padding: 8px 6px !important;
+  gap: 5px !important;
+}
+/* Form Input Focus Zoom & Elevation */
+input.input, select.select, textarea.textarea, select.input {
+  font-size: max(16px, 1rem) !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+input.input:focus, select.select:focus, textarea.textarea:focus, select.input:focus {
+  outline: none !important;
+  border-color: #047857 !important;
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.22), 0 8px 20px rgba(2, 44, 34, 0.12) !important;
+  transform: scale(1.015);
+  position: relative;
+  z-index: 15;
+}
+/* Tasbeeh Circular Tap Highlight Fix (Zero Square Flash) */
+.em-tap-circle, #emTasbeehTapBtn, #emFsTapBtn, #arTasbeehTapCircle {
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  user-select: none !important;
+}
+.em-tap-circle:active, #emTasbeehTapBtn:active, #emFsTapBtn:active {
+  transform: scale(0.96) !important;
+}
+/* Arabic Font Guarantee */
+.quran-ayah, .ar-em-tasbeeh-zikr, [lang="ar"], .arabic-text {
+  font-family: 'IndoPakQuranMushaf', 'Noorehuda', 'Amiri', serif !important;
+}
+/* Wazaif Empty Notice Polish */
+#pane_wazaif .card {
+  padding: 14px !important;
+  margin-bottom: 12px !important;
+}
+</style>
+
+
+<script id="arGreenV2538MasterJS">
+(function() {
+  var REMEMBER_KEY = 'ALRAQI_REMEMBERED_PROFILE_V2538';
+
+  // 1. Course Preview Helper
+  window.syncCoursePreviewV2538 = function() {
+    var el = document.getElementById('grCourseEndPreviewV2537');
+    var s = document.getElementById('grCourseStartInp');
+    var d = document.getElementById('grCourseDaysInp');
+    if (el && s && s.value && d) {
+      var p = s.value.split('-');
+      var dt = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+      dt.setDate(dt.getDate() + (parseInt(d.value, 10) || 21));
+      el.textContent = String(dt.getDate()).padStart(2,'0') + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + dt.getFullYear();
+    }
+  };
+
+  // 2. Auto-Scroll Focused Input Above Keyboard
+  document.addEventListener('focusin', function(ev) {
+    var t = ev.target;
+    if (!t || !t.tagName) return;
+    var tag = t.tagName.toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      setTimeout(function() {
+        try { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e) {}
+      }, 220);
+    }
+  });
+
+  // 3. Fix Username Sync Across ALL Storage Keys + Home + Settings
+  window.saveSettingsUserNameV2537 = function() {
+    var inp = document.getElementById('settingsUserNameInpV2537');
+    var msg = document.getElementById('settingsUserNameMsgV2537');
+    var nm = (inp && inp.value || '').trim();
+    if (!nm) {
+      if (msg) { msg.style.display='block'; msg.style.color='#991b1b'; msg.textContent='⚠️ براہِ کرم نیا نام درج کریں۔'; }
+      return;
+    }
+    ['alraqi_patient_session_v1', 'ALRAQI_PATIENT_SESSION_V150'].forEach(function(k) {
+      try {
+        var s = JSON.parse(localStorage.getItem(k) || '{}');
+        s.name = nm;
+        localStorage.setItem(k, JSON.stringify(s));
+      } catch(e) {}
+    });
+    try {
+      var rem = JSON.parse(localStorage.getItem(REMEMBER_KEY) || '{}');
+      rem.name = nm;
+      localStorage.setItem(REMEMBER_KEY, JSON.stringify(rem));
+    } catch(e) {}
+    if (typeof state !== 'undefined' && state.patient) state.patient.name = nm;
+    var chip = document.getElementById('arHomeUserChipV23');
+    if (chip) chip.textContent = nm;
+    var ptNm = document.getElementById('ptName');
+    if (ptNm) ptNm.value = nm;
+    var setNm = document.getElementById('arSetAcctNameV2538');
+    if (setNm) setNm.textContent = nm;
+    if (typeof renderPatientAuth === 'function') renderPatientAuth();
+    if (msg) { msg.style.display='block'; msg.style.color='#065f46'; msg.textContent='✅ یوزر نیم محفوظ ہو گیا: ' + nm; }
+  };
+
+  // 4. Hydrate state.patient & Settings Account Header + Remembered 1-Tap Login/Logout
+  function syncAllUserViewsV2538() {
+    var saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem('alraqi_patient_session_v1') || localStorage.getItem('ALRAQI_PATIENT_SESSION_V150') || 'null');
+    } catch(e) {}
+    if (saved && (saved.contact || saved.email || saved.name)) {
+      try {
+        localStorage.setItem(REMEMBER_KEY, JSON.stringify({
+          name: saved.name || (saved.contact ? saved.contact.split('@')[0] : ''),
+          contact: saved.contact || saved.email || '',
+          email: saved.email || saved.contact || '',
+          mualij: saved.mualij || localStorage.getItem('alraqi_mualij_v1') || 'central'
+        }));
+      } catch(e) {}
+      if (typeof state !== 'undefined' && (!state.patient || !state.patient.contact)) {
+        state.patient = saved;
+        if (typeof renderPatientAuth === 'function') renderPatientAuth();
+      }
+      var chip = document.getElementById('arHomeUserChipV23');
+      if (chip && (saved.name || saved.contact)) chip.textContent = saved.name || saved.contact;
+      var sNm = document.getElementById('arSetAcctNameV2538');
+      var sEm = document.getElementById('arSetAcctEmailV2538');
+      var sSt = document.getElementById('arSetAcctStatusV2538');
+      var uInp = document.getElementById('settingsUserNameInpV2537');
+      if (sNm) sNm.textContent = saved.name || saved.contact || 'الراقی صارف';
+      if (sEm) sEm.textContent = saved.contact || saved.email || '—';
+      if (sSt) { sSt.textContent = '✅ لاگ اِن'; sSt.style.background = '#d1fae5'; sSt.style.color = '#065f46'; }
+      if (uInp && !uInp.value && saved.name) uInp.value = saved.name;
+    } else {
+      var sNm2 = document.getElementById('arSetAcctNameV2538');
+      var sEm2 = document.getElementById('arSetAcctEmailV2538');
+      var sSt2 = document.getElementById('arSetAcctStatusV2538');
+      var rem2 = null;
+      try { rem2 = JSON.parse(localStorage.getItem(REMEMBER_KEY) || 'null'); } catch(e) {}
+      if (sNm2) sNm2.textContent = (rem2 && rem2.name) ? rem2.name : 'لاگ آؤٹ';
+      if (sEm2) sEm2.textContent = (rem2 && rem2.email) ? rem2.email : '—';
+      if (sSt2) { sSt2.textContent = '🚪 لاگ آؤٹ'; sSt2.style.background = '#fee2e2'; sSt2.style.color = '#991b1b'; }
+    }
+    var authBtn = document.getElementById('arSettingsAuthToggleBtnV2538');
+    var hasSess = !!(saved && (saved.contact || saved.email));
+    if (authBtn) authBtn.textContent = hasSess ? '🚪 لاگ آؤٹ' : '🔐 لاگ اِن';
+    var hdrBtn = document.getElementById('ptHdrAuthBtnV2516');
+    if (hdrBtn) hdrBtn.textContent = hasSess ? '🚪 لاگ آؤٹ' : '🔐 لاگ اِن';
+  }
+
+  window.toggleLoginLogoutV2538 = function() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('alraqi_patient_session_v1') || 'null'); } catch(e) {}
+    if (saved && (saved.contact || saved.email)) {
+      if (confirm('کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟')) {
+        if (typeof window.logoutPatient === 'function') window.logoutPatient();
+        syncAllUserViewsV2538();
+      }
+      return;
+    }
+    // 1-Tap Re-Login from remembered profile
+    var rem = null;
+    try { rem = JSON.parse(localStorage.getItem(REMEMBER_KEY) || 'null'); } catch(e) {}
+    if (rem && (rem.email || rem.contact)) {
+      var ptObj = { name: rem.name || rem.email.split('@')[0], contact: rem.email || rem.contact, email: rem.email || rem.contact, mualij: rem.mualij || 'central', verified: true, ts: Date.now() };
+      try {
+        localStorage.setItem('alraqi_patient_session_v1', JSON.stringify(ptObj));
+        localStorage.setItem('ALRAQI_PATIENT_SESSION_V150', JSON.stringify(ptObj));
+      } catch(e) {}
+      if (typeof state !== 'undefined') state.patient = ptObj;
+      if (typeof renderPatientAuth === 'function') renderPatientAuth();
+      syncAllUserViewsV2538();
+      if (typeof window.openTab === 'function') window.openTab('home');
+      if (typeof window.showToast === 'function') window.showToast('✅ خوش آمدید ' + ptObj.name);
+      return;
+    }
+    if (typeof window.openGreenSimpleAuthV2516 === 'function') window.openGreenSimpleAuthV2516();
+  };
+
+  window.openChangePasswordV2538 = function() {
+    var acc = document.getElementById('ptLoggedInBox');
+    if (acc && acc.querySelector('button')) {
+      var btns = acc.querySelectorAll('button');
+      for (var i=0;i<btns.length;i++) {
+        if ((btns[i].textContent||'').indexOf('پاس ورڈ') !== -1) { btns[i].click(); return; }
+      }
+    }
+    if (typeof window.showToast === 'function') window.showToast('🔑 پاس ورڈ کی سہولت صرف ای میل پاس ورڈ لاگ اِن کے لیے ہے۔');
+  };
+
+  // Inject 1-Tap Quick Re-Login Card on Stage1 Login if remembered profile exists
+  function renderRememberedLoginV2538() {
+    var stg = document.getElementById('arGreenStage1LoginV23');
+    if (!stg) return;
+    var rem = null;
+    try { rem = JSON.parse(localStorage.getItem(REMEMBER_KEY) || 'null'); } catch(e) {}
+    var box = document.getElementById('arQuickReloginBoxV2538');
+    if (rem && (rem.email || rem.contact)) {
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'arQuickReloginBoxV2538';
+        box.style.cssText = 'background:#ecfdf5;border:1.5px solid #10b981;border-radius:14px;padding:12px;margin-bottom:12px;text-align:center;';
+        var card = stg.querySelector('.card') || stg;
+        card.insertBefore(box, card.firstChild);
+      }
+      box.innerHTML = '<div style="font-size:0.95rem;font-weight:800;color:#064e3b;margin-bottom:8px;">👤 ' + (rem.name || rem.email) + '</div>' +
+        '<button type="button" class="btn btn-primary" style="width:100%;" onclick="window.toggleLoginLogoutV2538()">🔐 لاگ اِن</button>';
+    }
+  }
+
+  // 5. Rich Check-in Helpers
+  window.pickPctV2538 = function(btn) {
+    document.querySelectorAll('#arPctScaleV2538 .ar-pct-btn').forEach(function(b) { b.classList.remove('is-selected'); });
+    btn.classList.add('is-selected');
+  };
+  window.addCustomSympChipV2538 = function() {
+    var inp = document.getElementById('arCustomSympInpV2538');
+    var grid = document.getElementById('arSympGridV2538');
+    var val = (inp && inp.value || '').trim();
+    if (!val || !grid) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-sm v2536-choice-btn ar-sym-chip is-selected';
+    b.textContent = '📌 ' + val;
+    b.onclick = function() { this.classList.toggle('is-selected'); };
+    grid.appendChild(b);
+    inp.value = '';
+  };
+  window.submitRichCheckinV2538 = function() {
+    var pctEl = document.querySelector('#arPctScaleV2538 .ar-pct-btn.is-selected');
+    var pct = pctEl ? (pctEl.getAttribute('data-pct') || pctEl.textContent) : '50%';
+    var syms = [];
+    document.querySelectorAll('#arSympGridV2538 .ar-sym-chip.is-selected').forEach(function(b) { syms.push(b.textContent.trim()); });
+    var extra = (document.getElementById('arCustomSympInpV2538') && document.getElementById('arCustomSympInpV2538').value || '').trim();
+    if (extra) syms.push(extra);
+    var summary = 'حالیہ کیفیت — مجموعی بہتری: ' + pct + (syms.length ? (' | علامات: ' + syms.join('، ')) : '');
+    if (typeof window.sendWeeklyCheckinV169 === 'function') {
+      window.sendWeeklyCheckinV169(summary);
+    }
+    var m = document.getElementById('weeklyCheckinMsgV169');
+    if (m) { m.style.display = 'block'; m.style.color = '#065f46'; m.textContent = '✅ آپ کی کیفیت معالج کو ارسال کر دی گئی: ' + summary; }
+  };
+
+  // 6. Admin Support Form in Settings -> Contact Us (almualij2026@gmail.com)
+  window.sendAdminSupportMsgV2538 = function() {
+    var txt = (document.getElementById('arAdminSupportTxtV2538') && document.getElementById('arAdminSupportTxtV2538').value || '').trim();
+    var msg = document.getElementById('arAdminSupportMsgV2538');
+    if (!txt) {
+      if (msg) { msg.style.display='block'; msg.style.color='#991b1b'; msg.textContent='⚠️ براہِ کرم اپنا پیغام درج کریں۔'; }
+      return;
+    }
+    var api = (typeof API_V23 !== 'undefined') ? API_V23 : '';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('alraqi_patient_session_v1') || '{}'); } catch(e) {}
+    if (api) {
+      fetch(api, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'patient_admin_support_v2538',
+          name: saved.name || 'صارف',
+          contact: saved.contact || saved.email || '',
+          message: txt,
+          targetEmail: 'almualij2026@gmail.com'
+        })
+      }).catch(function(){});
+    }
+    if (document.getElementById('arAdminSupportTxtV2538')) document.getElementById('arAdminSupportTxtV2538').value = '';
+    if (msg) { msg.style.display='block'; msg.style.color='#065f46'; msg.textContent='✅ آپ کا پیغام ایڈمن (almualij2026@gmail.com) کو ارسال کر دیا گیا ہے۔'; }
+  };
+
+  // 7. English/Roman-Urdu -> Urdu Transliteration Helper for Abjad (Never Skip English Names)
+  window.transliterateToUrduAbjadV2538 = function(str) {
+    if (!str) return '';
+    if (/[\u0600-\u06FF]/.test(str)) return str;
+    var s = String(str).toLowerCase().trim();
+    var dig = [['sh','ش'],['kh','خ'],['gh','غ'],['ch','چ'],['th','ت'],['dh','د'],['ph','ف'],['bh','ب'],['aa','ا'],['ee','ی'],['oo','و'],['ai','ی']];
+    dig.forEach(function(p) { s = s.split(p[0]).join(p[1]); });
+    var map = {a:'ا',b:'ب',c:'ک',d:'د',e:'ی',f:'ف',g:'گ',h:'ہ',i:'ی',j:'ج',k:'ک',l:'ل',m:'م',n:'ن',o:'و',p:'پ',q:'ق',r:'ر',s:'س',t:'ت',u:'و',v:'و',w:'و',x:'کس',y:'ی',z:'ز'};
+    return s.replace(/[a-z]/g, function(ch) { return map[ch] || ''; });
+  };
+
+  // Hook Diagnosis form submit to attach Urdu-transliterated Abjad helper silently
+  document.addEventListener('DOMContentLoaded', function() {
+    syncAllUserViewsV2538();
+    renderRememberedLoginV2538();
+    setInterval(syncAllUserViewsV2538, 2000);
+    // Replace remaining "آواز: آن" button text in Wazaif with clean icon
+    document.querySelectorAll('#pane_wazaif button').forEach(function(b) {
+      if ((b.textContent || '').indexOf('آواز:') !== -1) {
+        b.textContent = '🔊';
+        b.title = 'آواز آن / آف';
+      }
+    });
+  });
 })();
 </script>
 

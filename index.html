@@ -48,7 +48,7 @@
     * { box-sizing: border-box; }
     body, html {
       margin: 0; padding: 0; width: 100%;
-      font-family: 'Noto Nastaliq Urdu', serif;
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
       color: var(--slate-800);
       background-color: var(--bg-page);
       overflow-x: hidden;
@@ -2255,6 +2255,87 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .ar-zikr-pills-v2531 { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
   .ar-zikr-pill-v2531 { padding: 4px 10px; border-radius: 999px; border: 1px solid #a7f3d0; background: #ecfdf5; color: #065f46; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
 </style>
+
+<style id="arGreenV2532FixesCSS">
+  body { transition: none !important; opacity: 1 !important; }
+  html[lang="ur"] body, html[lang="ur"] button, html[lang="ur"] input, html[lang="ur"] select, html[lang="ur"] textarea,
+  body, button, input, select, textarea {
+    font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .ar-arabic-text, .arabic-text, .ar-em-tasbeeh-zikr, #emTasbeehZikrTxt, #emFsZikrTxt,
+  .en-time, [dir="ltr"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], input[type="time"],
+  #emFsCountTxt, #emFsClockTxt, #emFsTimerTxt, #emTasbeehCountTxt {
+    font-family: 'IndoPakQuranMushaf', 'Amiri', 'Noto Naskh Arabic', system-ui, -apple-system, sans-serif !important;
+  }
+  /* Remove yellow borders around logo ring & menu button */
+  body.ar-on-home #arGreenRoyalHdrV21 .ar-green-logo-ring {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  #arGreenMenuBtnV2523 {
+    background: transparent !important;
+    border: none !important;
+    color: #fde047 !important;
+    font-size: 1.38rem !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  }
+  /* Seamless, unclipped subpage headers */
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 .ar-hdr-corner-filigree { display: none !important; }
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 {
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+  }
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 .header-inner,
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 .brand-area,
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 .brand-text {
+    padding-inline: 4px !important;
+    overflow: visible !important;
+  }
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrSubV21 {
+    overflow: visible !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+  }
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrSubV21 img.ar-calli-inline-v2519 {
+    height: 22px !important;
+    width: auto !important;
+    flex-shrink: 0 !important;
+  }
+  /* Hide duplicate Mualij pill in header & hide global offline/closure banners outside Home */
+  #arGreenHdrMualijPillV2529 { display: none !important; }
+  body:not(.ar-on-home) #todayClosureBanner,
+  body:not(.ar-on-home) #ptLiveClinicStatusV179 { display: none !important; }
+  #alraqiGlobalFooterV165 { display: none !important; }
+  /* Tasbeeh Muraqaba pure black & crisp zikr label */
+  #arEmeraldTasbeehFsV23.ar-muraqaba-black {
+    background: #000000 !important;
+    background-image: none !important;
+  }
+  #arEmeraldTasbeehFsV23.ar-muraqaba-black #emFsZikrTxt,
+  #arEmeraldTasbeehFsV23.ar-muraqaba-black #emFsHintTxt {
+    opacity: 0.72 !important;
+  }
+  #emTasbeehZikrTxt {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(247, 220, 141, 0.32);
+    border-radius: 12px;
+    padding: 6px 16px;
+    display: inline-block;
+    max-width: 96%;
+  }
+  .ar-green-util-strip {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+</style>
 </head>
 <body>
 <div id="autoUpdateBanner" class="update-banner no-print">✨ نئی اپ ڈیٹ دستیاب ہو چکی ہے — تازہ ورژن لوڈ کیا جا رہا ہے...</div>
@@ -2269,9 +2350,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           </div>
           <div id="arGreenMenuDropV2523" class="ar-green-menu-drop-v2523" style="display:none;">
             <button type="button" onclick="window.closeGreenHeaderMenuV2523(); openTab('home')">🏠 ہوم</button>
+            <button type="button" onclick="window.closeGreenHeaderMenuV2523(); openTab('help')">⚙️ ترتیبات</button>
             <button type="button" onclick="window.closeGreenHeaderMenuV2523(); if(navigator.share) navigator.share({title:document.title,url:location.href}).catch(function(){});">📤 ایپ شیئر کریں</button>
             <button type="button" onclick="window.closeGreenHeaderMenuV2523(); openTab('chat')">💬 معالج سے رابطہ</button>
-            <button type="button" class="ar-menu-danger" onclick="window.closeGreenHeaderMenuV2523(); if(window.logoutPatient) logoutPatient();">🚪 سائن آؤٹ</button>
+            <button type="button" class="ar-menu-danger" onclick="window.closeGreenHeaderMenuV2523(); if(window.logoutPatient) logoutPatient();">🚪 لاگ آؤٹ</button>
           </div>
         </div>
         <div class="ar-hdr-left-slot" style="display:flex; align-items:center; gap:6px;">
@@ -2322,15 +2404,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         <p class="muted" style="text-align:center;margin:0 0 12px;font-size:0.92rem;">
           آگے بڑھنے کے لیے صرف اپنا جی میل درج کریں۔ اگر کسی معالج کا کوڈ موجود ہو تو لکھ دیں، ورنہ خالی چھوڑ دیں۔
         </p>
-        <div style="margin-bottom:10px;">
-          <label class="field-label" for="arStage1EmailV23">جی میل ایڈریس (لازمی)</label>
-          <input type="email" id="arStage1EmailV23" class="input" dir="ltr" placeholder="example@gmail.com" autocomplete="email" />
-        </div>
-        <div style="margin-bottom:12px;">
-          <label class="field-label" for="arStage1CodeV23">معالج کوڈ (اختیاری — نہ ہو تو خالی چھوڑ دیں)</label>
-          <input type="text" id="arStage1CodeV23" class="input" dir="ltr" placeholder="مثلاً: AL-RAQI (یا خالی چھوڑیں)" autocomplete="off" />
-        </div>
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.submitGreenStage1LoginV23 && window.submitGreenStage1LoginV23()">داخل ہوں</button>
+        <form onsubmit="event.preventDefault(); window.submitGreenStage1LoginV23 && window.submitGreenStage1LoginV23();" autocomplete="on">
+          <div style="margin-bottom:10px;">
+            <label class="field-label" for="arStage1EmailV23">جی میل ایڈریس (لازمی)</label>
+            <input type="email" id="arStage1EmailV23" name="email" class="input" dir="ltr" placeholder="example@gmail.com" autocomplete="email" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="field-label" for="arStage1CodeV23">معالج کوڈ (اختیاری — نہ ہو تو خالی چھوڑ دیں)</label>
+            <input type="text" id="arStage1CodeV23" name="mualij_code" class="input" dir="ltr" placeholder="مثلاً: AL-RAQI (یا خالی چھوڑیں)" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">لاگ اِن کریں</button>
+        </form>
         <div id="arStage1MsgV23" class="status-box" style="margin-top:8px;"></div>
       </div>
     </section>
@@ -2342,12 +2426,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <span id="arHomeUserChipV23" style="font-size:0.8em;color:#047857;">الراقی شفاء</span>
         </div>
         <!-- P15: Always-Visible Linked Mualij Status Card -->
-        <div id="arGreenLinkedMualijCardV25" style="margin-bottom:10px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #10b981;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div style="font-size:0.88rem;color:#064e3b;line-height:1.6;">
-            <b>🩺 میرا منسلک معالج:</b> <span id="arLinkedMualijNameV25">الراقی</span>
-            <span style="margin-right:6px;background:#065f46;color:#fef08a;padding:1px 8px;border-radius:999px;font-size:0.78rem;font-weight:700;" dir="ltr" id="arLinkedMualijCodeV25">الراقی</span>
+        <div id="arGreenLinkedMualijCardV25" style="margin-bottom:10px;padding:8px 11px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #10b981;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div style="font-size:0.85rem;color:#064e3b;line-height:1.5;display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <b>🩺 معالج:</b> <span id="arLinkedMualijNameV25">الراقی</span>
+            <span style="background:#065f46;color:#fef08a;padding:1px 8px;border-radius:999px;font-size:0.75rem;font-weight:700;" dir="ltr" id="arLinkedMualijCodeV25">الراقی</span>
+            <span id="arHomeClinicHoursBadgeV2532" style="background:#ffffff;color:#065f46;border:1px solid #a7f3d0;padding:1px 8px;border-radius:999px;font-size:0.74rem;font-weight:700;" dir="ltr">10:00 AM – 6:00 PM</span>
           </div>
-          <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;min-height:30px;" onclick="openTab('help')">تبدیل / منسلک کریں</button>
+          <button type="button" class="btn btn-outline" style="padding:3px 9px;font-size:0.76rem;min-height:28px;" onclick="openTab('help')">تبدیل</button>
         </div>
         <div id="arHomeCourseStripV2531" onclick="openTab('wazaif')"><span id="arHomeCourseStripTxtV2531">📖 آج کا وظیفہ</span><span style="font-size:0.78rem;color:#065f46;">کھولیں ◀</span></div>
         <div class="ar-green-dept-grid" id="arGreenHomeGridV21">
@@ -2387,18 +2472,40 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             <span class="t-title">ملاقات کا وقت</span>
             <span class="t-sub">علاج گاہ یا آن لائن</span>
           </button>
-          <button type="button" class="ar-green-dept-tile" onclick="openTab('help')">
-            <span class="t-ico">⚙️</span>
-            <span class="t-title">علاج گاہ و ترتیبات</span>
-            <span class="t-sub">کوڈ، اطلاعات، رابطہ</span>
+          <button type="button" class="ar-green-dept-tile" onclick="window.openPatientGuideModalV171 && window.openPatientGuideModalV171()">
+            <span class="t-ico">📘</span>
+            <span class="t-title">رہنمائیِ ایپ</span>
+            <span class="t-sub">استعمال کا مکمل طریقہ</span>
           </button>
         </div>
         <div class="ar-green-util-strip">
+          <button type="button" class="ar-util-pill" onclick="var s1=document.getElementById('arGreenStage1LoginV23');if(s1){document.querySelectorAll('.section-pane').forEach(function(p){p.classList.remove('active');p.style.display='none';});s1.classList.add('active');s1.style.display='block';}else{openTab('help');}">🔐 لاگ اِن</button>
           <select id="alraqiLangSelectV22" class="ar-util-lang-sel" aria-label="زبان منتخب کریں">
-            <option value="ur">🌐 اردو</option>
-            <option value="ar">🇸🇦 العربية</option>
+            <option value="ur">🌐 اردو (پاکستان)</option>
+            <option value="ar">🇸🇦 العربية (عربی)</option>
             <option value="en-GB">🇬🇧 English (UK)</option>
             <option value="en-US">🇺🇸 English (US)</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="bn">🇧🇩 বাংলা (Bengali)</option>
+            <option value="pa">🇵🇰 پنجابی (Punjabi)</option>
+            <option value="ps">🇦🇫 پښتو (Pashto)</option>
+            <option value="fa">🇮🇷 فارسی (Persian)</option>
+            <option value="tr">🇹🇷 Türkçe (Turkish)</option>
+            <option value="id">🇮🇩 Bahasa Indonesia</option>
+            <option value="ms">🇲🇾 Bahasa Melayu</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="zh-CN">🇨🇳 中文 (Chinese)</option>
+            <option value="ja">🇯🇵 日本語 (Japanese)</option>
+            <option value="ko">🇰🇷 한국어 (Korean)</option>
+            <option value="sw">🇰🇪 Kiswahili</option>
+            <option value="so">🇸🇴 Soomaali</option>
+            <option value="nl">🇳🇱 Nederlands</option>
+            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
           </select>
           <button type="button" class="ar-util-pill" onclick="manualCheckUpdate(true)">🔄 تازہ کریں</button>
           <button type="button" class="ar-util-pill" onclick="triggerPatientInstall()">📲 انسٹال</button>
@@ -2646,7 +2753,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           </div>
         </div>
 <details style="margin:8px 0 10px;border:1.5px dashed #a7f3d0;border-radius:12px;padding:7px 10px;background:#f8fafc;">
-          <summary style="cursor:pointer;font-weight:800;color:#065f46;font-size:0.86rem;">🎙️ صوتی ریکارڈنگ / وائس نوٹ شامل کریں (اختیاری)</summary>
+          <summary style="cursor:pointer;font-weight:800;color:#065f46;font-size:0.86rem;">🎙️ وائس میسج / وائس نوٹ شامل کریں (اختیاری)</summary>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
             <button type="button" class="btn btn-soft" style="width:100%; min-height:42px; line-height:1.5;" onclick="window.toggleDiagVoiceV23 && window.toggleDiagVoiceV23()" id="diagVoiceBtnV23">🎙️ بول کر لکھوائیں</button>
             <label class="btn btn-soft" style="width:100%; min-height:42px; line-height:1.5; cursor:pointer; text-align:center; display:flex; align-items:center; justify-content:center;">📎 وائس نوٹ منسلک کریں<input type="file" id="diagAudioFileV2516" accept="audio/*" style="display:none;" onchange="onGreenDiagAudioPickedV2516(this)"></label>
@@ -2684,16 +2791,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <span>💬 معالج سے براہِ راست تحریری و صوتی رابطہ</span>
           <button type="button" class="btn btn-soft btn-sm" onclick="loadPatientThread()">🔄 تازہ کریں</button>
         </div>
-        <p class="muted" style="margin:0 0 10px;">یہاں سے آپ اپنے معالج کو براہِ راست تحریری یا صوتی پیغام ارسال کر سکتے ہیں اور ان کے تمام جوابات ایک جگہ دیکھ سکتے ہیں۔</p>
+        <p class="muted" style="margin:0 0 10px;">یہاں سے آپ اپنے معالج کو براہِ راست تحریری یا وائس میسج ارسال کر سکتے ہیں اور ان کے تمام جوابات ایک جگہ دیکھ سکتے ہیں۔</p>
         <textarea id="ptChatText" class="textarea" maxlength="1000" placeholder="اپنے معالج کے لیے پیغام یہاں لکھیں..."></textarea>
         <div id="chatVoicePreviewWrap" style="display:none;margin-top:10px;" class="info-chip">
-          <div style="margin-bottom:6px;">🎙️ <strong>صوتی پیغام تیار ہے:</strong></div>
+          <div style="margin-bottom:6px;">🎙️ <strong>وائس میسج تیار ہے:</strong></div>
           <audio id="chatVoicePreviewAudio" controls style="width:100%;"></audio>
-          <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="clearRecordedVoice('chat')">🗑️ صوتی پیغام ہٹائیں</button>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="clearRecordedVoice('chat')">🗑️ وائس میسج ہٹائیں</button>
         </div>
         <div class="btn-grid">
-          <button type="button" id="ptChatRecBtn" class="btn btn-outline" onclick="toggleAudioRecord('chat')">🎙️ صوتی پیغام ریکارڈ کریں</button>
-          <button type="button" id="ptChatVoiceBtn" class="btn btn-soft" onclick="toggleChatVoiceV159()">🗣️ بول کر لکھوائیں</button>
+          <button type="button" id="ptChatRecBtn" class="btn btn-outline" onclick="toggleAudioRecord('chat')">🎙️ وائس میسج ریکارڈ کریں</button>
+          <label for="ptChatAudioFile" class="btn btn-soft" style="cursor:pointer;margin:0;">📎 وائس میسج / آڈیو اپ لوڈ کریں</label>
+          <input type="file" id="ptChatAudioFile" accept="audio/*,.oga,.ogg,.opus,.m4a,.mp3,.wav,.aac,.webm,.amr,.3gp,.mp4,.flac" style="display:none;" onchange="handleAudioFileUploadV163(this, 'chat')" />
           <button type="button" class="btn btn-primary" onclick="submitInAppChat()">📨 پیغام ارسال کریں</button>
         </div>
         <div id="ptChatMsg" class="status-box"></div>
@@ -2768,23 +2876,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           </div>
           </div>
         </details>
-        <label class="field-label" for="ptDreamText">تفصیل تحریر کریں یا بول کر لکھوائیں</label>
+        <label class="field-label" for="ptDreamText">خواب یا علامات کی تفصیل تحریر کریں</label>
         <textarea id="ptDreamText" class="textarea" maxlength="2000" placeholder="یہاں اپنا خواب یا علامات اردو میں بیان کریں..."></textarea>
-        <div style="margin:8px 0;padding:10px;background:#f0fdf4;border:1.5px dashed #34d399;border-radius:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:0.86em;font-weight:700;color:#065f46;">📎 اگر خواب آڈیو میں ہے تو یہاں اپ لوڈ کریں</span>
-            <label for="ptDreamAudioFile" class="btn btn-soft btn-sm" style="cursor:pointer;margin:0;padding:5px 12px;min-height:34px;">📎 صوتی ریکارڈنگ منسلک کریں</label>
-            <input type="file" id="ptDreamAudioFile" accept="audio/*,.oga,.ogg,.opus,.m4a,.mp3,.wav,.aac,.webm,.amr,.3gp,.mp4,.flac" style="display:none;" onchange="handleAudioFileUploadV163(this, 'dream')" />
-          </div>
-          <div id="dreamAudioPreviewWrap" style="display:none;margin-top:8px;">
+        <div style="margin:8px 0;padding:8px 10px;background:#f0fdf4;border:1.5px dashed #34d399;border-radius:12px;">
+          <div id="dreamAudioPreviewWrap" style="display:none;margin-bottom:6px;">
             <div id="dreamAudioFileName" style="font-size:0.82em;font-weight:700;color:#047857;margin-bottom:4px;"></div>
             <audio id="dreamAudioPreviewEl" controls style="width:100%;height:38px;"></audio>
-            <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;padding:3px 10px;min-height:30px;font-size:0.8em;" onclick="clearUploadedAudioV163('dream')">🗑️ صوتی ریکارڈنگ ہٹائیں</button>
+            <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;padding:3px 10px;min-height:30px;font-size:0.8em;" onclick="clearUploadedAudioV163('dream')">🗑️ وائس میسج ہٹائیں</button>
           </div>
-        </div>
-        <div class="btn-grid">
-          <button type="button" id="ptVoiceBtn" class="btn btn-soft" onclick="toggleUrduVoice()">🗣️ بول کر لکھوائیں</button>
-          <button type="button" class="btn btn-primary" onclick="submitDreamOrSymptoms()">📨 معالج کو ارسال کریں</button>
+          <div class="btn-grid" style="margin-top:0;">
+            <button type="button" id="ptDreamRecBtn" class="btn btn-outline" onclick="toggleAudioRecord('dream')">🎙️ وائس میسج ریکارڈ کریں</button>
+            <label for="ptDreamAudioFile" class="btn btn-soft" style="cursor:pointer;margin:0;">📎 وائس میسج / آڈیو اپ لوڈ کریں</label>
+            <input type="file" id="ptDreamAudioFile" accept="audio/*,.oga,.ogg,.opus,.m4a,.mp3,.wav,.aac,.webm,.amr,.3gp,.mp4,.flac" style="display:none;" onchange="handleAudioFileUploadV163(this, 'dream')" />
+            <button type="button" class="btn btn-primary" onclick="submitDreamOrSymptoms()">📨 معالج کو ارسال کریں</button>
+          </div>
         </div>
         <div id="ptCaseMsg" class="status-box"></div>
       </div>
@@ -2884,8 +2989,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📞 براہِ راست رابطہ اور ایپ شیئر کریں</span></div>
-        <div id="helpContactActions" class="btn-grid"></div>
+        <div class="card-title"><span>🩺 منسلک معالج کوڈ تبدیل کریں</span></div>
+        <div class="grid-2" style="gap:8px;align-items:center;">
+          <input type="text" id="settingsMualijCodeInpV2532" class="input" dir="ltr" placeholder="نیا معالج کوڈ (مثلاً: AL-RAQI)" />
+          <button type="button" class="btn btn-primary" onclick="var c=(document.getElementById('settingsMualijCodeInpV2532').value||'').trim();if(c){if(typeof state!=='undefined'){state.mualijId=c;}try{localStorage.setItem('ALRAQI_MUALIJ_V1',c);}catch(e){}if(window.syncLinkedMualijCardV25)window.syncLinkedMualijCardV25();if(window.loadMualijProfile)window.loadMualijProfile();showStatus('settingsMualijMsgV2532','✅ معالج کوڈ اپ ڈیٹ ہو گیا',false);}">🔗 محفوظ کریں</button>
+        </div>
+        <div id="settingsMualijMsgV2532" class="status-box"></div>
       </div>
     
       <div class="card" style="border:1.5px solid #f59e0b;background:#fffbeb;">
@@ -3012,7 +3121,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   (function() {
     'use strict';
 
-    var CURRENT_VER = '2.5.30';
+    var CURRENT_VER = '2.5.32';
     var SHARE_BASE_URL = 'https://alraqi-app.github.io/';
     var API_URL = 'https://script.google.com/macros/s/AKfycbzKlQ08MZlyKir8IvIZkqLrych04BuJYseRe2_Bb2xcDTu39qfguH4rmqFdqqc9Fkgl7g/exec';
     var MANZIL_DRIVE_URL = 'https://drive.google.com/file/d/1ak0KeJ89sAjgEcIeRLspFwQjE3HVY0B7/view?usp=drivesdk';
@@ -3891,34 +4000,51 @@ window.tapTasbeeh = function(id, defCnt) {
       if (btn) btn.textContent = '⏹️ بولنا بند کریں (مسلسل ریکارڈنگ جاری)';
     };
 
-    window.toggleAudioRecord = function() {
-      var btn = document.getElementById('ptChatRecBtn');
+    window.toggleAudioRecord = function(target) {
+      var t = (target === 'dream') ? 'dream' : 'chat';
+      var btn = document.getElementById(t === 'dream' ? 'ptDreamRecBtn' : 'ptChatRecBtn');
+      var msgId = (t === 'dream') ? 'ptCaseMsg' : 'ptChatMsg';
       if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
         state.mediaRecorder.stop();
         if (btn) { btn.textContent = '🎙️ وائس میسج ریکارڈ کریں'; btn.className = 'btn btn-outline'; }
         return;
       }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showStatus('ptChatMsg', 'آڈیو ریکارڈنگ دستیاب نہیں۔', true); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showStatus(msgId, 'وائس میسج ریکارڈنگ دستیاب نہیں۔', true); return; }
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
         state.recordedChunks = [];
         var mr = new MediaRecorder(stream);
         state.mediaRecorder = mr;
         mr.ondataavailable = function(e) { if (e.data && e.data.size > 0) state.recordedChunks.push(e.data); };
         mr.onstop = function() {
-          stream.getTracks().forEach(function(t) { t.stop(); });
+          stream.getTracks().forEach(function(t2) { t2.stop(); });
           var blob = new Blob(state.recordedChunks, { type: mr.mimeType || 'audio/webm' });
-          state.recordedAudioMime = blob.type || 'audio/webm';
+          var mime = blob.type || 'audio/webm';
           var reader = new FileReader();
           reader.onloadend = function() {
-            state.recordedAudioB64 = String(reader.result || '');
-            document.getElementById('chatVoicePreviewAudio').src = state.recordedAudioB64;
-            document.getElementById('chatVoicePreviewWrap').style.display = 'block';
+            var b64 = String(reader.result || '');
+            if (t === 'dream') {
+              state.dreamAudioB64 = b64;
+              state.dreamAudioMime = mime;
+              var nm = document.getElementById('dreamAudioFileName');
+              var au = document.getElementById('dreamAudioPreviewEl');
+              var w = document.getElementById('dreamAudioPreviewWrap');
+              if (nm) nm.textContent = '🎙️ ریکارڈ شدہ وائس میسج تیار ہے';
+              if (au) au.src = b64;
+              if (w) w.style.display = 'block';
+            } else {
+              state.recordedAudioB64 = b64;
+              state.recordedAudioMime = mime;
+              var cau = document.getElementById('chatVoicePreviewAudio');
+              var cw = document.getElementById('chatVoicePreviewWrap');
+              if (cau) cau.src = b64;
+              if (cw) cw.style.display = 'block';
+            }
           };
           reader.readAsDataURL(blob);
         };
         mr.start();
         if (btn) { btn.textContent = '⏹️ ریکارڈنگ روکیں'; btn.className = 'btn btn-danger'; }
-      }).catch(function() { showStatus('ptChatMsg', 'مائیکروفون کی اجازت درکار ہے۔', true); });
+      }).catch(function() { showStatus(msgId, 'مائیکروفون کی اجازت درکار ہے۔', true); });
     };
 
     
@@ -4607,7 +4733,17 @@ window.tapTasbeeh = function(id, defCnt) {
 // Supports Urdu + Arabic + English (UK/US) + 21 World Languages via cached live cloud translation (preserving sacred Arabic/Quran untouched).
 (function() {
   'use strict';
-  var ALL_LANGS_V22 = { 'ur': { dir: 'rtl', cloud: false }, 'ar': { dir: 'rtl', cloud: true }, 'en-GB': { dir: 'ltr', cloud: true, apiCode: 'en' }, 'en-US': { dir: 'ltr', cloud: true, apiCode: 'en' } };
+  var ALL_LANGS_V22 = {
+    'ur': { dir: 'rtl', cloud: false }, 'ar': { dir: 'rtl', cloud: true },
+    'en-GB': { dir: 'ltr', cloud: true, apiCode: 'en' }, 'en-US': { dir: 'ltr', cloud: true, apiCode: 'en' },
+    'hi': { dir: 'ltr', cloud: true }, 'bn': { dir: 'ltr', cloud: true },
+    'pa': { dir: 'rtl', cloud: true }, 'ps': { dir: 'rtl', cloud: true }, 'fa': { dir: 'rtl', cloud: true },
+    'tr': { dir: 'ltr', cloud: true }, 'id': { dir: 'ltr', cloud: true }, 'ms': { dir: 'ltr', cloud: true },
+    'fr': { dir: 'ltr', cloud: true }, 'de': { dir: 'ltr', cloud: true }, 'es': { dir: 'ltr', cloud: true },
+    'it': { dir: 'ltr', cloud: true }, 'pt': { dir: 'ltr', cloud: true }, 'ru': { dir: 'ltr', cloud: true },
+    'zh-CN': { dir: 'ltr', cloud: true }, 'ja': { dir: 'ltr', cloud: true }, 'ko': { dir: 'ltr', cloud: true },
+    'sw': { dir: 'ltr', cloud: true }, 'so': { dir: 'ltr', cloud: true }, 'nl': { dir: 'ltr', cloud: true }, 'ta': { dir: 'ltr', cloud: true }
+  };
 
   var API_V22 = 'https://script.google.com/macros/s/AKfycbzKlQ08MZlyKir8IvIZkqLrych04BuJYseRe2_Bb2xcDTu39qfguH4rmqFdqqc9Fkgl7g/exec';
 
@@ -6164,17 +6300,16 @@ window.tapTasbeeh = function(id, defCnt) {
         }
       }
     }
-    var main = document.querySelector('main.website-container') || document.body;
-    var banner = document.getElementById('ptLiveClinicStatusV179');
-    if (!banner && main) {
-      banner = document.createElement('div');
-      banner.id = 'ptLiveClinicStatusV179';
-      main.insertBefore(banner, main.firstChild);
+    var badge = document.getElementById('arHomeClinicHoursBadgeV2532');
+    if (badge) {
+      var h12 = (typeof fmt12h === 'function') ? (fmt12h(sc.openTime || '10:00') + ' – ' + fmt12h(sc.closeTime || '18:00')) : hText;
+      badge.textContent = (isOpen ? '🟢 ' : '🕒 ') + h12;
+      badge.style.background = isOpen ? '#ecfdf5' : '#fffbeb';
+      badge.style.color = isOpen ? '#065f46' : '#92400e';
+      badge.style.borderColor = isOpen ? '#a7f3d0' : '#fcd34d';
     }
-    if (banner) {
-      banner.className = isOpen ? 'pt-open' : 'pt-closed';
-      banner.textContent = (isOpen ? '🟢 ' : '🔴 ') + msg;
-    }
+    var oldBanner = document.getElementById('ptLiveClinicStatusV179');
+    if (oldBanner) oldBanner.style.display = 'none';
   }
   setInterval(updateGreenClinicStatusV179, 25000);
   setTimeout(updateGreenClinicStatusV179, 1500);
@@ -7192,7 +7327,7 @@ window.tapTasbeeh = function(id, defCnt) {
     var helpPane = document.getElementById('pane_help');
     var homePane = document.getElementById('pane_home');
     if (!helpPane || !homePane) return;
-    var idsToMove = ['mualijCardBox', 'mualijFeePackagesCardV165', 'adminNonLiabilityCardV165'];
+    var idsToMove = []; // Keep Home notices/cards out of Settings (pane_help) in v2.5.32
     var chatPane = document.getElementById('pane_chat');
     var wk = document.getElementById('weeklyCheckinCardV169');
     if (wk && chatPane && wk.parentNode !== chatPane) chatPane.insertBefore(wk, chatPane.firstChild);
@@ -7303,12 +7438,12 @@ window.tapTasbeeh = function(id, defCnt) {
     var ov = document.createElement('div');
     ov.id = 'arEmeraldTasbeehOverlayV23';
     ov.innerHTML =
+      '<div style="background:linear-gradient(165deg,#044633 0%,#076b4e 55%,#033526 100%);border-bottom:2px solid #d4af37;border-radius:0 0 16px 16px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 9px;color:#fef08a;display:flex;align-items:center;justify-content:space-between;margin:-10px -10px 10px -10px;">' +
+        '<button type="button" dir="ltr" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fef08a;border:1px solid rgba(212,175,55,0.6);border-radius:999px;min-width:34px;height:32px;padding:0 10px;font-weight:800;" onclick="window.closeEmTasbeehOvV23()" aria-label="پیچھے">&gt;</button>' +
+        '<span style="display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:0.92rem;">' + (calliSrc ? '<img src="' + calliSrc + '" style="height:22px;width:auto;" alt="الراقی">' : 'الراقی') + ' — تسبیح و اوراد</span>' +
+        '<button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fef08a;border:1px solid rgba(212,175,55,0.6);border-radius:999px;height:32px;padding:0 12px;font-weight:800;" onclick="window.closeEmTasbeehOvV23();if(window.openTab)openTab(\'home\');">ہوم</button>' +
+      '</div>' +
       '<div style="max-width:720px;margin:0 auto;">' +
-        '<div style="background:linear-gradient(155deg,#044633,#065f46);border:2px solid #d4af37;border-radius:16px;padding:10px 14px;color:#fef08a;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
-          '<button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fef08a;border:1px solid rgba(212,175,55,0.55);border-radius:999px;padding:4px 12px;" onclick="window.closeEmTasbeehOvV23()">ہوم</button>' +
-          '<span style="display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:0.96rem;">' + (calliSrc ? '<img src="' + calliSrc + '" style="height:24px;width:auto;" alt="الراقی">' : 'الراقی') + ' — تسبیح و اوراد</span>' +
-          '<span style="width:42px;"></span>' +
-        '</div>' +
         '<div class="ar-em-tasbeeh-hero-v2529">' +
           '<div id="emTasbeehZikrTxt" class="ar-em-tasbeeh-zikr" style="font-family:IndoPakQuranMushaf,Amiri,serif !important;font-size:1.42rem;color:#fef08a;font-weight:700;line-height:2.0;margin-bottom:4px;"></div>' +
           '<div id="emTasbeehTargetTxt" style="font-size:0.84rem;color:#a7f3d0;margin-bottom:6px;"></div>' +
@@ -7337,21 +7472,26 @@ window.tapTasbeeh = function(id, defCnt) {
         '</div>' +
         '<div class="card">' +
           '<div style="font-weight:800;color:#064e3b;margin-bottom:8px;">📿 ذکر / وظیفہ منتخب کریں یا نیا لکھیں</div>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
-            '<div class="ar-zikr-pills-v2531">' +
-            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'أَسْتَغْفِرُ اللهَ الْعَظِيمَ\')">استغفار</button>' +
-            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'سُبْحَانَ اللهِ وَبِحَمْدِهِ\')">سبحان الله</button>' +
-            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ\')">درودِ پاک</button>' +
-            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ\')">لاحول</button>' +
-            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ\')">حسبنا الله</button>' +
-          '</div>' +
-          '<select id="emZikrPresetSel" class="input" style="flex:1;" onchange="window.pickEmZikrV23(this.value)">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
+            '<select id="emZikrPresetSel" class="input" style="flex:1;min-width:190px;" onchange="window.pickEmZikrV23(this.value)">' +
               '<option value="أَسْتَغْفِرُ اللهَ الْعَظِيمَ">أَسْتَغْفِرُ اللهَ الْعَظِيمَ</option>' +
-              '<option value="سُبْحَانَ اللهِ وَبِحَمْدِهِ">سُبْحَانَ اللهِ وَبِحَمْدِهِ</option>' +
+              '<option value="أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ">أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ</option>' +
+              '<option value="سُبْحَانَ اللهِ">سُبْحَانَ اللهِ</option>' +
+              '<option value="اَلْحَمْدُ لِلّٰهِ">اَلْحَمْدُ لِلّٰهِ</option>' +
+              '<option value="اَللهُ أَكْبَرُ">اَللهُ أَكْبَرُ</option>' +
               '<option value="لَا إِلٰهَ إِلَّا اللهُ">لَا إِلٰهَ إِلَّا اللهُ</option>' +
-              '<option value="اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ">درودِ پاک</option>' +
-              '<option value="حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ">حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ</option>' +
+              '<option value="سُبْحَانَ اللهِ وَبِحَمْدِهِ">سُبْحَانَ اللهِ وَبِحَمْدِهِ</option>' +
+              '<option value="سُبْحَانَ اللهِ الْعَظِيمِ وَبِحَمْدِهِ">سُبْحَانَ اللهِ الْعَظِيمِ وَبِحَمْدِهِ</option>' +
+              '<option value="سُبْحَانَ اللهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ">سُبْحَانَ اللهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ</option>' +
+              '<option value="اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ">اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ (درودِ پاک)</option>' +
+              '<option value="صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ">صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ</option>' +
               '<option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</option>' +
+              '<option value="حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ">حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ</option>' +
+              '<option value="لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ">لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</option>' +
+              '<option value="يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ</option>' +
+              '<option value="بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ">بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ</option>' +
+              '<option value="يَا ذَا الْجَلَالِ وَالْإِكْرَامِ">يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</option>' +
+              '<option value="يَا أَرْحَمَ الرَّاحِمِينَ">يَا أَرْحَمَ الرَّاحِمِينَ</option>' +
             '</select>' +
             '<input type="number" id="emTargetInp" class="input" style="width:110px;" value="" min="1" onchange="window.setEmTargetV23(this.value)" placeholder="ہدف (اختیاری)" />' +
           '</div>' +
@@ -7387,6 +7527,7 @@ window.tapTasbeeh = function(id, defCnt) {
     var fs = document.getElementById('arEmeraldTasbeehFsV23');
     var cEl = document.getElementById('emFsCountTxt');
     var hEl = document.getElementById('emFsHintTxt');
+    if (fs) fs.classList.toggle('ar-muraqaba-black', !!isMuraqaba);
     if (isMuraqaba) {
       if (emTasbeehState.timerSecLeft <= 0) emTasbeehState.timerSecLeft = 10 * 60;
       if (!emTasbeehState.timerInt) {
@@ -7905,8 +8046,14 @@ window.tapTasbeeh = function(id, defCnt) {
           if (!within) { open = false; msg = 'آف لائن — اس وقت اوقاتِ کار (' + hText + ' PKT) کے علاوہ ہیں'; }
         }
       }
-      banner.className = open ? 'pt-open' : 'pt-closed';
-      banner.textContent = (open ? '🟢 ' : '🔴 ') + msg;
+      banner.style.display = 'none';
+      var hBadge = document.getElementById('arHomeClinicHoursBadgeV2532');
+      if (hBadge) {
+        var h12p = (typeof fmt12h === 'function') ? (fmt12h(sc.openTime || '10:00') + ' – ' + fmt12h(sc.closeTime || '18:00')) : hText;
+        hBadge.textContent = (open ? '🟢 ' : '🕒 ') + h12p;
+        hBadge.style.background = open ? '#ecfdf5' : '#fffbeb';
+        hBadge.style.color = open ? '#065f46' : '#92400e';
+      }
     } catch (e) {}
   }
 
@@ -8133,7 +8280,7 @@ window.tapTasbeeh = function(id, defCnt) {
                   if (/\b(ping|health|get_public|list_public|heartbeat|device_reauth_v4513|patient_list_approved_mualijeen|get_patient_notifications)\b/i.test(bStr)) return;
                 } catch (e) {}
                 var mEl = document.getElementById('arStage1MsgV23');
-                if (mEl) { mEl.style.display = 'block'; mEl.textContent = '🔒 آپ کا سیشن ختم ہو گیا ہے — بس نیچے «داخل ہوں» دبا کر 1-کلک سائن اِن کریں۔'; }
+                if (mEl) { mEl.style.display = 'block'; mEl.textContent = '🔒 آپ کا سیشن ختم ہو گیا ہے — بس نیچے «لاگ اِن کریں» دبا کر 1-کلک سائن اِن کریں۔'; }
                 if (!window._arGreenAuthShownOnceV2521) {
                   window._arGreenAuthShownOnceV2521 = true;
                   window.openGreenSimpleAuthV2516();

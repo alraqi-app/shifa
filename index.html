@@ -2587,7 +2587,75 @@ body:not(.ar-on-home) .ar-green-home-sub-btn-v2529 {
           <span>📁 شعبہ جات</span>
           <span id="arHomeUserChipV23" style="font-size:0.8em;color:#047857;">الراقی شفاء</span>
         </div>
-        <!-- Dignified Ilajgah Card (No پرائیویٹ, No stiff wrapper, Bold English Timings) -->
+        <div id="arHomeCourseStripV2531" onclick="openTab('wazaif')"><span id="arHomeCourseStripTxtV2531">📖 آج کا وظیفہ</span><span style="font-size:0.78rem;color:#065f46;">کھولیں ◀</span></div>
+        <div class="ar-green-dept-grid" id="arGreenHomeGridV21">
+          <button type="button" class="ar-green-dept-tile" onclick="openTab('diagnosis')">
+            <span class="t-ico">🩺</span>
+            <span class="t-title">تشخیص فارم</span>
+            <span class="t-sub">مکمل کوائف اور علامات</span>
+          </button>
+          <button type="button" class="ar-green-dept-tile" onclick="openTab('wazaif')">
+            <span class="t-ico">📂</span>
+            <span class="t-title">وظائف</span>
+            <span class="t-sub">مقررہ وظائف و قرآن</span>
+          </button>
+          <button type="button" class="ar-green-dept-tile" onclick="openTab('chat')" style="position:relative;">
+            <span id="chatBadgeTileV21" class="notif-dot" style="position:absolute;top:6px;left:6px;"></span>
+            <span class="t-ico">💬</span>
+            <span class="t-title">رابطہ معالج</span>
+            <span class="t-sub">صوتی و تحریری کیفیت</span>
+          </button>
+          <button type="button" class="ar-green-dept-tile" onclick="openTab('dream')">
+            <span class="t-ico">🌙</span>
+            <span class="t-title">تعبیر الرؤیا</span>
+            <span class="t-sub">خواب لکھیں یا بولیں</span>
+          </button>
+          <button type="button" class="ar-green-dept-tile" onclick="window.openBluePortedEmeraldTasbeehV23 && window.openBluePortedEmeraldTasbeehV23()">
+            <span class="t-ico">📿</span>
+            <span class="t-title">تسبیح</span>
+            <span class="t-sub">سادہ و مکمل تسبیح</span>
+          </button>
+          <button type="button" class="ar-green-dept-tile" onclick="openTab('appt')">
+            <span class="t-ico">📅</span>
+            <span class="t-title">ملاقات کا وقت</span>
+            <span class="t-sub">علاج گاہ یا آن لائن</span>
+          </button>
+          </div>
+        <div class="ar-green-util-strip">
+          <select id="alraqiLangSelectV22" class="ar-util-lang-sel" aria-label="زبان منتخب کریں">
+            <option value="ur">🌐 اردو (پاکستان)</option>
+            <option value="ar">🇸🇦 العربية (عربی)</option>
+            <option value="en-GB">🇬🇧 English (UK)</option>
+            <option value="en-US">🇺🇸 English (US)</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="bn">🇧🇩 বাংলা (Bengali)</option>
+            <option value="pa">🇵🇰 پنجابی (Punjabi)</option>
+            <option value="ps">🇦🇫 پښتو (Pashto)</option>
+            <option value="fa">🇮🇷 فارسی (Persian)</option>
+            <option value="tr">🇹🇷 Türkçe (Turkish)</option>
+            <option value="id">🇮🇩 Bahasa Indonesia</option>
+            <option value="ms">🇲🇾 Bahasa Melayu</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="zh-CN">🇨🇳 中文 (Chinese)</option>
+            <option value="ja">🇯🇵 日本語 (Japanese)</option>
+            <option value="ko">🇰🇷 한국어 (Korean)</option>
+            <option value="sw">🇰🇪 Kiswahili</option>
+            <option value="so">🇸🇴 Soomaali</option>
+            <option value="nl">🇳🇱 Nederlands</option>
+            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+          </select>
+          <button type="button" class="ar-util-pill" onclick="manualCheckUpdate(true)">🔄 تازہ کریں</button>
+          <button type="button" class="ar-util-pill" onclick="triggerPatientInstall()">📲 انسٹال</button>
+          <button type="button" class="ar-util-pill" onclick="shareAppLink()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> شیئر</button>
+        </div>
+      </div>
+
+      <!-- Dignified Ilajgah Card (No پرائیویٹ, No stiff wrapper, Bold English Timings) -->
       
       <div class="card" id="dailyProgressCardV160" style="display:none;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #34d399;">
         <div class="card-title" style="margin-bottom:6px;"><span>📊 آج کی پیش رفت</span></div>

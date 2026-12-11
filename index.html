@@ -1918,7 +1918,38 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 
 <style id="arGreenBlueMatchedThemeV2529">
-  /* Full-bleed compact Emerald Hero on Home (matching Blue v2.1.94 layout) */
+  /* Never let any inactive pane (e.g., pane_help) stay visible */
+  .section-pane:not(.active) { display: none !important; }
+  .section-pane.active { display: block !important; }
+
+  /* Bright gold ☰ menu button and clean envelope icon button */
+  #arGreenMenuBtnV2523 {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1.5px solid rgba(247, 220, 141, 0.72) !important;
+    color: #fde68a !important;
+    font-size: 1.05rem !important;
+    min-width: 36px !important;
+    height: 34px !important;
+    padding: 0 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+  }
+  #arGreenMsgIconBtnV2531 {
+    background: transparent !important;
+    border: none !important;
+    padding: 4px 6px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #f7dc8d !important;
+    box-shadow: none !important;
+  }
+
+  /* Full-bleed compact Emerald Hero on Home (matching Blue v2.1.95 exact height & layout) */
   body.ar-on-home #arGreenRoyalHdrV21 {
     position: relative !important;
     width: 100% !important;
@@ -1927,22 +1958,42 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     border-top: none !important;
     border-left: none !important;
     border-right: none !important;
-    padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 9px !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 7px !important;
     min-height: 0 !important;
-    background: radial-gradient(ellipse 80% 48% at 50% 24%, rgba(247, 220, 141, 0.16) 0%, transparent 72%), linear-gradient(165deg, #044633 0%, #076b4e 55%, #033526 100%) !important;
+    background: radial-gradient(ellipse 80% 48% at 50% 24%, rgba(247, 220, 141, 0.18) 0%, transparent 72%), linear-gradient(165deg, #044633 0%, #076b4e 55%, #033526 100%) !important;
     border-bottom: 2px solid #d4af37 !important;
   }
-  body.ar-on-home #arGreenRoyalHdrV21 .ar-green-emblem-v2518 {
-    width: 68px !important;
-    height: 68px !important;
-    max-width: 68px !important;
-    max-height: 68px !important;
-    margin: 0 auto 2px !important;
+  body.ar-on-home #arGreenRoyalHdrV21 .ar-green-top-bar-v2523 {
+    position: absolute !important;
+    top: 7px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    margin: 0 !important;
+    z-index: 15 !important;
+    pointer-events: none !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  body.ar-on-home #arGreenRoyalHdrV21 .ar-green-top-bar-v2523 button,
+  body.ar-on-home #arGreenRoyalHdrV21 .ar-green-top-bar-v2523 .ar-green-menu-drop-v2523 {
+    pointer-events: auto !important;
   }
   body.ar-on-home #arGreenRoyalHdrV21 .ar-green-logo-ring {
-    width: 72px !important;
-    height: 72px !important;
+    width: 78px !important;
+    height: 78px !important;
     margin: 0 auto 2px !important;
+    border: 2px solid rgba(247, 220, 141, 0.78) !important;
+    box-shadow: 0 0 16px rgba(247, 220, 141, 0.30) !important;
+  }
+  body.ar-on-home #arGreenRoyalHdrV21 .ar-green-emblem-v2518 {
+    width: 74px !important;
+    height: 74px !important;
+    max-width: 74px !important;
+    max-height: 74px !important;
+    margin: 0 auto !important;
+    filter: drop-shadow(0 2px 8px rgba(247, 220, 141, 0.35)) !important;
   }
   body.ar-on-home #arGreenRoyalHdrV21 #arGreenHdrTitleV21 { display: none !important; }
   body.ar-on-home #arGreenRoyalHdrV21 #arGreenHdrSubV21 {
@@ -1950,10 +2001,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     align-items: center !important;
     justify-content: center !important;
     gap: 7px !important;
-    margin: 2px 0 4px !important;
-    font-size: 0.92rem !important;
+    margin: 1px 0 3px !important;
+    font-size: 0.90rem !important;
+    font-weight: 800 !important;
     color: #fef08a !important;
   }
+  body.ar-on-home #arGreenRoyalHdrV21 #arGreenHdrSubV21 img.ar-calli-inline-v2519 {
+    height: 28px !important;
+    width: auto !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+  }
+
   /* Linked Mualij pill inside Home Header */
   #arGreenHdrMualijPillV2529 {
     display: inline-flex;
@@ -1963,24 +2022,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     border: 1px solid rgba(212, 175, 55, 0.65);
     color: #fef08a;
     border-radius: 999px;
-    padding: 2px 12px;
-    font-size: 0.78rem;
+    padding: 1px 11px;
+    font-size: 0.76rem;
     font-weight: 700;
-    margin: 2px auto 0;
+    margin: 1px auto 0;
     cursor: pointer;
   }
   body:not(.ar-on-home) #arGreenHdrMualijPillV2529 { display: none !important; }
 
-  /* Compact 1-row Subpage Header (matching Blue subpage headers) */
-  /* Never let any inactive pane (e.g., pane_help) stay visible */
-  .section-pane:not(.active) { display: none !important; }
-  .section-pane.active { display: block !important; }
-
+  /* Compact 1-row Subpage Header (matching Blue subpages: Back on one side, Calli+Title center, Home on other side) */
   body:not(.ar-on-home) #arGreenRoyalHdrV21 {
     border-radius: 0 0 16px 16px !important;
     border-top: none !important;
     margin: 0 0 10px 0 !important;
-    padding: 8px 10px !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 7px) 10px 8px !important;
     min-height: 52px !important;
     display: flex !important;
     flex-direction: row !important;
@@ -1994,9 +2049,24 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     flex: 0 0 auto !important;
     margin: 0 !important;
     order: 1 !important;
+    position: static !important;
   }
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenMenuBtnV2523,
   body:not(.ar-on-home) #arGreenRoyalHdrV21 .ar-hdr-left-slot,
   body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrFwdV23 { display: none !important; }
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(212, 175, 55, 0.6) !important;
+    color: #fef08a !important;
+    border-radius: 999px !important;
+    min-width: 34px !important;
+    height: 32px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+  }
   body:not(.ar-on-home) #arGreenRoyalHdrV21 .header-inner {
     order: 2 !important;
     flex: 1 1 0% !important;
@@ -2005,6 +2075,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     overflow: hidden !important;
     display: flex !important;
     justify-content: center !important;
+    align-items: center !important;
     padding: 0 4px !important;
   }
   body:not(.ar-on-home) #arGreenRoyalHdrV21 .brand-area,
@@ -2013,123 +2084,176 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     max-width: 100% !important;
     overflow: hidden !important;
     width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
   body:not(.ar-on-home) #arGreenRoyalHdrV21 .ar-green-logo-ring,
-  body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrTitleV21,
-  body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrSubV21 img { display: none !important; }
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrTitleV21 { display: none !important; }
   body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrSubV21 {
-    display: block !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
     width: 100% !important;
     margin: 0 !important;
     text-align: center !important;
-    font-size: 0.90rem !important;
+    font-size: 0.86rem !important;
     font-weight: 800 !important;
     color: #fef08a !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
   }
+  body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrSubV21 img.ar-calli-inline-v2519 {
+    display: inline-block !important;
+    height: 23px !important;
+    width: auto !important;
+    flex-shrink: 0 !important;
+  }
   .ar-green-home-sub-btn-v2529 {
     display: none;
     order: 3;
+    flex: 0 0 auto !important;
     background: rgba(255,255,255,0.12) !important;
-    border: 1px solid rgba(212,175,55,0.55) !important;
+    border: 1px solid rgba(212,175,55,0.6) !important;
     color: #fef08a !important;
     border-radius: 999px !important;
     padding: 4px 12px !important;
     font-size: 0.82rem !important;
     font-weight: 800 !important;
     cursor: pointer !important;
-    flex-shrink: 0;
+    white-space: nowrap !important;
   }
-  body:not(.ar-on-home) .ar-green-home-sub-btn-v2529 { display: inline-flex !important; align-items: center; }
+  body:not(.ar-on-home) .ar-green-home-sub-btn-v2529 { display: inline-flex !important; align-items: center !important; }
 
-  /* Horizontal Blue-Style Sleek Home Tiles in Emerald Green */
-  #arGreenHomeGridCardV21 { padding: 10px !important; border-radius: 16px !important; }
-  #arGreenHomeGridCardV21 .card-title, #arGreenLinkedMualijCardV25 { display: none !important; }
+  /* 2-col Emerald Department Tiles on Home */
   .ar-green-dept-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 9px !important;
+    gap: 8px !important;
+    margin-top: 4px !important;
   }
   .ar-green-dept-tile {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: 10px !important;
-    min-height: 62px !important;
-    padding: 8px 10px !important;
+    gap: 9px !important;
+    padding: 9px 10px !important;
+    min-height: 54px !important;
     border-radius: 14px !important;
-    background: #ffffff !important;
     border: 1px solid #d1fae5 !important;
-    box-shadow: 0 2px 8px rgba(6, 78, 59, 0.06) !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(4, 70, 51, 0.06) !important;
     text-align: right !important;
   }
   .ar-green-dept-tile .t-ico {
-    width: 38px !important;
-    height: 38px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border-radius: 11px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
     background: #ecfdf5 !important;
     border: 1px solid #a7f3d0 !important;
-    font-size: 1.2rem !important;
-    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.15rem !important;
     flex-shrink: 0 !important;
   }
-  .ar-green-dept-tile .t-title {
-    font-size: 0.96rem !important;
-    line-height: 1.65 !important;
-    font-weight: 800 !important;
-    color: #064e3b !important;
-    margin: 0 !important;
-    text-align: right !important;
-  }
+  .ar-green-dept-tile .t-title { font-size: 0.90rem !important; font-weight: 800 !important; color: #064e3b !important; line-height: 1.35 !important; }
   .ar-green-dept-tile .t-sub { display: none !important; }
 
-  /* Blue-matched Diagnosis Form 2-col grids */
-  #diagPurposeGridV257 {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 7px !important;
+  /* Compact Home Course Strip & 2-Action Dock (v2.5.31) */
+  #arHomeCourseStripV2531 {
+    display: none;
+    margin-bottom: 8px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fefce8, #fef3c7);
+    border: 1.5px solid #d4af37;
+    color: #064e3b;
+    font-size: 0.85rem;
+    font-weight: 800;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
   }
+  .ar-home-dock-v2531 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .ar-home-dock-v2531 button {
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1.5px solid #065f46;
+  }
+
+  /* 2-col Compact Diagnosis Form */
   #pane_diagnosis .grid-2 {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
   }
-  #diagPurposeGridV257 .btn-primary {
-    background: linear-gradient(135deg, #044633 0%, #065f46 100%) !important;
-    border: 1.5px solid #d4af37 !important;
-    color: #fef08a !important;
+  #pane_diagnosis .input, #pane_diagnosis .select {
+    padding: 7px 10px !important;
+    min-height: 36px !important;
+    font-size: 0.88rem !important;
   }
-  #ptHdrAuthBtnV2516 { display: none !important; }
+  #pane_diagnosis .field-label { font-size: 0.8rem !important; margin-bottom: 3px !important; }
 
-  /* Blue-matched Emerald Tasbeeh Styles */
+  /* WhatsApp-style Chat Bubbles (v2.5.31) */
+  .ar-wa-chat-wrap-v2531 { display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow-y: auto; padding: 4px; }
+  .ar-wa-msg-row { display: flex; flex-direction: column; max-width: 86%; }
+  .ar-wa-msg-row.out { align-self: flex-start; }
+  .ar-wa-msg-row.in { align-self: flex-end; }
+  .ar-wa-bubble { padding: 8px 12px; border-radius: 14px; font-size: 0.9rem; line-height: 1.65; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .ar-wa-msg-row.out .ar-wa-bubble { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #064e3b; border-top-right-radius: 4px; }
+  .ar-wa-msg-row.in .ar-wa-bubble { background: #ffffff; border: 1.5px solid #d4af37; color: #0f172a; border-top-left-radius: 4px; }
+  .ar-wa-meta { font-size: 0.72rem; color: #64748b; margin-top: 3px; display: flex; justify-content: space-between; gap: 8px; }
+
+  /* Clickable Appt Time Chips (v2.5.31) */
+  .ar-appt-chips-v2531 { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .ar-appt-chip-v2531 { padding: 5px 10px; border-radius: 999px; border: 1px solid #10b981; background: #ecfdf5; color: #065f46; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .ar-appt-chip-v2531.active { background: #065f46; color: #fef08a; border-color: #d4af37; }
+
+  /* Blue-matched Emerald Tasbeeh */
+  #arEmeraldTasbeehOverlayV23 { background: linear-gradient(160deg, #022c22 0%, #064e3b 65%, #022c22 100%) !important; }
   .ar-em-tasbeeh-hero-v2529 {
-    background: linear-gradient(155deg, #044633 0%, #065f46 60%, #033526 100%);
-    color: #fff;
+    background: linear-gradient(160deg, #044633 0%, #065f46 58%, #033526 100%);
     border: 2px solid #d4af37;
-    border-radius: 20px;
-    padding: 16px;
+    border-radius: 18px;
+    padding: 14px 12px;
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   }
   .ar-em-tap-circle-v2529 {
-    width: 168px; height: 168px; margin: 10px auto; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fef08a 0%, #d4af37 55%, #a16207 100%);
-    color: #064e3b; border: 5px solid rgba(255,255,255,0.45);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    cursor: pointer; user-select: none; padding: 10px; overflow: hidden; box-sizing: border-box;
+    width: 158px;
+    height: 158px;
+    border-radius: 50%;
+    margin: 10px auto;
+    background: radial-gradient(circle at 35% 30%, #fde68a, #d4af37 68%, #926f14 100%);
+    border: 4px solid #fef08a;
+    box-shadow: 0 8px 26px rgba(212, 175, 55, 0.35), inset 0 3px 10px rgba(255, 255, 255, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #064e3b;
+    cursor: pointer;
+    user-select: none;
   }
-  .ar-em-tap-circle-v2529:active { transform: scale(0.94); }
-  .ar-em-tap-count-v2529 {
-    font-family: system-ui, -apple-system, sans-serif !important;
-    font-size: 2.5rem; font-weight: 900; direction: ltr; line-height: 1.15;
-    max-width: 100%; white-space: nowrap; text-align: center; transition: font-size 0.15s ease;
-  }
+  .ar-em-tap-count-v2529 { font-family: system-ui, sans-serif; font-size: 2.75rem; font-weight: 900; line-height: 1; }
+  .ar-zikr-pills-v2531 { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .ar-zikr-pill-v2531 { padding: 4px 10px; border-radius: 999px; border: 1px solid #a7f3d0; background: #ecfdf5; color: #065f46; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
 </style>
 </head>
 <body>
@@ -2152,7 +2276,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </div>
         <div class="ar-hdr-left-slot" style="display:flex; align-items:center; gap:6px;">
           <button type="button" id="arGreenHdrHomeV21" class="ar-hdr-ico-btn ar-hdr-home" onclick="openTab('home')" title="ہوم پیج" aria-label="ہوم پیج" style="display:none; position:static !important;">🏠</button>
-          <button type="button" class="ar-green-pill-v2523 ar-green-msg-pill-v2523" onclick="openTab('chat')" title="پیغامات">📥 پیغامات</button>
+          <button type="button" id="arGreenMsgIconBtnV2531" class="ar-green-pill-v2523 ar-green-msg-icon-v2531" onclick="openTab('chat')" title="پیغامات" aria-label="پیغامات">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f7dc8d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 6l10 7 10-7"/></svg>
+          </button>
         </div>
       </div>
     <button type="button" class="ar-green-home-sub-btn-v2529" onclick="openTab('home')">ہوم</button>
@@ -2223,6 +2349,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           </div>
           <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;min-height:30px;" onclick="openTab('help')">تبدیل / منسلک کریں</button>
         </div>
+        <div id="arHomeCourseStripV2531" onclick="openTab('wazaif')"><span id="arHomeCourseStripTxtV2531">📖 آج کا وظیفہ</span><span style="font-size:0.78rem;color:#065f46;">کھولیں ◀</span></div>
         <div class="ar-green-dept-grid" id="arGreenHomeGridV21">
           <button type="button" class="ar-green-dept-tile" onclick="openTab('diagnosis')">
             <span class="t-ico">🩺</span>
@@ -2276,6 +2403,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <button type="button" class="ar-util-pill" onclick="manualCheckUpdate(true)">🔄 تازہ کریں</button>
           <button type="button" class="ar-util-pill" onclick="triggerPatientInstall()">📲 انسٹال</button>
           <button type="button" class="ar-util-pill" onclick="shareAppLink()">📤 شیئر</button>
+        </div>
+        <div class="ar-home-dock-v2531">
+          <button type="button" style="background:#065f46;color:#fef08a;" onclick="openTab('chat')">💬 رابطہ معالج</button>
+          <button type="button" style="background:#ecfdf5;color:#065f46;" onclick="window.openBluePortedEmeraldTasbeehV23 && window.openBluePortedEmeraldTasbeehV23()">📿 تسبیح کھولیں</button>
         </div>
       </div>
 
@@ -2514,10 +2645,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             <div id="diagFamilyRowsV2523" style="display:flex; flex-direction:column; gap:6px;"></div>
           </div>
         </div>
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-          <button type="button" class="btn btn-soft" style="width:100%; min-height:44px; line-height:1.5;" onclick="window.toggleDiagVoiceV23 && window.toggleDiagVoiceV23()" id="diagVoiceBtnV23">🎙️ بول کر لکھوائیں</button>
-          <label class="btn btn-soft" style="width:100%; min-height:44px; line-height:1.5; cursor:pointer; text-align:center; display:flex; align-items:center; justify-content:center;">📎 وائس نوٹ منسلک کریں<input type="file" id="diagAudioFileV2516" accept="audio/*" style="display:none;" onchange="onGreenDiagAudioPickedV2516(this)"></label>
-        </div>
+<details style="margin:8px 0 10px;border:1.5px dashed #a7f3d0;border-radius:12px;padding:7px 10px;background:#f8fafc;">
+          <summary style="cursor:pointer;font-weight:800;color:#065f46;font-size:0.86rem;">🎙️ صوتی ریکارڈنگ / وائس نوٹ شامل کریں (اختیاری)</summary>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+            <button type="button" class="btn btn-soft" style="width:100%; min-height:42px; line-height:1.5;" onclick="window.toggleDiagVoiceV23 && window.toggleDiagVoiceV23()" id="diagVoiceBtnV23">🎙️ بول کر لکھوائیں</button>
+            <label class="btn btn-soft" style="width:100%; min-height:42px; line-height:1.5; cursor:pointer; text-align:center; display:flex; align-items:center; justify-content:center;">📎 وائس نوٹ منسلک کریں<input type="file" id="diagAudioFileV2516" accept="audio/*" style="display:none;" onchange="onGreenDiagAudioPickedV2516(this)"></label>
+          </div>
+        </details>
         <button type="button" class="btn btn-primary" style="width:100%; min-height:46px; font-size:1rem;" onclick="window.submitDiagnosisFormV23 && window.submitDiagnosisFormV23()">📩 تشخیص فارم معالج کو بھیجیں</button>
         <div id="diagFormMsgV23" class="status-box" style="margin-top:8px;"></div>
       </div>
@@ -2581,9 +2715,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
           <option value="خواب کی تعبیر">🌙 خواب کی تعبیر</option>
           <option value="روحانی علامات / کیفیت">🩺 روحانی علامات / کیفیت</option>
         </select>
-        <!-- Dreamer Profile / Context Fields for Accurate Classical Tabeer (v1.66) -->
-        <div id="dreamerContextBoxV166" style="margin:10px 0;padding:10px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;">
-          <div style="font-weight:700;color:#065f46;margin-bottom:8px;font-size:0.9em;">👤 خواب دیکھنے والے کی کیفیات (درست تعبیر کے لیے ضروری انتخاب)</div>
+        <!-- Dreamer Profile / Context Fields (Collapsible for compact Blue-matched layout) -->
+        <details id="dreamerContextBoxV166" style="margin:8px 0;padding:8px 10px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;">
+          <summary style="cursor:pointer;font-weight:800;color:#065f46;font-size:0.88em;">👤 خواب دیکھنے والے کی مزید کیفیات (اختیاری تفصیل کھولیں)</summary>
+          <div style="margin-top:8px;">
           <div class="grid-2" style="grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:8px !important;">
             <div>
               <label class="field-label" for="drGenderV166">جنس</label>
@@ -2631,7 +2766,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
               <input type="text" id="drStateV166" class="input" placeholder="مثلاً: عمر 30، کاروباری، بیمار، پریشان..." />
             </div>
           </div>
-        </div>
+          </div>
+        </details>
         <label class="field-label" for="ptDreamText">تفصیل تحریر کریں یا بول کر لکھوائیں</label>
         <textarea id="ptDreamText" class="textarea" maxlength="2000" placeholder="یہاں اپنا خواب یا علامات اردو میں بیان کریں..."></textarea>
         <div style="margin:8px 0;padding:10px;background:#f0fdf4;border:1.5px dashed #34d399;border-radius:12px;">
@@ -2887,7 +3023,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     var STORAGE_NOTIF = 'alraqi_patient_notif_v155';
     var STORAGE_SEEN_REPLIES = 'alraqi_patient_seen_replies_v155';
 
-    var state = {
+    var state = window.state = {
       mualijId: '',
       mualijProfile: null,
       schedule: null,
@@ -2992,7 +3128,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     function isVibEnabled() {
       try { return localStorage.getItem('ALRAQI_VIB_V161') !== '0'; } catch (e) { return true; }
     }
-    function apiCall(payload, _retried) {
+    var apiCall = window.apiCall = function(payload, _retried) {
       var p = Object.assign({}, payload || {});
       try {
         var tok = (state && state.patient && state.patient.token)
@@ -3011,7 +3147,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
       }).then(function(r) { return r.json(); }).then(function(res) {
         if (!_retried && res && res.code === 'AUTH_REQUIRED' && p.action !== 'device_reauth_v4513') {
           var em = (state && state.patient && state.patient.contact) || localStorage.getItem('ptEmail') || localStorage.getItem('ALRAQI_PT_EMAIL') || '';
-          var did = localStorage.getItem('ALRAQI_DEVICE_ID_V45') || '';
+          var did = localStorage.getItem('ALRAQI_DEVICE_ID_V45') || ''; if (!did) { did = 'dg_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10); try { localStorage.setItem('ALRAQI_DEVICE_ID_V45', did); } catch(e){} }
           if (em && did) {
             return fetch(API_URL, {
               method: 'POST',
@@ -3394,11 +3530,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             /* v1.67: Disabled pushState inside srcdoc iframe to prevent Android WebAPK reload/restart */
           }
         };
-        window.addEventListener('popstate', function(ev) {
-          if (ev && ev.state && ev.state.alraqiTab) {
-            origSwitch(ev.state.alraqiTab);
-          }
-        });
+        /* Duplicate popstate removed in v2.5.31; handled by unified step-back stack */
       }
     })();
 
@@ -3645,6 +3777,7 @@ window.tapTasbeeh = function(id, defCnt) {
                 '<button type="button" class="tasbeeh-btn ' + (isDone ? 'done' : '') + '" onclick="tapTasbeeh(\'' + esc(it.id) + '\',' + cnt + ')">' +
                   (isDone ? '✅ مکمل (دوبارہ شروع)' : '📿 باقی: ' + rem + ' — ٹیپ کریں') +
                 '</button>' +
+                '<button type="button" class="btn btn-soft btn-sm" onclick="window.openWazifaInEmTasbeehV2531 && window.openWazifaInEmTasbeehV2531(\'' + escJsAttr(it.title) + '\',' + cnt + ')">📿 تسبیح کھولیں</button>' +
               '</div>' +
               audioUi +
             '</div>'
@@ -3915,6 +4048,28 @@ window.tapTasbeeh = function(id, defCnt) {
         }
         var renderList = function(arr) {
           if (!arr.length) return '<div class="muted">ابھی کوئی ریکارڈ موجود نہیں۔</div>';
+          return '<div class="ar-wa-chat-wrap-v2531">' + arr.map(function(it) {
+            var repNode = it.replyText
+              ? (function() {
+                  var shownRep = it.translatedForPatient || it.replyText;
+                  var hasOrigDiff = it.translatedForPatient && it.translatedForPatient !== it.replyText;
+                  return '<div class="ar-wa-msg-row in"><div class="ar-wa-bubble">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;"><strong style="color:#065f46;font-size:0.82rem;">✅ ' + esc(it.replyCategory || 'معالج کا جواب') + '</strong>' +
+                    '<button type="button" class="btn btn-soft btn-sm" style="padding:2px 8px;min-height:24px;font-size:0.74em;" onclick="speakTextV158(this, \'' + encodeURIComponent(shownRep) + '\')">🔊 سنیں</button></div>' +
+                    '<div style="white-space:pre-line;">' + esc(shownRep) + '</div>' +
+                    (hasOrigDiff ? ('<div style="margin-top:4px;font-size:0.72em;color:#64748b;">' + (it.isHumanVerifiedTranslation ? '✅ تصدیق شدہ ترجمہ' : '🤖 مشینی ترجمہ') + '</div>') : '') +
+                    '<div class="ar-wa-meta"><span>معالج</span><span class="en-time">' + esc(it.ts || '') + '</span></div>' +
+                  '</div></div>';
+                })()
+              : '<div class="ar-wa-msg-row in"><div class="ar-wa-bubble" style="background:#fffbeb;border-color:#fcd34d;font-size:0.8rem;color:#92400e;">⏳ معالج کے جائزے کے لیے زیرِ التواء</div></div>';
+            return '<div class="ar-wa-msg-row out"><div class="ar-wa-bubble">' +
+              (it.text ? '<div style="white-space:pre-line;">' + esc(it.text) + '</div>' : '') +
+              (it.audioUrl ? '<div style="margin-top:5px;"><a class="btn btn-soft btn-sm" target="_blank" rel="noopener noreferrer" href="' + esc(safeUrl(it.audioUrl)) + '">🎙️ وائس میسج سنیں</a></div>' : '') +
+              '<div class="ar-wa-meta"><span>' + esc(it.msgType || 'پیغام') + '</span><span class="en-time">' + esc(it.ts || '') + '</span></div>' +
+            '</div></div>' + repNode;
+          }).join('') + '</div>';
+        };
+        var _unusedLegacyRender = function(arr) {
           return arr.map(function(it) {
             return '<div class="thread-item">' +
               '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:0.84em;color:var(--primary-700);font-weight:700;"><span>' + esc(it.msgType) + '</span><span class="en-time" style="font-size:0.8rem;">' + esc(it.ts) + '</span></div>' +
@@ -3939,7 +4094,7 @@ window.tapTasbeeh = function(id, defCnt) {
         };
         var chatItems = items.filter(function(x) { return x.msgType === 'نجی پیغام' || x.msgType === 'وائس میسج'; });
         var dreamItems = items.filter(function(x) { return x.msgType !== 'نجی پیغام' && x.msgType !== 'وائس میسج'; });
-        document.getElementById('patientChatThreadBox').innerHTML = renderList(chatItems.length ? chatItems : items);
+        var _pcb = document.getElementById('patientChatThreadBox'); _pcb.innerHTML = renderList(chatItems.length ? chatItems : items); var _wa = _pcb.querySelector('.ar-wa-chat-wrap-v2531'); if (_wa) _wa.scrollTop = _wa.scrollHeight;
         document.getElementById('patientDreamThreadBox').innerHTML = renderList(dreamItems);
       }).catch(function() {});
     };
@@ -3977,6 +4132,34 @@ window.tapTasbeeh = function(id, defCnt) {
         } else clBox.style.display = 'none';
 
         var busy = res.approvedBusy || [];
+        try {
+          var oH = parseInt((sc.openTime || '10:00').split(':')[0], 10) || 10;
+          var cH = parseInt((sc.closeTime || '18:00').split(':')[0], 10) || 18;
+          var busySet = {};
+          busy.forEach(function(b){ if (b && b.startTime) busySet[String(b.startTime).slice(0,5)] = true; });
+          var chipHost = document.getElementById('arApptSlotChipsV2531');
+          if (!chipHost) {
+            var stInp = document.getElementById('apptStartTime');
+            if (stInp && stInp.parentNode) {
+              chipHost = document.createElement('div');
+              chipHost.id = 'arApptSlotChipsV2531';
+              chipHost.className = 'ar-appt-chips-v2531';
+              stInp.parentNode.appendChild(chipHost);
+            }
+          }
+          if (chipHost) {
+            var chips = [];
+            for (var hr = oH; hr < cH && chips.length < 12; hr++) {
+              ['00', '30'].forEach(function(mm) {
+                var t24 = (hr < 10 ? '0' : '') + hr + ':' + mm;
+                if (!busySet[t24] && chips.length < 12) {
+                  chips.push('<button type="button" class="ar-appt-chip-v2531" onclick="var i=document.getElementById(\'apptStartTime\');if(i)i.value=\'' + t24 + '\';this.parentNode.querySelectorAll(\'.ar-appt-chip-v2531\').forEach(function(x){x.classList.remove(\'active\')});this.classList.add(\'active\');">' + fmt12h(t24) + '</button>');
+                }
+              });
+            }
+            chipHost.innerHTML = chips.join('');
+          }
+        } catch(e){}
         state.approvedBusyList = busy;
         document.getElementById('approvedBusyBox').innerHTML = busy.length
           ? ('<div style="font-weight:700;color:#991b1b;margin-bottom:4px;">🔴 اس تاریخ پر پہلے سے بک شدہ / ریزروڈ اوقات:</div>' +
@@ -6133,6 +6316,20 @@ window.tapTasbeeh = function(id, defCnt) {
 
   window.openGreenQuranReaderV180 = function() {
     loadQBookmarkG();
+    setTimeout(function(){
+      var item = QURAN_OFFLINE_PAGES_G[qStateG.idx] || QURAN_OFFLINE_PAGES_G[0];
+      var wrap = document.getElementById('ptQuranPageWrapV180');
+      if (wrap && item && qStateG.idx > 0) {
+        var bm = document.getElementById('arQuranBmBannerV2531');
+        if (!bm) {
+          bm = document.createElement('div');
+          bm.id = 'arQuranBmBannerV2531';
+          bm.style.cssText = 'background:#fefce8;border:1px solid #d4af37;color:#065f46;border-radius:8px;padding:4px 10px;font-size:0.78rem;font-weight:800;margin-bottom:6px;text-align:center;';
+          wrap.insertBefore(bm, wrap.firstChild);
+        }
+        bm.textContent = '🔖 آخری بار آپ یہاں تھے: ' + item.name + ' (صفحہ ' + (qStateG.idx + 1) + ')';
+      }
+    }, 60);
     var ov = document.getElementById('ptFullScreenQuranV180');
     if (!ov) {
       ov = document.createElement('div');
@@ -6803,7 +7000,16 @@ window.tapTasbeeh = function(id, defCnt) {
     var h1 = document.getElementById('arGreenHdrTitleV21');
     var sub = document.getElementById('arGreenHdrSubV21');
     if (h1) h1.textContent = info[0];
-    if (sub) sub.textContent = info[1];
+    if (sub) {
+      var imgEl = sub.querySelector('img.ar-calli-inline-v2519');
+      var calliSrc = (imgEl && imgEl.src) || window._AR_GREEN_CALLI_SRC || '';
+      if (calliSrc) {
+        window._AR_GREEN_CALLI_SRC = calliSrc;
+        sub.innerHTML = '<img src="' + calliSrc + '" alt="الراقی" class="ar-calli-inline-v2519"><span>روحانی علاج و رہنمائی</span>';
+      } else {
+        sub.textContent = 'روحانی علاج و رہنمائی';
+      }
+    }
     updateNavArrowsV23();
   }
 
@@ -6887,9 +7093,27 @@ window.tapTasbeeh = function(id, defCnt) {
     }
   }
 
+  try {
+    if (!history.state || !history.state.arGreenTab) {
+      history.replaceState({ arGreenTab: 'home', step: 0 }, '', '#t=home');
+    }
+  } catch (e) {}
+
   window.addEventListener('popstate', function() {
-    if (currentTabV23 !== 'home') {
+    if (navBackStack.length > 0 || currentTabV23 !== 'home') {
       window.arGreenGoBackV23();
+      try { history.pushState({ arGreenTab: currentTabV23, step: navBackStack.length }, '', '#t=' + currentTabV23); } catch (e) {}
+    }
+  });
+
+  document.addEventListener('keydown', function(ev) {
+    if (ev.key === 'Backspace') {
+      var tag = (ev.target && ev.target.tagName) || '';
+      var isEditable = (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ev.target && ev.target.isContentEditable));
+      if (!isEditable && (navBackStack.length > 0 || currentTabV23 !== 'home')) {
+        ev.preventDefault();
+        window.arGreenGoBackV23();
+      }
     }
   });
 
@@ -6950,9 +7174,16 @@ window.tapTasbeeh = function(id, defCnt) {
       })
     }).catch(function() {});
 
+    if (mualijTarget === 'الراقی') mualijTarget = 'central';
+    try { localStorage.setItem(STORAGE_MUALIJ, mualijTarget); } catch(e){}
+    if (window.state) {
+      window.state.patient = ptObj;
+      window.state.mualijId = mualijTarget;
+    }
     var chip = document.getElementById('arHomeUserChipV23');
     if (chip) chip.textContent = email;
     if (window.AR_STORE) { var _s = window.AR_STORE.getSession(); if (_s) window.AR_STORE.saveSession(_s); }
+    if (typeof window.loadPatientThread === 'function') window.loadPatientThread();
     window.openTab('home');
   };
 
@@ -7107,7 +7338,14 @@ window.tapTasbeeh = function(id, defCnt) {
         '<div class="card">' +
           '<div style="font-weight:800;color:#064e3b;margin-bottom:8px;">📿 ذکر / وظیفہ منتخب کریں یا نیا لکھیں</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
-            '<select id="emZikrPresetSel" class="input" style="flex:1;" onchange="window.pickEmZikrV23(this.value)">' +
+            '<div class="ar-zikr-pills-v2531">' +
+            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'أَسْتَغْفِرُ اللهَ الْعَظِيمَ\')">استغفار</button>' +
+            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'سُبْحَانَ اللهِ وَبِحَمْدِهِ\')">سبحان الله</button>' +
+            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ\')">درودِ پاک</button>' +
+            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ\')">لاحول</button>' +
+            '<button type="button" class="ar-zikr-pill-v2531" onclick="window.pickEmZikrV23(\'حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيلُ\')">حسبنا الله</button>' +
+          '</div>' +
+          '<select id="emZikrPresetSel" class="input" style="flex:1;" onchange="window.pickEmZikrV23(this.value)">' +
               '<option value="أَسْتَغْفِرُ اللهَ الْعَظِيمَ">أَسْتَغْفِرُ اللهَ الْعَظِيمَ</option>' +
               '<option value="سُبْحَانَ اللهِ وَبِحَمْدِهِ">سُبْحَانَ اللهِ وَبِحَمْدِهِ</option>' +
               '<option value="لَا إِلٰهَ إِلَّا اللهُ">لَا إِلٰهَ إِلَّا اللهُ</option>' +
@@ -8301,13 +8539,7 @@ window.tapTasbeeh = function(id, defCnt) {
           var card = ov.querySelector('.card');
           var tapBox = document.getElementById('emTasbeehCountTxt') ? document.getElementById('emTasbeehCountTxt').parentNode : null;
           if (tapBox && card) {
-            var addRow = document.createElement('div');
-            addRow.style.cssText = 'display:flex; gap:6px; margin-bottom:10px; align-items:center;';
-            addRow.innerHTML =
-              '<input type="number" id="emBulkAddInpV2527" class="input" min="1" placeholder="تعداد درج کریں" style="flex:1;">' +
-              '<button type="button" class="btn btn-primary btn-sm" onclick="window.addEmBulkCountV2527()">+ جمع کریں</button>';
-            tapBox.parentNode.insertBefore(addRow, tapBox.nextSibling);
-
+            /* Duplicate emBulkAddInpV2527 removed in v2.5.31 (emBulkAddInpV2529 in buildEmTasbeehDOM is the single clean row) */
             var custRow = document.createElement('div');
             custRow.style.cssText = 'display:flex; gap:6px; margin-bottom:8px;';
             custRow.innerHTML =
@@ -8351,6 +8583,36 @@ window.tapTasbeeh = function(id, defCnt) {
   }
   setInterval(syncMualijHdrPill, 1200);
   document.addEventListener('DOMContentLoaded', syncMualijHdrPill);
+})();
+</script>
+<script id="arGreenV2531Helpers">
+(function(){
+  window.openWazifaInEmTasbeehV2531 = function(title, count) {
+    if (typeof window.openBluePortedEmeraldTasbeehV23 === 'function') {
+      window.openBluePortedEmeraldTasbeehV23();
+      setTimeout(function() {
+        if (title && typeof window.pickEmZikrV23 === 'function') window.pickEmZikrV23(title);
+        if (count && typeof window.setEmTargetV23 === 'function') window.setEmTargetV23(count);
+      }, 60);
+    }
+  };
+  function syncHomeCourseStripV2531() {
+    try {
+      var raw = localStorage.getItem('ALRAQI_GREEN_COURSE_V2527');
+      var strip = document.getElementById('arHomeCourseStripV2531');
+      var txt = document.getElementById('arHomeCourseStripTxtV2531');
+      if (!strip || !txt) return;
+      if (!raw) { strip.style.display = 'none'; return; }
+      var c = JSON.parse(raw);
+      if (!c || !c.startDate || !c.days) { strip.style.display = 'none'; return; }
+      var diff = Math.floor((Date.now() - new Date(c.startDate + 'T00:00:00').getTime()) / 86400000) + 1;
+      var dayNow = Math.max(1, Math.min(c.days, diff));
+      txt.textContent = '📖 ' + (c.title || 'آج کا وظیفہ') + ' — دن ' + dayNow + ' / ' + c.days;
+      strip.style.display = 'flex';
+    } catch (e) {}
+  }
+  document.addEventListener('DOMContentLoaded', syncHomeCourseStripV2531);
+  setInterval(syncHomeCourseStripV2531, 3000);
 })();
 </script>
 </body>

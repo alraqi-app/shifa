@@ -2533,6 +2533,14 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
   grid-column: span 2 !important;
 }
 
+
+/* v2.5.39: Hide duplicate legacy login card & floating privacy pin inside #pane_help */
+#pane_help > .card:has(#ptLoginFormBox),
+#pane_help > .card:has(#ptLoggedInBox),
+#pane_help #arPrivacyPinEntryBtnV18,
+#arPrivacyPinEntryBtnV18 {
+  display: none !important;
+}
 </style>
 </head>
 <body>
@@ -3801,7 +3809,14 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
 
     window.logoutPatient = function() {
       state.patient = null;
-      try { localStorage.removeItem(STORAGE_SESSION); } catch (e) {}
+      try {
+        localStorage.removeItem(STORAGE_SESSION);
+        localStorage.removeItem('ALRAQI_PATIENT_SESSION_V150');
+        localStorage.removeItem('alraqi_patient_session_v150');
+        localStorage.removeItem('ALRAQI_PATIENT_TOKEN');
+        localStorage.removeItem('ptAuthToken');
+        sessionStorage.removeItem('ALRAQI_PATIENT_TOKEN');
+      } catch (e) {}
       renderPatientAuth();
     };
 
@@ -5635,7 +5650,7 @@ window.tapTasbeeh = function(id, defCnt) {
       if (!st || (Date.now() - (st.ts || 0)) > 6 * 3600000) return;
       if (false && st.openModal === 'wird' && typeof window.openPatientWirdCounterV167 === 'function') {
         window.openPatientWirdCounterV167();
-      } else if (st.activeTab && st.activeTab !== 'home' && typeof window.openTab === 'function') {
+      } else if (st.activeTab && st.activeTab !== 'home' && st.activeTab !== 'help' && typeof window.openTab === 'function') {
         window.openTab(st.activeTab);
       }
       if (st.scrollY && st.scrollY > 40) {
@@ -7223,7 +7238,7 @@ window.tapTasbeeh = function(id, defCnt) {
       if (!raw) return;
       var st = JSON.parse(raw);
       if (!st || (Date.now() - (st.ts || 0)) > 2 * 3600000) return;
-      if (st.tab && st.tab !== 'home' && typeof window.openTab === 'function') {
+      if (st.tab && st.tab !== 'home' && st.tab !== 'help' && typeof window.openTab === 'function') {
         setTimeout(function() { if (!window._arUserNavigatedV2530) window.openTab(st.tab); }, 180);
       }
       if (st.inputs) {
@@ -9518,10 +9533,9 @@ input.input:focus, select.select:focus, textarea.textarea:focus, select.input:fo
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem('alraqi_patient_session_v1') || 'null'); } catch(e) {}
     if (saved && (saved.contact || saved.email)) {
-      if (confirm('کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟')) {
-        if (typeof window.logoutPatient === 'function') window.logoutPatient();
-        syncAllUserViewsV2538();
-      }
+      if (typeof window.logoutPatient === 'function') window.logoutPatient();
+      syncAllUserViewsV2538();
+      if (typeof window.showToast === 'function') window.showToast('🚪 آپ لاگ آؤٹ ہو چکے ہیں۔');
       return;
     }
     // 1-Tap Re-Login from remembered profile
@@ -9658,6 +9672,45 @@ input.input:focus, select.select:focus, textarea.textarea:focus, select.input:fo
         b.title = 'آواز آن / آف';
       }
     });
+  });
+})();
+</script>
+
+
+<script id="arGreenV2539NavFix">
+(function() {
+  function forceHomeCleanup(tab) {
+    if (tab === 'home') {
+      try {
+        sessionStorage.setItem('ALRAQI_GREEN_LAST_TAB', 'home');
+        localStorage.removeItem('ALRAQI_GREEN_EXACT_RESUME_V183');
+      } catch(e) {}
+      var h = document.getElementById('pane_help');
+      if (h) { h.classList.remove('active'); h.style.display = 'none'; }
+      var hm = document.getElementById('pane_home');
+      if (hm) { hm.classList.add('active'); hm.style.display = 'block'; }
+      document.body.classList.add('ar-on-home');
+    } else if (tab) {
+      document.body.classList.remove('ar-on-home');
+    }
+  }
+  var origOT = window.openTab;
+  if (typeof origOT === 'function') {
+    window.openTab = function(tab) {
+      var r = origOT.apply(this, arguments);
+      forceHomeCleanup(tab || 'home');
+      return r;
+    };
+  }
+  // Ensure legacy login card moved into pane_help stays hidden
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      var lb = document.getElementById('ptLoginFormBox');
+      if (lb) {
+        var c = lb.closest('.card');
+        if (c && c.parentNode && c.parentNode.id === 'pane_help') c.style.display = 'none';
+      }
+    }, 500);
   });
 })();
 </script>

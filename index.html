@@ -13,7 +13,6 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/jameel-noori.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
 
 
@@ -48,7 +47,7 @@
     * { box-sizing: border-box; }
     body, html {
       margin: 0; padding: 0; width: 100%;
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+      font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
       color: var(--slate-800);
       background-color: var(--bg-page);
       overflow-x: hidden;
@@ -93,7 +92,7 @@
     .nav-btn {
       background: rgba(255, 255, 255, 0.13); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3);
       min-height: 44px; padding: 6px 8px; border-radius: 12px;
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif; font-size: 0.84em; cursor: pointer;
+      font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; font-size: 0.84em; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px; position: relative;
     }
     .nav-btn:hover, .nav-btn.active { background: var(--accent-400); color: var(--primary-950); font-weight: bold; border-color: var(--accent-400); }
@@ -121,7 +120,7 @@
     .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
     .btn {
       border: none; border-radius: 12px; min-height: 44px; padding: 8px 14px;
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif; font-size: 0.88em; font-weight: 700; cursor: pointer;
+      font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; font-size: 0.88em; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; text-align: center;
     }
     .btn-primary { background: linear-gradient(135deg, var(--primary-800), var(--primary-700)); color: #ffffff; }
@@ -133,7 +132,7 @@
     .field-label { display: block; font-size: 0.9em; font-weight: 700; color: var(--primary-900); margin: 10px 0 4px; }
     .input, .textarea, .select {
       width: 100%; padding: 9px 12px; border: 1.5px solid var(--slate-200); border-radius: 12px;
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif; font-size: 0.94em; background: #ffffff; color: var(--slate-800);
+      font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; font-size: 0.94em; background: #ffffff; color: var(--slate-800);
     }
     .textarea { min-height: 105px; resize: vertical; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -142,21 +141,21 @@
     .subtab-btn {
       min-height: 44px; background: var(--primary-50); color: var(--primary-900);
       border: 1.5px solid var(--accent-200); border-radius: 12px; padding: 7px 10px;
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif; font-size: 0.85em; font-weight: 700; cursor: pointer;
+      font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; font-size: 0.85em; font-weight: 700; cursor: pointer;
     }
     .subtab-btn.active { background: var(--primary-800); color: #ffffff; border-color: var(--accent-400); }
     .folder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .folder-card {
       background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%); border: 2px solid var(--accent-200);
       border-radius: 16px; padding: 14px 10px; text-align: center; cursor: pointer;
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif; font-weight: 700; color: var(--primary-900);
+      font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; font-weight: 700; color: var(--primary-900);
     }
     .folder-card.active { background: var(--primary-800); color: #ffffff; border-color: var(--gold); }
     .dua-index-item { background: #ffffff; border: 1.5px solid var(--primary-100); border-right: 4px solid var(--primary-700); border-radius: 14px; margin-bottom: 8px; overflow: hidden; }
     .dua-index-btn {
       width: 100%; background: #ffffff; border: none; padding: 11px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: right;
-      cursor: pointer; font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif; font-size: 0.95em; font-weight: 700; color: var(--primary-900);
+      cursor: pointer; font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; font-size: 0.95em; font-weight: 700; color: var(--primary-900);
     }
     .dua-body { padding: 0 14px 14px; border-top: 1px dashed var(--accent-200); background: #f8fafc; }
     .arabic-text {
@@ -167,7 +166,7 @@
     .tasbeeh-btn {
       background: linear-gradient(135deg, var(--primary-800), var(--primary-950)); color: #ffffff;
       border: 1.5px solid var(--accent-400); border-radius: 12px; min-height: 44px; padding: 6px 14px;
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif; font-size: 0.86em; font-weight: 700; cursor: pointer;
+      font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; font-size: 0.86em; font-weight: 700; cursor: pointer;
     }
     .tasbeeh-btn.done { background: #15803d; border-color: #86efac; }
     .audio-repeat-box {
@@ -193,7 +192,7 @@
     .bnav-btn {
       background: transparent; border: none; padding: 6px 2px 8px;
       display: flex; flex-direction: column; align-items: center; gap: 1px; position: relative;
-      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--slate-600); cursor: pointer;
+      font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--slate-600); cursor: pointer;
     }
     .bnav-btn .ico { font-size: 1.12rem; line-height: 1.1; }
     .bnav-btn.active { color: var(--primary-900); background: var(--primary-50); border-top: 3px solid var(--primary-700); margin-top: -2px; }
@@ -503,7 +502,7 @@ html { padding-bottom: 0 !important; } body { padding-bottom: 24px !important; }
 }
 
 body {
-  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif !important;
+  font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif !important;
   font-weight: 400 !important;
   background: #f1f5f9 !important;
   color: #0f172a !important;
@@ -1243,7 +1242,7 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
 }
 
 body {
-  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif !important;
+  font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif !important;
   font-weight: 400 !important;
   background: #f1f5f9 !important;
   color: #0f172a !important;
@@ -2249,7 +2248,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 body { transition: none !important; opacity: 1 !important; }
   html[lang="ur"] body, html[lang="ur"] button, html[lang="ur"] input, html[lang="ur"] select, html[lang="ur"] textarea,
   body, button, input, select, textarea {
-    font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif !important;
+    font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif !important;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -2327,14 +2326,14 @@ body { transition: none !important; opacity: 1 !important; }
 
 /* === v2.5.36 GLOBAL TYPOGRAPHY, CONTRAST, HEADER & MOBILE POLISH === */
 @font-face {
-  font-family: 'JameelNooriWeb';
-  src: url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
-  font-weight: normal;
+  font-family: 'JameelNooriLocal';
+  src: url('./jameel-noori.woff2') format('woff2');
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
 body, html, button, input, select, textarea, .btn, .field-label, .card-title, .muted, p, span, div {
-  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+  font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
 }
 .en-time, input[type="email"], input[type="tel"], input[type="number"], input[type="date"], input[type="time"],
 #arTasbeehCountV2536, #emTasbeehCountTxt, #emFsCountTxt, .ar-em-tap-count-v2529 {
@@ -2520,6 +2519,20 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
   text-shadow: none !important;
 }
 
+
+.ar-green-util-strip {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+}
+#ptHdrAuthBtnV2516 {
+  grid-column: span 2 !important;
+}
+#alraqiLangSelectV22 {
+  grid-column: span 2 !important;
+}
+
 </style>
 </head>
 <body>
@@ -2544,10 +2557,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
         </div>
         <div class="ar-hdr-left-slot" style="display:flex; align-items:center; gap:6px;">
           <button type="button" id="arGreenHdrHomeV21" class="ar-hdr-ico-btn ar-hdr-home" onclick="openTab('home')" title="ہوم پیج" aria-label="ہوم پیج" style="display:none; position:static !important;"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button>
-          <button type="button" id="arGreenMsgIconBtnV2531" class="ar-green-pill-v2523 ar-green-msg-icon-v2531" onclick="openTab('chat')" title="پیغامات" aria-label="پیغامات">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f7dc8d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 6l10 7 10-7"/></svg>
-          </button>
-        </div>
+          </div>
       </div>
     <button type="button" class="ar-green-home-sub-btn-v2529" onclick="openTab('home')" title="ہوم پیج" aria-label="ہوم پیج"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button>
     <div class="header-inner">
@@ -2674,6 +2684,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
             <option value="nl">🇳🇱 Nederlands</option>
             <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
           </select>
+          <button type="button" class="ar-util-pill" onclick="openTab('chat')">✉️ پیغامات</button>
           <button type="button" class="ar-util-pill" onclick="manualCheckUpdate(true)">🔄 تازہ کریں</button>
           <button type="button" class="ar-util-pill" onclick="triggerPatientInstall()">📲 انسٹال</button>
           <button type="button" class="ar-util-pill" onclick="shareAppLink()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> شیئر</button>
@@ -2734,7 +2745,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
       </div>
 
       <!-- P9: Completely Separate Diagnosis Fee Submission Section (Standalone) -->
-      <div style="margin-bottom:8px;"><button type="button" class="btn btn-soft" style="width:100%;background:#ffffff !important;color:#0369a1 !important;border:1.5px solid #38bdf8 !important;" onclick="var f=document.getElementById('arGreenSeparateDiagFeeCardV25');if(f)f.style.display=(f.style.display==='none'?'block':'none');">💳 تشخیص فیس جمع کرانے کی تفصیلات</button></div>
+      <div style="margin-bottom:8px;"><button type="button" class="btn btn-soft" style="width:100%;background:#ffffff !important;color:#0369a1 !important;border:1.5px solid #38bdf8 !important;" onclick="var f=document.getElementById('arGreenSeparateDiagFeeCardV25');if(f){var h=(getComputedStyle(f).display==='none');f.style.setProperty('display',h?'block':'none','important');if(h)f.scrollIntoView({behavior:'smooth',block:'nearest'});}">💳 تشخیص فیس جمع کرانے کی تفصیلات</button></div>
       <div class="card" id="arGreenSeparateDiagFeeCardV25" style="display:none;border:1.5px solid #0284c7;background:linear-gradient(135deg,#f0f9ff,#ffffff);">
         <div class="card-title" style="margin-bottom:6px;color:#0369a1;"><span>💳 تشخیص فیس جمع کرانے کی تفصیلات (الگ سیکشن)</span></div>
         <p style="margin:0 0 10px;font-size:0.88rem;color:#0c4a6e;line-height:1.8;background:#e0f2fe;padding:9px 11px;border-radius:10px;border-right:4px solid #0284c7;">
@@ -3144,6 +3155,16 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
       <div class="card">
         <div class="card-title"><span>📘 رہنمائیِ ایپ</span></div>
         <button type="button" class="btn btn-soft" style="width:100%;" onclick="window.openPatientGuideModalV171 && window.openPatientGuideModalV171()">📘 استعمال کا مکمل طریقہ دیکھیں</button>
+      </div>
+
+      
+      <div class="card">
+        <div class="card-title"><span>👤 یوزر نیم تبدیل کریں</span></div>
+        <div class="grid-2" style="gap:8px;align-items:center;">
+          <input type="text" id="settingsUserNameInpV2537" class="input" placeholder="اپنا نیا نام لکھیں" />
+          <button type="button" class="btn btn-primary" onclick="window.saveSettingsUserNameV2537 && window.saveSettingsUserNameV2537()">💾 محفوظ کریں</button>
+        </div>
+        <div id="settingsUserNameMsgV2537" class="status-box"></div>
       </div>
 
       <div class="card">
@@ -4072,7 +4093,7 @@ window.tapTasbeeh = function(id, defCnt) {
       }
       var plan = state.assignedPlan;
       if (!plan || !plan.folders || !plan.folders.length) {
-        box.innerHTML = '<div class="info-chip" style="text-align:center;">⏳ ابھی کوئی خصوصی وظیفہ تفویض نہیں کیا گیا۔ تب تک آپ «🌿 عام مسنون اذکار» یا «📖 مکمل منزل» کی تلاوت جاری رکھ سکتے ہیں۔</div>';
+        box.innerHTML = '<div class="info-chip" style="text-align:center;">وظیفہ ملنے تک مسنون اذکار اور تلاوت جاری رکھیں</div>';
         return;
       }
       var folders = plan.folders;
@@ -6735,7 +6756,7 @@ window.tapTasbeeh = function(id, defCnt) {
     try {
       var wm = document.getElementById('ptProWirdModalV167');
       if (wm) wm.style.display = 'none';
-      if (typeof window.openTab === 'function') window.openTab('home');
+      try { var _rt = JSON.parse(localStorage.getItem('ALRAQI_GREEN_EXACT_RESUME_V183') || 'null'); if (!(_rt && _rt.tab && _rt.tab !== 'home' && (Date.now() - (_rt.ts || 0)) < 2 * 3600000)) { if (typeof window.openTab === 'function') window.openTab('home'); } } catch(e) { if (typeof window.openTab === 'function') window.openTab('home'); }
     } catch (e) {}
   });
 })();
@@ -7016,24 +7037,7 @@ window.tapTasbeeh = function(id, defCnt) {
   var TAJ_MUSHAF_ID_G182 = '1t5g0IsUnlYFlp2rQmA8r_coJ5QHG5-Jm';
 
   // 1. Direct 100% Full-Screen 16-Line Taj Company Mushaf PDF (NEVER opens Wazaif by mistake!)
-  window.openGreenQuranReaderV180 = function() {
-    var ov = document.getElementById('ptMushafPdfFullscreenV182');
-    if (!ov) {
-      ov = document.createElement('div');
-      ov.id = 'ptMushafPdfFullscreenV182';
-      ov.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;background:#064e3b;display:flex;flex-direction:column;direction:rtl;';
-      ov.innerHTML =
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#064e3b;color:#fff;border-bottom:2px solid #c9a24b;flex-shrink:0;">' +
-          '<button type="button" onclick="document.getElementById(\'ptMushafPdfFullscreenV182\').style.display=\'none\';document.body.style.overflow=\'\';" style="background:#dc2626;color:#fff;border:none;border-radius:9px;padding:7px 13px;font-family:inherit;font-weight:900;font-size:0.86rem;cursor:pointer;">← واپس</button>' +
-          '<div style="font-weight:900;font-size:0.94rem;color:#fef08a;text-align:center;flex:1;">📕 قرآنِ کریم — 16 سطری تاج کمپنی مصحف</div>' +
-          '<a href="https://drive.google.com/file/d/' + TAJ_MUSHAF_ID_G182 + '/view" target="_blank" rel="noopener noreferrer" style="background:#c9a24b;color:#0f172a;text-decoration:none;border-radius:9px;padding:7px 10px;font-weight:900;font-size:0.8rem;white-space:nowrap;">⬇ ڈاؤن لوڈ</a>' +
-        '</div>' +
-        '<iframe id="ptMushafIframeV182" src="https://drive.google.com/file/d/' + TAJ_MUSHAF_ID_G182 + '/preview" allow="autoplay" style="flex:1;width:100%;height:100%;border:none;background:#fff;"></iframe>';
-      document.body.appendChild(ov);
-    }
-    ov.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-  };
+  /* v2.5.37: Keep page-by-page auto-resume Quran reader (ptFullScreenQuranV180) active */
 
   // 2. Rename Bottom Nav Labels cleanly to 5 Folders
   function setupFiveFolderNavG182() {
@@ -7157,7 +7161,7 @@ window.tapTasbeeh = function(id, defCnt) {
       if (!raw) return;
       var st = JSON.parse(raw);
       if (!st || (Date.now() - (st.ts || 0)) > 2 * 3600000) return;
-      if (st.tab && st.tab !== 'home' && st.tab !== 'help' && typeof window.openTab === 'function') {
+      if (st.tab && st.tab !== 'home' && typeof window.openTab === 'function') {
         setTimeout(function() { if (!window._arUserNavigatedV2530) window.openTab(st.tab); }, 180);
       }
       if (st.inputs) {
@@ -7475,7 +7479,7 @@ window.tapTasbeeh = function(id, defCnt) {
     // Keep Home Page compact: move Fee Packages & Separate Diag Fee into pane_diagnosis, and Mualij Finder into modal
     var diagPane = document.getElementById('pane_diagnosis');
     if (diagPane) {
-      ['mualijFeePackagesCardV165', 'arGreenSeparateDiagFeeCardV25'].forEach(function(fid) {
+      ['mualijFeePackagesCardV165'].forEach(function(fid) {
         var fel = document.getElementById(fid);
         if (fel && fel.parentNode === homePane) diagPane.appendChild(fel);
       });
@@ -7704,7 +7708,7 @@ window.tapTasbeeh = function(id, defCnt) {
     var tg = Math.max(1, emTasbeehState.target || 100);
     var rem = Math.max(0, tg - emTasbeehState.count);
     if (t1) t1.textContent = emTasbeehState.count + ' / ' + tg + (rem === 0 ? '  ✅ مکمل!' : ('  |  باقی: ' + rem));
-    if (d1) d1.textContent = 'اس وظیفے کا کل: ' + emTasbeehState.count + ' / ' + tg;
+    if (d1) d1.textContent = 'کل: ' + emTasbeehState.count + ' / ' + tg;
     if (ring) {
       var pct = Math.min(1, emTasbeehState.count / tg);
       var circ = 2 * Math.PI * 66;
@@ -7736,7 +7740,7 @@ window.tapTasbeeh = function(id, defCnt) {
     ov.innerHTML =
       '<div style="background:linear-gradient(165deg,#044633 0%,#076b4e 55%,#033526 100%);border-bottom:2px solid #d4af37;border-radius:0 0 16px 16px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 9px;color:#fef08a;display:flex;align-items:center;justify-content:space-between;margin:-10px -10px 10px -10px;">' +
         '<button type="button" dir="ltr" style="background:transparent;border:none;color:#fde047;padding:4px 8px;cursor:pointer;display:inline-flex;align-items:center;" onclick="window.closeEmTasbeehOvV23()" aria-label="پیچھے">' + backSvg + '</button>' +
-        '<span style="display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:0.94rem;">' + (calliSrc ? '<img src="' + calliSrc + '" style="height:22px;width:auto;" alt="الراقی">' : 'الراقی') + ' — تسبیح و اوراد</span>' +
+        '<span style="display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:0.94rem;">' + (calliSrc ? '<img src="' + calliSrc + '" style="height:22px;width:auto;" alt="الراقی">' : 'الراقی') + ' — اذکار و وظائف</span>' +
         '<button type="button" style="background:transparent;border:none;color:#fde047;padding:4px 8px;cursor:pointer;display:inline-flex;align-items:center;" onclick="window.closeEmTasbeehOvV23();if(window.openTab)openTab(\'home\');" aria-label="ہوم">' + homeSvg + '</button>' +
       '</div>' +
       '<div style="max-width:720px;margin:0 auto;">' +
@@ -7755,8 +7759,8 @@ window.tapTasbeeh = function(id, defCnt) {
             '</div>' +
           '</div>' +
           '<div style="display:flex;gap:8px;margin-top:10px;align-items:center;">' +
-            '<input type="number" id="emBulkAddInpV2529" min="1" placeholder="تعداد درج کریں" style="flex:1 1 0%;min-width:0;width:auto !important;padding:0 12px;background:#ffffff;color:#0f172a;border:none;border-radius:9px;min-height:38px;font-weight:800;">' +
-            '<button type="button" class="btn btn-sm" style="width:auto !important;flex:0 0 auto;white-space:nowrap;padding:0 16px !important;min-height:38px;background:#059669 !important;color:#fff !important;border:1.5px solid #6ee7b7 !important;border-radius:9px;font-weight:800;" onclick="var inp=document.getElementById(\'emBulkAddInpV2529\');var v=parseInt((inp&&inp.value)||\'0\',10);if(v>0){window.incEmTasbeehV23(v);inp.value=\'\';}">+ شامل کریں</button>' +
+            '<input type="number" id="emBulkAddInpV2529" min="1" placeholder="پڑھی گئی تعداد جمع کریں" style="flex:1 1 0%;min-width:0;width:auto !important;padding:0 12px;background:#ffffff;color:#0f172a;border:none;border-radius:9px;min-height:38px;font-weight:800;">' +
+            '<button type="button" class="btn btn-sm" style="width:auto !important;flex:0 0 auto;white-space:nowrap;padding:0 16px !important;min-height:38px;background:#059669 !important;color:#fff !important;border:1.5px solid #6ee7b7 !important;border-radius:9px;font-weight:800;" onclick="var inp=document.getElementById(\'emBulkAddInpV2529\');var v=parseInt((inp&&inp.value)||\'0\',10);if(v>0){window.incEmTasbeehV23(v);inp.value=\'\';}">+ گنتی میں جمع کریں</button>' +
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px;">' +
             '<button type="button" class="btn btn-sm" style="background:#fff;color:#064e3b;border:none;min-height:36px;font-weight:800;" onclick="window.openEmeraldFsTasbeehV23(false)">مکمل اسکرین</button>' +
@@ -7765,7 +7769,7 @@ window.tapTasbeeh = function(id, defCnt) {
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;">' +
             '<button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#ffffff;border:1px solid rgba(255,255,255,0.45);min-height:34px;font-weight:800;" onclick="var tb=document.getElementById(\'emTimerBoxV2529\');if(tb)tb.style.display=(tb.style.display===\'none\'?\'block\':\'none\');">⏱️ ٹائمر</button>' +
-            '<button type="button" id="emVibBtnV2529" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fef08a;border:1px solid rgba(254,240,138,0.45);min-height:34px;font-weight:800;font-size:0.78rem;white-space:nowrap;" onclick="var c=localStorage.getItem(\'ALRAQI_VIB_V161\')!==\'0\';localStorage.setItem(\'ALRAQI_VIB_V161\',c?\'0\':\'1\');this.textContent=!c?\'📳 وائبریشن: آن\':\'📳 وائبریشن: آف\';">📳 وائبریشن</button>' +
+            '<button type="button" id="emVibBtnV2529" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fef08a;border:1px solid rgba(254,240,138,0.45);min-height:34px;display:inline-flex;align-items:center;justify-content:center;" onclick="window.toggleEmVibIconV2537 && window.toggleEmVibIconV2537()" aria-label="وائبریشن"></button>' +
             '<button type="button" id="emSndBtnV2536" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#ffffff;border:1px solid rgba(255,255,255,0.45);min-height:34px;font-weight:800;" onclick="var c=localStorage.getItem(\'ALRAQI_TASBEEH_SND_V2536\')!==\'0\';localStorage.setItem(\'ALRAQI_TASBEEH_SND_V2536\',c?\'0\':\'1\');this.textContent=!c?\'🔊 آواز: آن\':\'🔇 آواز: آف\';">' + (sndOn ? '🔊 آواز: آن' : '🔇 آواز: آف') + '</button>' +
           '</div>' +
           '<div id="emTimerBoxV2529" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,0.25);">' +
@@ -7778,14 +7782,14 @@ window.tapTasbeeh = function(id, defCnt) {
           '<div style="font-weight:800;color:#064e3b;margin-bottom:8px;">📿 ذکر / وظیفہ منتخب کریں</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
             '<select id="emZikrPresetSel" class="input" style="flex:1;min-width:190px;font-weight:700;" onchange="window.pickEmZikrV23(this.value)"></select>' +
-            '<input type="number" id="emTargetInp" class="input" style="width:110px;" value="' + emTasbeehState.target + '" min="1" onchange="window.setEmTargetV23(this.value)" placeholder="ہدف" />' +
+            '<div style="display:flex;flex-direction:column;width:118px;"><span style="font-size:0.74rem;color:#92400e;font-weight:800;margin-bottom:2px;">🎯 کل ہدف</span><input type="number" id="emTargetInp" class="input" style="width:100%;background:#fffbeb !important;border:1.5px solid #d4af37 !important;font-weight:800;" value="' + emTasbeehState.target + '" min="1" onchange="window.setEmTargetV23(this.value)" placeholder="100" /></div>' +
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px;">' +
             [33, 100, 313, 1000].map(function(tg){ return '<button type="button" class="btn btn-sm v2536-choice-btn" onclick="var inp=document.getElementById(\'emTargetInp\');if(inp)inp.value=' + tg + ';window.setEmTargetV23(' + tg + ');">' + tg + '</button>'; }).join('') +
           '</div>' +
           '<div style="display:flex;gap:6px;align-items:center;">' +
             '<input type="text" id="emCustomZikrInpV2536" class="input" style="flex:1;" placeholder="اپنا نیا ذکر یا وظیفہ لکھیں..." />' +
-            '<button type="button" class="btn btn-primary btn-sm" style="width:auto !important;white-space:nowrap;" onclick="window.addCustomZikrV2536 && window.addCustomZikrV2536()">+ شامل کریں</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" style="width:auto !important;white-space:nowrap;" onclick="window.addCustomZikrV2536 && window.addCustomZikrV2536()">+ گنتی میں جمع کریں</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -8923,20 +8927,28 @@ window.tapTasbeeh = function(id, defCnt) {
     }
     var c = getCourse();
     if (!c) {
+      var _calcEndPreviewV2537 = function(stStr, dNum) {
+        try {
+          var p = (stStr || todayISO()).split('-');
+          var dt = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+          dt.setDate(dt.getDate() + Math.max(1, parseInt(dNum,10) || 21));
+          return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
+        } catch(e) { return ''; }
+      };
       card.innerHTML =
         '<div style="font-weight:800; color:#064e3b; font-size:0.98rem; margin-bottom:6px;">📅 پڑھائی کے دن اور تکمیل الارم</div>' +
         '<div style="display:flex; flex-direction:column; gap:7px; margin-bottom:8px;">' +
           '<input type="text" id="grCourseTitleInp" class="input" style="width:100%;" placeholder="پڑھائی / وظیفے کا نام">' +
-          '<div style="display:flex; gap:6px; align-items:center;">' +
-            '<span style="font-size:0.82rem; color:#064e3b; font-weight:700; white-space:nowrap;">آغازِ تاریخ:</span>' +
-            '<input type="date" id="grCourseStartInp" class="input" style="flex:1;" value="' + todayISO() + '">' +
+          '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; align-items:center;">' +
+            '<div><span style="font-size:0.78rem; color:#064e3b; font-weight:800; display:block;">آغازِ تاریخ:</span><input type="date" id="grCourseStartInp" class="input" style="width:100%;" value="' + todayISO() + '" onchange="var el=document.getElementById(\'grCourseEndPreviewV2537\');var d=document.getElementById(\'grCourseDaysInp\');if(el&&d){var p=this.value.split(\'\-\');var dt=new Date(p[0],p[1]-1,p[2]);dt.setDate(dt.getDate()+(parseInt(d.value,10)||21));el.textContent=dt.getFullYear()+\'\-\'+String(dt.getMonth()+1).padStart(2,\'0\')+\'\-\'+String(dt.getDate()).padStart(2,\'0\');}"></div>' +
+            '<div><span style="font-size:0.78rem; color:#064e3b; font-weight:800; display:block;">اختتامِ تاریخ:</span><div id="grCourseEndPreviewV2537" dir="ltr" class="input" style="background:#ecfdf5;color:#065f46;font-weight:800;display:flex;align-items:center;justify-content:center;">' + _calcEndPreviewV2537(todayISO(), 21) + '</div></div>' +
           '</div>' +
         '</div>' +
         '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">' +
           '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(7)">7 دن</button>' +
           '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(21)">21 دن</button>' +
           '<button type="button" class="btn btn-soft btn-sm" onclick="startOrUpdateGreenCourseV2527(41)">41 دن</button>' +
-          '<input type="number" id="grCourseDaysInp" class="input" value="21" min="1" style="flex:1; min-width:72px; text-align:center;" placeholder="دن">' +
+          '<input type="number" id="grCourseDaysInp" class="input" value="21" min="1" style="flex:1; min-width:72px; text-align:center;" placeholder="دن" oninput="var el=document.getElementById(\'grCourseEndPreviewV2537\');var s=document.getElementById(\'grCourseStartInp\');if(el&&s&&s.value){var p=s.value.split(\'\-\');var dt=new Date(p[0],p[1]-1,p[2]);dt.setDate(dt.getDate()+(parseInt(this.value,10)||21));el.textContent=dt.getFullYear()+\'\-\'+String(dt.getMonth()+1).padStart(2,\'0\')+\'\-\'+String(dt.getDate()).padStart(2,\'0\');}">' +
         '</div>' +
         '<button type="button" class="btn btn-primary" style="width:100%;" onclick="startOrUpdateGreenCourseV2527()">▶️ آج سے پڑھائی شروع کریں</button>';
       return;
@@ -9057,6 +9069,167 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+</script>
+
+
+<script id="alraqiV2537Helpers">
+(function() {
+  var VIB_ON_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8M21 8v8M1 10v4M23 10v4"/></svg>';
+  var VIB_OFF_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><line x1="3" y1="3" x2="21" y2="21"/></svg>';
+  var SND_ON_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  var SND_OFF_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+  window.syncEmIconBtnsV2537 = function() {
+    var vb = document.getElementById('emVibBtnV2529');
+    var sb = document.getElementById('emSndBtnV2536');
+    if (vb) vb.innerHTML = (localStorage.getItem('ALRAQI_VIB_V161') !== '0') ? VIB_ON_SVG : VIB_OFF_SVG;
+    if (sb) sb.innerHTML = (localStorage.getItem('ALRAQI_TASBEEH_SND_V2536') !== '0') ? SND_ON_SVG : SND_OFF_SVG;
+  };
+  window.toggleEmVibIconV2537 = function() {
+    var on = localStorage.getItem('ALRAQI_VIB_V161') !== '0';
+    localStorage.setItem('ALRAQI_VIB_V161', on ? '0' : '1');
+    window.syncEmIconBtnsV2537();
+  };
+  window.toggleEmSndIconV2537 = function() {
+    var on = localStorage.getItem('ALRAQI_TASBEEH_SND_V2536') !== '0';
+    localStorage.setItem('ALRAQI_TASBEEH_SND_V2536', on ? '0' : '1');
+    window.syncEmIconBtnsV2537();
+  };
+
+  var _origOpenT = window.openBluePortedEmeraldTasbeehV23;
+  if (typeof _origOpenT === 'function') {
+    window.openBluePortedEmeraldTasbeehV23 = function() {
+      var r = _origOpenT.apply(this, arguments);
+      setTimeout(window.syncEmIconBtnsV2537, 20);
+      return r;
+    };
+  }
+
+  // Settings Username Change
+  window.saveSettingsUserNameV2537 = function() {
+    var inp = document.getElementById('settingsUserNameInpV2537');
+    var msg = document.getElementById('settingsUserNameMsgV2537');
+    var nm = (inp && inp.value || '').trim();
+    if (!nm) {
+      if (msg) { msg.style.display='block'; msg.style.color='#991b1b'; msg.textContent='⚠️ براہِ کرم نیا نام درج کریں۔'; }
+      return;
+    }
+    try {
+      var sess = JSON.parse(localStorage.getItem('ALRAQI_PATIENT_SESSION_V150') || '{}');
+      sess.name = nm;
+      localStorage.setItem('ALRAQI_PATIENT_SESSION_V150', JSON.stringify(sess));
+    } catch(e) {}
+    if (typeof state !== 'undefined' && state.patient) state.patient.name = nm;
+    var chip = document.getElementById('arHomeUserChipV23');
+    if (chip) chip.textContent = nm;
+    var ptNm = document.getElementById('ptName');
+    if (ptNm) ptNm.value = nm;
+    if (msg) { msg.style.display='block'; msg.style.color='#065f46'; msg.textContent='✅ یوزر نیم محفوظ ہو گیا: ' + nm; }
+  };
+
+  // Pre-fill Settings Username + Enhance Quran Reader with 30-Para & 114-Surah Live Fetch + Auto-Resume
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      var sess = JSON.parse(localStorage.getItem('ALRAQI_PATIENT_SESSION_V150') || 'null');
+      var uInp = document.getElementById('settingsUserNameInpV2537');
+      if (uInp && sess && sess.name) uInp.value = sess.name;
+    } catch(e) {}
+  });
+
+  // 30-Para & 114-Surah Auto-Resume Enhancement inside ptFullScreenQuranV180
+  var QURAN_PAGE_KEY_V2537 = 'ALRAQI_QURAN_PAGE_V2537';
+
+  window.onQuranParaChangeV2537 = function(val) {
+    var j = parseInt(val, 10);
+    if (!j) return;
+    fetch('https://api.alquran.cloud/v1/juz/' + j + '/quran-indopak')
+      .then(function(x) { return x.json(); })
+      .then(function(d) {
+        if (d && d.data && d.data.ayahs && d.data.ayahs[0]) {
+          window.openQuranMushafPageV2537(d.data.ayahs[0].page);
+        }
+      });
+  };
+  window.onQuranSurahChangeV2537 = function(val) {
+    var s = parseInt(val, 10);
+    if (!s) return;
+    fetch('https://api.alquran.cloud/v1/surah/' + s + '/quran-indopak')
+      .then(function(x) { return x.json(); })
+      .then(function(d) {
+        if (d && d.data && d.data.ayahs && d.data.ayahs[0]) {
+          window.openQuranMushafPageV2537(d.data.ayahs[0].page);
+        }
+      });
+  };
+  window.openQuranMushafPageV2537 = function(pageNum) {
+    var p = Math.max(1, Math.min(604, parseInt(pageNum, 10) || 1));
+    try { localStorage.setItem(QURAN_PAGE_KEY_V2537, String(p)); } catch(e) {}
+    var body = document.getElementById('ptQuranArabicBodyV180');
+    var head = document.getElementById('ptQuranSurahHeadingV180');
+    var pNum = document.getElementById('ptQuranPageNumV180');
+    if (pNum) pNum.textContent = 'صفحہ ' + p + ' / 604';
+    if (head) head.textContent = '📖 قرآنِ کریم — صفحہ ' + p;
+    if (body) body.innerHTML = '<div style="text-align:center;padding:24px;color:#065f46;font-weight:800;">⏳ صفحہ ' + p + ' لوڈ ہو رہا ہے...</div>';
+    fetch('https://api.alquran.cloud/v1/page/' + p + '/quran-indopak')
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (!res || !res.data || !res.data.ayahs) throw new Error('no data');
+        var ayahs = res.data.ayahs;
+        var surahName = (ayahs[0] && ayahs[0].surah && ayahs[0].surah.name) ? ayahs[0].surah.name : '';
+        var juzNum = (ayahs[0] && ayahs[0].juz) ? ayahs[0].juz : '';
+        if (head) head.textContent = surahName + (juzNum ? (' — پارہ ' + juzNum) : '') + ' (صفحہ ' + p + ')';
+        if (body) {
+          body.innerHTML = '<div style="font-family:IndoPakQuranMushaf,Amiri,serif;font-size:1.55rem;line-height:2.35;text-align:justify;direction:rtl;color:#0f172a;">' +
+            ayahs.map(function(a){ return a.text + ' <span style="color:#047857;font-size:0.78em;">﴿' + a.numberInSurah + '﴾</span> '; }).join('') +
+          '</div>';
+        }
+      })
+      .catch(function(){
+        if (body) body.innerHTML = '<div style="text-align:center;padding:18px;color:#991b1b;">⚠️ آف لائن موڈ: انٹرنیٹ منسلک ہونے پر صفحہ ' + p + ' لوڈ ہوگا۔</div>';
+      });
+  };
+
+  var _origQuranOpen = window.openGreenQuranReaderV180;
+  if (typeof _origQuranOpen === 'function') {
+    window.openGreenQuranReaderV180 = function() {
+      var r = _origQuranOpen.apply(this, arguments);
+      setTimeout(function() {
+        var menu = document.getElementById('ptQuranTopMenuV180');
+        if (menu && !document.getElementById('ptQuranParaSelV2537')) {
+          var row = document.createElement('div');
+          row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;';
+          var paraOpts = '';
+          for (var i = 1; i <= 30; i++) paraOpts += '<option value="' + i + '">پارہ ' + i + '</option>';
+          row.innerHTML =
+            '<select id="ptQuranParaSelV2537" class="input" style="padding:5px;font-weight:800;" onchange="window.onQuranParaChangeV2537(this.value)">' +
+              '<option value="">📖 پارہ منتخب کریں (1-30)</option>' + paraOpts +
+            '</select>' +
+            '<select id="ptQuranSurahSelV2537" class="input" style="padding:5px;font-weight:800;" onchange="window.onQuranSurahChangeV2537(this.value)">' +
+              '<option value="">📑 سورت منتخب کریں (1-114)</option>' +
+            '</select>';
+          menu.appendChild(row);
+          fetch('https://api.alquran.cloud/v1/surah').then(function(x){return x.json();}).then(function(d){
+            var sel = document.getElementById('ptQuranSurahSelV2537');
+            if (sel && d && d.data) {
+              sel.innerHTML = '<option value="">📑 سورت منتخب کریں</option>' + d.data.map(function(s){
+                return '<option value="' + s.number + '">' + s.number + '. ' + s.name + '</option>';
+              }).join('');
+            }
+          }).catch(function(){});
+          // Override next/prev step buttons to step 604 pages and auto-save last page
+          window.ptQuranStepPageV180 = function(delta) {
+            var cur = parseInt(localStorage.getItem(QURAN_PAGE_KEY_V2537) || '1', 10) || 1;
+            window.openQuranMushafPageV2537(cur + delta);
+          };
+        }
+        var savedPage = parseInt(localStorage.getItem(QURAN_PAGE_KEY_V2537) || '0', 10);
+        if (savedPage > 0) window.openQuranMushafPageV2537(savedPage);
+        else window.openQuranMushafPageV2537(1);
+      }, 80);
+      return r;
+    };
+  }
+})();
 </script>
 
 </body>

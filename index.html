@@ -503,7 +503,7 @@ html { padding-bottom: 0 !important; } body { padding-bottom: 24px !important; }
 
 body {
   font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif !important;
-  font-weight: 400 !important;
+  font-weight: 700 !important;
   background: #f1f5f9 !important;
   color: #0f172a !important;
   padding-bottom: 24px !important;
@@ -1243,7 +1243,7 @@ html[lang^="en"] body, html[lang^="en"] input, html[lang^="en"] select, html[lan
 
 body {
   font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif !important;
-  font-weight: 400 !important;
+  font-weight: 700 !important;
   background: #f1f5f9 !important;
   color: #0f172a !important;
   padding-bottom: 24px !important;
@@ -2534,7 +2534,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
 }
 
 
-/* v2.5.41: Hide duplicate legacy login card & floating privacy pin inside #pane_help */
+/* v2.5.42: Hide duplicate legacy login card & floating privacy pin inside #pane_help */
 #pane_help > .card:has(#ptLoginFormBox),
 #pane_help > .card:has(#ptLoggedInBox),
 #pane_help #arPrivacyPinEntryBtnV18,
@@ -3618,7 +3618,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
     };
 
     window.openTab = function(tab) {
-      try { if (tab) { sessionStorage.setItem('ALRAQI_GREEN_LAST_TAB', tab); if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab); } } catch(e){}
+      try { if (tab) { sessionStorage.setItem('ALRAQI_GREEN_LAST_TAB', tab); if (tab === 'home') { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } else if (location.hash !== '#' + tab) { history.replaceState(null, '', '#' + tab); } } } catch(e){}
       var gf = document.getElementById('alraqiGlobalFooterV165'); if (gf) gf.style.display = (tab === 'home') ? 'none' : 'block';
       ['home', 'diagnosis', 'wazaif', 'chat', 'dream', 'appt', 'help'].forEach(function(k) {
         var pane = document.getElementById('pane_' + k);
@@ -3766,7 +3766,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
         if (formBox) formBox.style.display = 'none';
         if (info) info.innerHTML = '<strong>سائل کا نام:</strong> ' + esc(state.patient.name) + '<br/><strong>رابطہ:</strong> ' + esc(state.patient.contact);
         if (!state.mualijId || state.mualijId === 'central') {
-          /* v2.5.41: allow Stage-1 logged-in patient thread sync */
+          /* v2.5.42: allow Stage-1 logged-in patient thread sync */
           apiCall({ action: 'patient_check_assigned_mualij_v154', patientContact: state.patient.contact }).then(function(r) {
             if (r && r.ok && r.assignedMualij) {
               state.mualijId = r.assignedMualij;
@@ -7238,9 +7238,7 @@ window.tapTasbeeh = function(id, defCnt) {
       if (!raw) return;
       var st = JSON.parse(raw);
       if (!st || (Date.now() - (st.ts || 0)) > 2 * 3600000) return;
-      if (st.tab && st.tab !== 'home' && st.tab !== 'help' && typeof window.openTab === 'function') {
-        setTimeout(function() { if (!window._arUserNavigatedV2530) window.openTab(st.tab); }, 180);
-      }
+      /* v2.5.42: Do not hijack Home on startup/refresh; keep user on Home unless explicit URL hash */
       if (st.inputs) {
         Object.keys(st.inputs).forEach(function(k) {
           var el = document.getElementById(k);
@@ -8087,9 +8085,10 @@ window.tapTasbeeh = function(id, defCnt) {
     setTimeout(function() {
       try {
         var h = (location.hash || '').replace(/^#(t=)?/, '').trim();
-        var t = h || sessionStorage.getItem('ALRAQI_GREEN_LAST_TAB') || '';
-        if (t && t !== 'home' && t !== 'help' && !window._arUserNavigatedV2530 && document.getElementById('pane_' + t) && typeof window.openTab === 'function') {
-          window.openTab(t);
+        if (h && h !== 'home' && h !== 'help' && !window._arUserNavigatedV2530 && document.getElementById('pane_' + h) && typeof window.openTab === 'function') {
+          window.openTab(h);
+        } else if (typeof window.openTab === 'function') {
+          window.openTab('home');
         }
       } catch(e){}
     }, 300);
@@ -9938,6 +9937,61 @@ input.input:focus, select.select:focus, textarea.textarea:focus, select.input:fo
   }, 1200);
 })();
 </script>
+
+
+<style id="arGreenV2542BoldBlackFix">
+/* v2.5.42: True Pure-Black Bold Nastaliq Readability (Fixes faint grey thin strokes on Android Chrome) */
+body {
+  font-synthesis: weight !important;
+  color: #000000 !important;
+}
+.section-pane .card,
+.section-pane .card p,
+.section-pane .card label,
+.section-pane .card summary,
+.section-pane .card .muted,
+.section-pane .card .t-sub,
+.section-pane .card .field-label,
+.section-pane .card .t-title,
+.ar-green-dept-tile .t-title,
+.ar-util-pill,
+.ar-util-lang-sel,
+input.input,
+select.select,
+textarea.textarea,
+#adminNonLiabilityCardV165,
+#adminNonLiabilityCardV165 * {
+  color: #000000 !important;
+  font-weight: 700 !important;
+  -webkit-text-stroke: 0.28px #000000 !important;
+}
+.card-title, .card-title span {
+  color: #064e3b !important;
+  font-weight: 800 !important;
+  -webkit-text-stroke: 0.35px #064e3b !important;
+}
+.btn-primary, .btn-primary *,
+#arGreenRoyalHdrV21, #arGreenRoyalHdrV21 *,
+#arGreenSplashV2520, #arGreenSplashV2520 *,
+.badge-pending,
+[data-sacred="1"], .arabic-text, .dua-arabic, .ar-em-tasbeeh-zikr, #ptQuranArabicBodyV180 {
+  -webkit-text-stroke: 0 !important;
+}
+.btn-primary, .btn-primary * {
+  color: #ffffff !important;
+}
+#arGreenRoyalHdrV21 #arGreenHdrSubV21,
+#arGreenRoyalHdrV21 #arGreenHdrSubV21 span,
+#arGreenRoyalHdrV21 .ar-brand-text p,
+#arGreenRoyalHdrV21 .ar-brand-text span {
+  color: #fef3c7 !important;
+}
+::placeholder {
+  color: #374151 !important;
+  opacity: 1 !important;
+  -webkit-text-stroke: 0 !important;
+}
+</style>
 
 </body>
 </html>

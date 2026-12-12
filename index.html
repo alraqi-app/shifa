@@ -10200,5 +10200,148 @@ span[style*="background:#065f46"], span[style*="background: #065f46"],
   <option value="بنگلہ دیش">
   <option value="افغانستان">
 </datalist>
+
+<style id="arGreenV2546ParityCss">
+/* === GREEN APP v2.5.46 NASTALIQ PARITY & CLEAN TYPOGRAPHY (NO FAUX-BOLD) === */
+html, body, button, input, select, textarea, .nav-btn, .btn, .card-title, .field-label, .ar-green-dept-tile {
+  font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, serif !important;
+  line-height: 1.9 !important;
+  font-weight: 400 !important;
+}
+.ar-arabic-text, [data-ar-quran="1"], .quran-text, .ayah-ar {
+  font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif !important;
+  line-height: 1.8 !important;
+  font-size: calc(1.18rem * var(--ar-green-ar-scale, 1)) !important;
+}
+.card {
+  padding: 15px 14px !important;
+  border-radius: 16px !important;
+  margin-bottom: 12px !important;
+}
+.card-title {
+  font-size: 1.06rem !important;
+  padding-bottom: 7px !important;
+  margin-bottom: 9px !important;
+}
+.ar-green-zoom-bar-v2546 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  border: 1.5px solid #6ee7b7;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.ar-green-hdr-zoom-v2546 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(167,243,208,0.45);
+  border-radius: 999px;
+  padding: 2px 7px;
+  margin-top: 4px;
+}
+.ar-green-hdr-zoom-v2546 button {
+  background: transparent;
+  border: none;
+  color: #fef08a;
+  font-size: 0.84rem;
+  cursor: pointer;
+  padding: 1px 6px;
+  line-height: 1.4 !important;
+}
+</style>
+<script id="arGreenV2546ParityJs">
+(function() {
+  'use strict';
+  var ZOOM_K = 'ALRAQI_GREEN_APP_ZOOM_V2546';
+  var AR_K = 'ALRAQI_GREEN_AR_FONT_V2546';
+
+  window.getGreenAppZoomV2546 = function() {
+    var v = parseInt(localStorage.getItem(ZOOM_K) || '100', 10);
+    return (isNaN(v) || v < 80 || v > 140) ? 100 : v;
+  };
+  window.applyGreenAppZoomV2546 = function(pct) {
+    var p = Math.max(80, Math.min(140, parseInt(pct, 10) || 100));
+    try { localStorage.setItem(ZOOM_K, String(p)); } catch(e){}
+    document.documentElement.style.fontSize = (16 * p / 100).toFixed(2) + 'px';
+    document.querySelectorAll('.ar-green-zoom-pct').forEach(function(el){ el.textContent = p + '%'; });
+    document.querySelectorAll('.ar-green-zoom-slider').forEach(function(sl){ sl.value = String(p); });
+  };
+  window.stepGreenAppZoomV2546 = function(d) {
+    window.applyGreenAppZoomV2546(window.getGreenAppZoomV2546() + d);
+  };
+
+  window.getGreenArabicScaleV2546 = function() {
+    var v = parseInt(localStorage.getItem(AR_K) || '110', 10);
+    return (isNaN(v) || v < 85 || v > 180) ? 110 : v;
+  };
+  window.applyGreenArabicScaleV2546 = function(pct) {
+    var p = Math.max(85, Math.min(180, parseInt(pct, 10) || 110));
+    try { localStorage.setItem(AR_K, String(p)); } catch(e){}
+    document.documentElement.style.setProperty('--ar-green-ar-scale', String(p / 100));
+    document.querySelectorAll('.ar-green-ar-pct').forEach(function(el){ el.textContent = p + '%'; });
+    document.querySelectorAll('.ar-green-ar-slider').forEach(function(sl){ sl.value = String(p); });
+  };
+  window.stepGreenArabicScaleV2546 = function(d) {
+    window.applyGreenArabicScaleV2546(window.getGreenArabicScaleV2546() + d);
+  };
+
+  function mountGreenZoomControlsV2546() {
+    window.applyGreenAppZoomV2546(window.getGreenAppZoomV2546());
+    window.applyGreenArabicScaleV2546(window.getGreenArabicScaleV2546());
+
+    // 1. Quick (+/-) pill in Header
+    var hdr = document.querySelector('.site-header .brand-area');
+    if (hdr && !document.getElementById('arGreenHdrZoomPillV2546')) {
+      var pill = document.createElement('div');
+      pill.id = 'arGreenHdrZoomPillV2546';
+      pill.className = 'ar-green-hdr-zoom-v2546';
+      pill.innerHTML =
+        '<button type="button" onclick="stepGreenAppZoomV2546(-5)" title="فونٹ و ایپ چھوٹا کریں">A-</button>' +
+        '<span class="ar-green-zoom-pct" style="font-size:0.74rem; color:#ecfdf5;">' + window.getGreenAppZoomV2546() + '%</span>' +
+        '<button type="button" onclick="stepGreenAppZoomV2546(5)" title="فونٹ و ایپ بڑا کریں">A+</button>';
+      hdr.appendChild(pill);
+    }
+
+    // 2. Full Zoom & Arabic Font Card inside pane_help (Settings/Help)
+    var helpPane = document.getElementById('pane_help');
+    if (helpPane && !document.getElementById('arGreenZoomCardV2546')) {
+      var card = document.createElement('div');
+      card.id = 'arGreenZoomCardV2546';
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="card-title"><span>🔤 ایپ زوم اور عربی فونٹ سائز</span></div>' +
+        '<div class="ar-green-zoom-bar-v2546">' +
+          '<div style="color:#065f46; font-size:0.9rem;">🔍 پوری ایپ کا سائز (<span class="ar-green-zoom-pct">' + window.getGreenAppZoomV2546() + '%</span>)</div>' +
+          '<div style="display:flex; align-items:center; gap:6px; flex:1; min-width:170px; max-width:260px;">' +
+            '<button type="button" onclick="stepGreenAppZoomV2546(-5)" class="btn btn-outline btn-sm" style="min-height:32px; padding:2px 10px;">-</button>' +
+            '<input type="range" class="ar-green-zoom-slider" min="80" max="140" step="5" value="' + window.getGreenAppZoomV2546() + '" oninput="applyGreenAppZoomV2546(this.value)" style="flex:1; accent-color:#065f46; cursor:pointer;">' +
+            '<button type="button" onclick="stepGreenAppZoomV2546(5)" class="btn btn-primary btn-sm" style="min-height:32px; padding:2px 10px;">+</button>' +
+            '<button type="button" onclick="applyGreenAppZoomV2546(100)" class="btn btn-soft btn-sm" style="min-height:32px; padding:2px 8px;">100%</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ar-green-zoom-bar-v2546">' +
+          '<div style="color:#065f46; font-size:0.9rem;">📖 قرآن و عربی فونٹ (<span class="ar-green-ar-pct">' + window.getGreenArabicScaleV2546() + '%</span>)</div>' +
+          '<div style="display:flex; align-items:center; gap:6px; flex:1; min-width:170px; max-width:260px;">' +
+            '<button type="button" onclick="stepGreenArabicScaleV2546(-10)" class="btn btn-outline btn-sm" style="min-height:32px; padding:2px 10px;">A-</button>' +
+            '<input type="range" class="ar-green-ar-slider" min="85" max="180" step="5" value="' + window.getGreenArabicScaleV2546() + '" oninput="applyGreenArabicScaleV2546(this.value)" style="flex:1; accent-color:#065f46; cursor:pointer;">' +
+            '<button type="button" onclick="stepGreenArabicScaleV2546(10)" class="btn btn-primary btn-sm" style="min-height:32px; padding:2px 10px;">A+</button>' +
+            '<button type="button" onclick="applyGreenArabicScaleV2546(110)" class="btn btn-soft btn-sm" style="min-height:32px; padding:2px 8px;">نارمل</button>' +
+          '</div>' +
+        '</div>';
+      helpPane.insertBefore(card, helpPane.firstChild);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountGreenZoomControlsV2546);
+  else mountGreenZoomControlsV2546();
+  setTimeout(mountGreenZoomControlsV2546, 500);
+})();
+</script>
 </body>
 </html>

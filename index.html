@@ -2623,7 +2623,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
           </div>
           <div style="margin-bottom:12px;">
             <label class="field-label" for="arStage1CodeV23">معالج کوڈ (اختیاری — نہ ہو تو خالی چھوڑ دیں)</label>
-            <input type="text" id="arStage1CodeV23" name="mualij_code" class="input" dir="ltr" placeholder="مثلاً: AL-RAQI (یا خالی چھوڑیں)" autocomplete="off" />
+            <input type="text" id="arStage1CodeV23" name="mualij_code" class="input" dir="auto" placeholder="مثلاً: AL-RAQI (یا خالی چھوڑیں)" autocomplete="off" />
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">لاگ اِن کریں</button>
         </form>
@@ -2635,7 +2635,7 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
       <div class="card ar-green-home-card-v21" id="arGreenHomeGridCardV21">
         <div class="card-title" style="margin-bottom:8px;">
           <span>📁 شعبہ جات</span>
-          <span id="arHomeUserChipV23" style="font-size:0.8em;color:#047857;">الراقی شفاء</span>
+          <span id="arHomeUserChipV23" style="font-size:0.8em;color:#047857;">مہمان / سائل</span>
         </div>
         <div id="arHomeCourseStripV2531" onclick="openTab('wazaif')"><span id="arHomeCourseStripTxtV2531">📖 آج کا وظیفہ</span><span style="font-size:0.78rem;color:#065f46;">کھولیں ◀</span></div>
         <div class="ar-green-dept-grid" id="arGreenHomeGridV21">
@@ -9599,6 +9599,18 @@ input.input:focus, select.select:focus, textarea.textarea:focus, select.input:fo
   };
 
   // Inject 1-Tap Quick Re-Login Card on Stage1 Login if remembered profile exists
+  
+  window.doOneTapReloginV2547 = function() {
+    var rem = null;
+    try { rem = JSON.parse(localStorage.getItem('ALRAQI_REMEMBERED_PROFILE_V2538') || 'null'); } catch(e) {}
+    if (!rem) return;
+    var emEl = document.getElementById('arStage1EmailV23');
+    var cdEl = document.getElementById('arStage1CodeV23');
+    if (emEl && (rem.email || rem.contact)) emEl.value = rem.email || rem.contact;
+    if (cdEl && rem.mualij_code) cdEl.value = rem.mualij_code;
+    if (typeof window.submitGreenStage1LoginV23 === 'function') window.submitGreenStage1LoginV23();
+  };
+
   function renderRememberedLoginV2538() {
     var stg = document.getElementById('arGreenStage1LoginV23');
     if (!stg) return;
@@ -9614,7 +9626,7 @@ input.input:focus, select.select:focus, textarea.textarea:focus, select.input:fo
         card.insertBefore(box, card.firstChild);
       }
       box.innerHTML = '<div style="font-size:0.95rem;font-weight:800;color:#064e3b;margin-bottom:8px;">👤 ' + (rem.name || rem.email) + '</div>' +
-        '<button type="button" class="btn btn-primary" style="width:100%;" onclick="window.toggleLoginLogoutV2538()">🔐 لاگ اِن</button>';
+        '<button type="button" class="btn btn-primary" style="width:100%;" onclick="window.doOneTapReloginV2547()">🔐 ایک کلک سے لاگ اِن کریں</button>';
     }
   }
 
@@ -10202,7 +10214,7 @@ span[style*="background:#065f46"], span[style*="background: #065f46"],
 </datalist>
 
 <style id="arGreenV2546ParityCss">
-/* === GREEN APP v2.5.46 NASTALIQ PARITY & CLEAN TYPOGRAPHY (NO FAUX-BOLD) === */
+/* === GREEN APP v2.5.47 NASTALIQ PARITY & CLEAN TYPOGRAPHY (NO FAUX-BOLD) === */
 html, body, button, input, select, textarea, .nav-btn, .btn, .card-title, .field-label, .ar-green-dept-tile {
   font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, serif !important;
   line-height: 1.9 !important;

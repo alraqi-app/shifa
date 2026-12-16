@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#065f46" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="preload" href="./jameel-noori.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,7 +58,7 @@
       font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
       color: var(--slate-800);
       background-color: var(--bg-page);
-      overflow-x: hidden;
+      overflow-x: clip;
       line-height: 1.92;
       -webkit-text-size-adjust: 100%;
       padding-bottom: 84px;
@@ -2337,7 +2338,7 @@ body { transition: none !important; opacity: 1 !important; }
   src: url('./jameel-noori.woff2') format('woff2');
   font-weight: 400 800;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 body, html, button, input, select, textarea, .btn, .field-label, .card-title, .muted, p, span, div {
   font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
@@ -2548,6 +2549,12 @@ body:not(.ar-on-home) #arGreenRoyalHdrV21 #arGreenHdrBackV21 {
 #arPrivacyPinEntryBtnV18 {
   display: none !important;
 }
+</style>
+
+<style id="arGreenV2549GuardCSS">
+  html { overflow-x: clip !important; }
+  main, section, .section-pane, .card, header { min-width: 0; max-width: 100%; }
+  h1, h2, h3, h4 { padding-block: 0.12em; word-spacing: 0.06em; }
 </style>
 </head>
 <body>
@@ -10214,7 +10221,7 @@ span[style*="background:#065f46"], span[style*="background: #065f46"],
 </datalist>
 
 <style id="arGreenV2546ParityCss">
-/* === GREEN APP v2.5.47 NASTALIQ PARITY & CLEAN TYPOGRAPHY (NO FAUX-BOLD) === */
+/* === GREEN APP v2.5.49 NASTALIQ PARITY & CLEAN TYPOGRAPHY (NO FAUX-BOLD) === */
 html, body, button, input, select, textarea, .nav-btn, .btn, .card-title, .field-label, .ar-green-dept-tile {
   font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, serif !important;
   line-height: 1.9 !important;
@@ -10355,5 +10362,127 @@ html, body, button, input, select, textarea, .nav-btn, .btn, .card-title, .field
   setTimeout(mountGreenZoomControlsV2546, 500);
 })();
 </script>
+
+<script id="alRaqiGreenFixesV2548">
+(function() {
+  'use strict';
+  if (typeof window.togglePrivacyPinModalV25 !== 'function') {
+    window.togglePrivacyPinModalV25 = function() {
+      var m = document.getElementById('arPrivacyPinModalV25');
+      if (m) m.style.display = (m.style.display === 'flex' ? 'none' : 'flex');
+    };
+  }
+  if (typeof window.wipeAllPatientDataV25 !== 'function') {
+    window.wipeAllPatientDataV25 = function() {
+      try { localStorage.clear(); } catch(e) {}
+      try { sessionStorage.clear(); } catch(e) {}
+      location.reload();
+    };
+  }
+})();
+</script>
+
+<script id="arGreenV2549AuthGuard">
+(function(){
+  if (window._arGreenAuthGuardV2549) return;
+  window._arGreenAuthGuardV2549 = {
+    expired: false,
+    notified: false,
+    markExpired: function(reason) {
+      this.expired = true;
+      if (this.notified) return;
+      this.notified = true;
+      try { window.dispatchEvent(new CustomEvent('app:session-expired', { detail: { reason: reason || 'AUTH_EXPIRED' } })); } catch(e) {}
+    },
+    reset: function() { this.expired = false; this.notified = false; }
+  };
+})();
+</script>
+
+<script id="alraqiWakeLockV46">
+(function(){
+  if (window.__arWakeLockInstalledV46) return;
+  window.__arWakeLockInstalledV46 = true;
+  var _wl = null;
+  var _bar = null;
+  var _sec = 0;
+  var _tmr = null;
+  var _activeRec = null;
+
+  function ensureBar(){
+    if (_bar) return _bar;
+    _bar = document.createElement('div');
+    _bar.id = 'arVoiceStickyBarV46';
+    _bar.style.cssText = 'display:none; position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; background:#b91c1c; color:#fff; padding:10px 18px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,0.35); font-family:inherit; font-size:0.92rem; font-weight:800; align-items:center; gap:12px; border:2px solid #fecaca; cursor:pointer; max-width:92vw; white-space:nowrap;';
+    _bar.innerHTML = '<span id="arVoiceStickyTxtV46">🔴 ریکارڈنگ جاری ہے (00:00)</span><span style="background:#fff; color:#991b1b; padding:3px 10px; border-radius:999px; font-size:0.82rem;">⏹️ بند کریں</span>';
+    _bar.onclick = function(){
+      try {
+        if (typeof window.toggleVoiceDreamDictation === 'function' && document.querySelector('.ar-rec-live-v46')) {
+          window.toggleVoiceDreamDictation();
+        } else if (_activeRec && typeof _activeRec.stop === 'function') {
+          _activeRec.stop();
+        }
+      } catch(e) {}
+      window.AlRaqiWakeLockV46.stop();
+    };
+    document.body.appendChild(_bar);
+    return _bar;
+  }
+
+  window.AlRaqiWakeLockV46 = {
+    start: function(recObj){
+      _activeRec = recObj || _activeRec;
+      try {
+        if (navigator.wakeLock && navigator.wakeLock.request && !_wl) {
+          navigator.wakeLock.request('screen').then(function(s){ _wl = s; }).catch(function(){});
+        }
+      } catch(e){}
+      var b = ensureBar();
+      b.style.display = 'flex';
+      if (!_tmr) {
+        _sec = 0;
+        _tmr = setInterval(function(){
+          _sec++;
+          var m = String(Math.floor(_sec / 60)).padStart(2, '0');
+          var s = String(_sec % 60).padStart(2, '0');
+          var el = document.getElementById('arVoiceStickyTxtV46');
+          if (el) el.textContent = '🔴 ریکارڈنگ جاری ہے (' + m + ':' + s + ')';
+        }, 1000);
+      }
+    },
+    stop: function(){
+      _activeRec = null;
+      if (_tmr) { clearInterval(_tmr); _tmr = null; }
+      if (_bar) _bar.style.display = 'none';
+      try { if (_wl && _wl.release) { _wl.release().catch(function(){}); _wl = null; } } catch(e){}
+    }
+  };
+
+  // Auto-hook SpeechRecognition start/stop across the entire app
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR && SR.prototype && !SR.prototype.__arHookedV46) {
+    SR.prototype.__arHookedV46 = true;
+    var origStart = SR.prototype.start;
+    var origStop = SR.prototype.stop;
+    SR.prototype.start = function(){
+      var self = this;
+      try { window.AlRaqiWakeLockV46.start(self); } catch(e){}
+      try {
+        self.addEventListener('end', function(){
+          setTimeout(function(){
+            if (!document.querySelector('.ar-rec-live-v46')) window.AlRaqiWakeLockV46.stop();
+          }, 350);
+        }, { once: true });
+      } catch(e){}
+      return origStart.apply(this, arguments);
+    };
+    SR.prototype.stop = function(){
+      try { window.AlRaqiWakeLockV46.stop(); } catch(e){}
+      return origStop.apply(this, arguments);
+    };
+  }
+})();
+</script>
+
 </body>
 </html>
